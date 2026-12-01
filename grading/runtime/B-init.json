@@ -1,0 +1,10 @@
+{
+  "status": "ok",
+  "store": {
+    "mongo": true,
+    "qdrant": true,
+    "points": 11235,
+    "raw_docs": 11235,
+    "clean_docs": 11235
+  }
+}

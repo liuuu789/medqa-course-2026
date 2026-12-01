@@ -1,0 +1,26 @@
+[
+  {
+    "scheme": "A",
+    "before": "clarify",
+    "pending": 1,
+    "before_approval": "clarify",
+    "after": "ok",
+    "repeat_added": 0,
+    "sources": 4,
+    "chunks": 18,
+    "passed": true,
+    "answer": "哮喘的症状：呼吸短促、咳嗽、喘息、胸闷。\n\n（本回答基于教学知识图谱，仅供学习参考，不能替代医生诊断与处方。）"
+  },
+  {
+    "scheme": "B",
+    "before": "empty",
+    "pending": 1,
+    "before_approval": "empty",
+    "after": "ok",
+    "repeat_added": 0,
+    "sources": 4,
+    "chunks": 18,
+    "passed": true,
+    "answer": "常见表现包括咳嗽、喘息、呼吸短促和胸闷，症状可时轻时重。[1]\n仅供参考，不能替代医生诊断与处方"
+  }
+]

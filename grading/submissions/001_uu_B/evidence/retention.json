@@ -1,0 +1,26 @@
+{
+  "local": {
+    "clean": {
+      "versions": 11235,
+      "documents": 11235
+    },
+    "raw": {
+      "versions": 11235,
+      "documents": 11235
+    }
+  },
+  "mongo": {
+    "raw": {
+      "documents": 11235,
+      "versions": 11235
+    },
+    "clean": {
+      "documents": 11235,
+      "versions": 11235
+    },
+    "paired_documents": 11235,
+    "clean_without_raw": 0,
+    "source_missing": 0
+  },
+  "passed": true
+}

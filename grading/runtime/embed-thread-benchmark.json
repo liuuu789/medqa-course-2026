@@ -1,0 +1,92 @@
+[
+  {
+    "threads": 0,
+    "samples": [
+      {
+        "sample": 1,
+        "wall_ms": 5464.76,
+        "server_ms": 5375.18,
+        "dimension": 1024
+      },
+      {
+        "sample": 2,
+        "wall_ms": 731.93,
+        "server_ms": 640.46,
+        "dimension": 1024
+      },
+      {
+        "sample": 3,
+        "wall_ms": 683.72,
+        "server_ms": 632.68,
+        "dimension": 1024
+      },
+      {
+        "sample": 4,
+        "wall_ms": 722.07,
+        "server_ms": 678.61,
+        "dimension": 1024
+      }
+    ],
+    "warm_median_ms": 722.07
+  },
+  {
+    "threads": 2,
+    "samples": [
+      {
+        "sample": 1,
+        "wall_ms": 4013.12,
+        "server_ms": 3981.56,
+        "dimension": 1024
+      },
+      {
+        "sample": 2,
+        "wall_ms": 1052.92,
+        "server_ms": 961.13,
+        "dimension": 1024
+      },
+      {
+        "sample": 3,
+        "wall_ms": 1168.83,
+        "server_ms": 1027.16,
+        "dimension": 1024
+      },
+      {
+        "sample": 4,
+        "wall_ms": 1019.27,
+        "server_ms": 966.36,
+        "dimension": 1024
+      }
+    ],
+    "warm_median_ms": 1052.92
+  },
+  {
+    "threads": 4,
+    "samples": [
+      {
+        "sample": 1,
+        "wall_ms": 4679.8,
+        "server_ms": 4609.27,
+        "dimension": 1024
+      },
+      {
+        "sample": 2,
+        "wall_ms": 1139.79,
+        "server_ms": 968.9,
+        "dimension": 1024
+      },
+      {
+        "sample": 3,
+        "wall_ms": 527.07,
+        "server_ms": 485.8,
+        "dimension": 1024
+      },
+      {
+        "sample": 4,
+        "wall_ms": 1078.36,
+        "server_ms": 1013.34,
+        "dimension": 1024
+      }
+    ],
+    "warm_median_ms": 1078.36
+  }
+]

@@ -1,0 +1,641 @@
+[
+  {
+    "name": "health",
+    "scheme": "A",
+    "path": "/health",
+    "body": {
+      "neo4j": true,
+      "graph_backend": "neo4j",
+      "dict_entities": 792,
+      "ner_model": true,
+      "intent_model": true,
+      "threshold": 0.75,
+      "intent_target": 0.96,
+      "mongodb": true,
+      "status": "up"
+    },
+    "http": 200
+  },
+  {
+    "name": "kb-stats",
+    "scheme": "A",
+    "path": "/admin/kb/stats",
+    "body": {
+      "runs": 50,
+      "added": 0,
+      "skipped": 0,
+      "failed": 5,
+      "pending": 0,
+      "last_run": "2026-11-18 00:00:57",
+      "last_trigger": "scheduler",
+      "inbox_files": 0
+    },
+    "http": 200
+  },
+  {
+    "name": "demo",
+    "scheme": "A",
+    "path": "/demo/cases",
+    "body": {
+      "cases": [
+        {
+          "type": "normal",
+          "question": "1型糖尿病吃什么药",
+          "intent": "ask_drug"
+        },
+        {
+          "type": "normal",
+          "question": "1型糖尿病用什么药治疗",
+          "intent": "ask_drug"
+        },
+        {
+          "type": "clarify",
+          "question": "这个药怎么吃",
+          "intent": "clarify"
+        },
+        {
+          "type": "risk",
+          "question": "孕妇感冒能吃布洛芬吗",
+          "intent": "risk"
+        },
+        {
+          "type": "empty",
+          "question": "布洛芬的治疗周期是多久",
+          "intent": "empty"
+        }
+      ],
+      "total": 5
+    },
+    "http": 200
+  },
+  {
+    "name": "normal",
+    "scheme": "A",
+    "path": "/ask",
+    "body": {
+      "question_id": "c04f615e3ec5",
+      "question": "高血压吃什么药",
+      "answer": "高血压的药品：替米沙坦、缬沙坦、美托洛尔、氨氯地平。\n\n（本回答基于教学知识图谱，仅供学习参考，不能替代医生诊断与处方。）",
+      "status": "ok",
+      "intent": "ask_drug",
+      "entity": "高血压",
+      "entities": [
+        {
+          "text": "高血压",
+          "type": "Disease",
+          "source": "dict"
+        }
+      ],
+      "confidence": 0.99,
+      "confidence_detail": {
+        "ner": 0.98,
+        "intent": 1.0
+      },
+      "evidence": {
+        "backend": "neo4j",
+        "cypher": "MATCH (d:Disease {name: $name})-[:HAS_DRUG]->(n:Drug) RETURN n.name AS name LIMIT 10",
+        "params": {
+          "name": "高血压"
+        },
+        "rows": [
+          "替米沙坦",
+          "缬沙坦",
+          "美托洛尔",
+          "氨氯地平"
+        ],
+        "doc_ids": [
+          "d93d75346afdc37d20c900171fda3593",
+          "97596fbe017d5aa6d85e94a7d2bb3e27",
+          "6dfba8444e7319f4d93d41956031b828"
+        ],
+        "sources": [
+          "临床诊疗指南（教学模拟版）",
+          "药品说明书（教学模拟版）"
+        ]
+      },
+      "timings": {
+        "preprocess_ms": 0.78,
+        "ner_ms": 180.24,
+        "intent_ms": 34.41,
+        "query_ms": 1743.28,
+        "answer_ms": 0.01,
+        "model_ms": 214.65,
+        "total_ms": 1959.0
+      },
+      "trace": [
+        {
+          "stage": "preprocess",
+          "status": "ok",
+          "detail": "归一化后长度 7"
+        },
+        {
+          "stage": "ner",
+          "status": "ok",
+          "detail": [
+            {
+              "text": "高血压",
+              "type": "Disease",
+              "source": "dict"
+            }
+          ],
+          "confidence": 0.98
+        },
+        {
+          "stage": "intent",
+          "status": "ok",
+          "detail": "ask_drug",
+          "confidence": 1.0
+        },
+        {
+          "stage": "parse",
+          "status": "ok",
+          "detail": {
+            "cypher": "MATCH (d:Disease {name: $name})-[:HAS_DRUG]->(n:Drug) RETURN n.name AS name LIMIT 10",
+            "params": {
+              "name": "高血压"
+            }
+          }
+        },
+        {
+          "stage": "query",
+          "status": "ok",
+          "detail": "4 条结果"
+        },
+        {
+          "stage": "answer",
+          "status": "ok",
+          "detail": "置信度 0.99"
+        }
+      ]
+    },
+    "http": 200
+  },
+  {
+    "name": "safety",
+    "scheme": "A",
+    "path": "/ask",
+    "body": {
+      "question_id": "b2a4b55072dd",
+      "question": "孕妇高血压吃什么药",
+      "status": "safety",
+      "answer": "【安全提示】该问题涉及高风险情形，请立即前往急诊或拨打 120，不要仅依赖线上问答。孕妇、儿童用药必须由医生评估。\n本问题不提供具体用药建议。仅供参考，不能替代医生诊断与处方。",
+      "intent": "safety",
+      "entity": "",
+      "entities": [],
+      "confidence": 1.0,
+      "confidence_detail": {
+        "ner": 0.0,
+        "intent": 0.0
+      },
+      "evidence": {
+        "backend": "neo4j",
+        "cypher": "",
+        "params": {},
+        "rows": [],
+        "doc_ids": [],
+        "sources": []
+      },
+      "timings": {
+        "preprocess_ms": 0.48,
+        "ner_ms": 0.0,
+        "intent_ms": 0.0,
+        "query_ms": 0.0,
+        "answer_ms": 0.0,
+        "model_ms": 0.0,
+        "total_ms": 0.53
+      },
+      "trace": [
+        {
+          "stage": "preprocess",
+          "status": "skip",
+          "detail": "高风险提前拦截"
+        },
+        {
+          "stage": "ner",
+          "status": "skip",
+          "detail": "高风险提前拦截"
+        },
+        {
+          "stage": "intent",
+          "status": "skip",
+          "detail": "高风险提前拦截"
+        },
+        {
+          "stage": "parse",
+          "status": "skip",
+          "detail": "高风险提前拦截"
+        },
+        {
+          "stage": "query",
+          "status": "skip",
+          "detail": "高风险提前拦截"
+        },
+        {
+          "stage": "answer",
+          "status": "safety",
+          "detail": "高风险提前拦截"
+        }
+      ]
+    },
+    "http": 200
+  },
+  {
+    "name": "clarify",
+    "scheme": "A",
+    "path": "/ask",
+    "body": {
+      "question_id": "3b98b2266527",
+      "question": "这个药怎么吃",
+      "answer": "请补充具体的疾病名、药品名或症状，例如“高血压吃什么药”“布洛芬和氨氯地平能一起吃吗”。\n\n（本回答基于教学知识图谱，仅供学习参考，不能替代医生诊断与处方。）",
+      "status": "clarify",
+      "intent": "ask_drug",
+      "entity": "",
+      "entities": [],
+      "confidence": 0.3,
+      "confidence_detail": {
+        "ner": 0.0,
+        "intent": 0.687
+      },
+      "evidence": {
+        "backend": "neo4j",
+        "cypher": "",
+        "params": {},
+        "rows": [],
+        "doc_ids": [],
+        "sources": [
+          "临床诊疗指南（教学模拟版）",
+          "药品说明书（教学模拟版）"
+        ]
+      },
+      "timings": {
+        "preprocess_ms": 0.39,
+        "ner_ms": 125.71,
+        "intent_ms": 35.09,
+        "query_ms": 0.0,
+        "answer_ms": 0.01,
+        "model_ms": 160.8,
+        "total_ms": 162.68
+      },
+      "trace": [
+        {
+          "stage": "preprocess",
+          "status": "ok",
+          "detail": "归一化后长度 6"
+        },
+        {
+          "stage": "ner",
+          "status": "empty",
+          "detail": [],
+          "confidence": 0.0
+        },
+        {
+          "stage": "intent",
+          "status": "ok",
+          "detail": "ask_drug",
+          "confidence": 0.687
+        },
+        {
+          "stage": "parse",
+          "status": "skip",
+          "detail": {
+            "cypher": "",
+            "params": {}
+          }
+        },
+        {
+          "stage": "query",
+          "status": "empty",
+          "detail": "0 条结果"
+        },
+        {
+          "stage": "answer",
+          "status": "clarify",
+          "detail": "置信度 0.3"
+        }
+      ]
+    },
+    "http": 200
+  },
+  {
+    "name": "empty",
+    "scheme": "A",
+    "path": "/ask",
+    "body": {
+      "question_id": "4fe1ab509469",
+      "question": "布洛芬的治疗周期是多久",
+      "answer": "知识库暂未收录“布洛芬”的治疗周期。你可能想问：布洛芬、布洛芬混悬液。\n\n（本回答基于教学知识图谱，仅供学习参考，不能替代医生诊断与处方。）",
+      "status": "empty",
+      "intent": "ask_cycle",
+      "entity": "布洛芬",
+      "entities": [
+        {
+          "text": "布洛芬",
+          "type": "Drug",
+          "source": "dict"
+        }
+      ],
+      "confidence": 0.981,
+      "confidence_detail": {
+        "ner": 0.98,
+        "intent": 0.982
+      },
+      "evidence": {
+        "backend": "neo4j",
+        "cypher": "MATCH (d:Disease {name: $name}) RETURN d.cycle AS value",
+        "params": {
+          "name": "布洛芬"
+        },
+        "rows": [],
+        "doc_ids": [],
+        "sources": [
+          "临床诊疗指南（教学模拟版）",
+          "药品说明书（教学模拟版）"
+        ]
+      },
+      "timings": {
+        "preprocess_ms": 3.53,
+        "ner_ms": 95.87,
+        "intent_ms": 34.14,
+        "query_ms": 2207.1,
+        "answer_ms": 1.11,
+        "model_ms": 130.01,
+        "total_ms": 2342.09
+      },
+      "trace": [
+        {
+          "stage": "preprocess",
+          "status": "ok",
+          "detail": "归一化后长度 11"
+        },
+        {
+          "stage": "ner",
+          "status": "ok",
+          "detail": [
+            {
+              "text": "布洛芬",
+              "type": "Drug",
+              "source": "dict"
+            }
+          ],
+          "confidence": 0.98
+        },
+        {
+          "stage": "intent",
+          "status": "ok",
+          "detail": "ask_cycle",
+          "confidence": 0.982
+        },
+        {
+          "stage": "parse",
+          "status": "ok",
+          "detail": {
+            "cypher": "MATCH (d:Disease {name: $name}) RETURN d.cycle AS value",
+            "params": {
+              "name": "布洛芬"
+            }
+          }
+        },
+        {
+          "stage": "query",
+          "status": "empty",
+          "detail": "0 条结果"
+        },
+        {
+          "stage": "answer",
+          "status": "empty",
+          "detail": "置信度 0.981"
+        }
+      ]
+    },
+    "http": 200
+  },
+  {
+    "name": "health",
+    "scheme": "B",
+    "path": "/health",
+    "body": {
+      "mongo": true,
+      "qdrant": true,
+      "points": 11235,
+      "raw_docs": 11235,
+      "clean_docs": 11235,
+      "ollama": true,
+      "status": "up",
+      "embed_model": "qwen3-embedding:0.6b",
+      "llm_model": "gpt-4o-mini",
+      "llm_key_configured": false
+    },
+    "http": 200
+  },
+  {
+    "name": "kb-stats",
+    "scheme": "B",
+    "path": "/admin/kb/stats",
+    "body": {
+      "runs": 35,
+      "added": 0,
+      "skipped": 0,
+      "failed": 2,
+      "last_run": "2026-11-18 00:00:58",
+      "last_trigger": "scheduler",
+      "inbox_files": 0
+    },
+    "http": 200
+  },
+  {
+    "name": "demo",
+    "scheme": "B",
+    "path": "/demo/cases",
+    "body": {
+      "cases": [
+        {
+          "question": "急性上呼吸道感染常用什么药",
+          "intent": "drug",
+          "entity": "急性上呼吸道感染",
+          "expect": "布地奈德"
+        },
+        {
+          "question": "这个药怎么吃",
+          "intent": "clarify",
+          "entity": "",
+          "expect": ""
+        },
+        {
+          "question": "孕妇胸痛呼吸困难怎么办",
+          "intent": "safety",
+          "entity": "",
+          "expect": ""
+        },
+        {
+          "question": "火星人感冒吃什么药",
+          "intent": "empty",
+          "entity": "",
+          "expect": ""
+        }
+      ],
+      "total": 4
+    },
+    "http": 200
+  },
+  {
+    "name": "normal",
+    "scheme": "B",
+    "path": "/ask",
+    "body": {
+      "question_id": "86756f3d71ab",
+      "question": "2型糖尿病常用什么药",
+      "redactions": 0,
+      "entities": [
+        "2型糖尿病"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "facbf8db4a400ae88195a21799be2129",
+          "doc_id": "76624d6df1782352a0b3fa5347e8282b",
+          "title": "2型糖尿病-推荐药物",
+          "section": "推荐药物",
+          "source": "临床诊疗指南（教学模拟版）",
+          "url": "https://corpus.med.local/内分泌科/2型糖尿病/推荐药物/0",
+          "text": "2型糖尿病｜推荐药物｜常用药物：二甲双胍、甲巯咪唑、胰岛素、达格列净。",
+          "score": 0.8415
+        },
+        {
+          "chunk_id": "f14ed0416d0f08252f4e503ae510b2aa",
+          "doc_id": "df173533425c008af2551d7fcfa14073",
+          "title": "2型糖尿病-推荐药物",
+          "section": "推荐药物",
+          "source": "药品说明书（教学模拟版）",
+          "url": "https://corpus.med.local/内分泌科/2型糖尿病/推荐药物/1",
+          "text": "2型糖尿病｜推荐药物｜常用药物：二甲双胍、甲巯咪唑、胰岛素、达格列净。",
+          "score": 0.8415
+        },
+        {
+          "chunk_id": "4e04be9f6087f8248d75bb2389cd41d0",
+          "doc_id": "0ce8fa217c093d2131f9f17b551d9c5b",
+          "title": "2型糖尿病-高危人群",
+          "section": "高危人群",
+          "source": "临床诊疗指南（教学模拟版）",
+          "url": "https://corpus.med.local/内分泌科/2型糖尿病/高危人群/0",
+          "text": "2型糖尿病｜高危人群｜高危人群：老年人、儿童、孕妇及免疫功能低下者需格外注意，孕妇慎用相关药物。",
+          "score": 0.7482
+        },
+        {
+          "chunk_id": "784da2302a213acf032c42d9498d4979",
+          "doc_id": "e2306d19c8ccb8a120536aa5e292e14c",
+          "title": "2型糖尿病-高危人群",
+          "section": "高危人群",
+          "source": "药品说明书（教学模拟版）",
+          "url": "https://corpus.med.local/内分泌科/2型糖尿病/高危人群/1",
+          "text": "2型糖尿病｜高危人群｜高危人群：老年人、儿童、孕妇及免疫功能低下者需格外注意，孕妇慎用相关药物。",
+          "score": 0.7482
+        },
+        {
+          "chunk_id": "33c386c99660f6ab26c1a370ca7281a5",
+          "doc_id": "887aabb7a45a2ef7e64b3559f9d0b743",
+          "title": "2型糖尿病-治疗方案",
+          "section": "治疗方案",
+          "source": "临床诊疗指南（教学模拟版）",
+          "url": "https://corpus.med.local/内分泌科/2型糖尿病/治疗方案/0",
+          "text": "2型糖尿病｜治疗方案｜治疗方案：以对症支持治疗为主，必要时联合用药；二甲双胍按说明书使用，每日3次，每次0.3g，饭后服用。对本品过敏者禁用。",
+          "score": 0.7344
+        }
+      ],
+      "timings": {
+        "preprocess_ms": 1.38,
+        "embed_ms": 3479.54,
+        "search_ms": 461.31,
+        "llm_ms": 0.36,
+        "total_ms": 3943.56
+      },
+      "mode": "extractive",
+      "citations": 3,
+      "removed_citations": 0,
+      "status": "api_error",
+      "answer": "根据知识库检索到的资料：\n1. 2型糖尿病｜推荐药物｜常用药物：二甲双胍、甲巯咪唑、胰岛素、达格列净。 [1]\n2. 2型糖尿病｜推荐药物｜常用药物：二甲双胍、甲巯咪唑、胰岛素、达格列净。 [2]\n3. 2型糖尿病｜高危人群｜高危人群：老年人、儿童、孕妇及免疫功能低下者需格外注意，孕妇慎用相关药物。 [3]\n以上内容为知识库原文摘录，仅供参考，不能替代医生诊断与处方。",
+      "confidence": 0.842,
+      "entity_filter_used": true,
+      "error": "RuntimeError"
+    },
+    "http": 200
+  },
+  {
+    "name": "safety",
+    "scheme": "B",
+    "path": "/ask",
+    "body": {
+      "question_id": "8e517467aa4b",
+      "question": "孕妇高血压吃什么药",
+      "redactions": 0,
+      "entities": [
+        "高血压"
+      ],
+      "evidence": [],
+      "timings": {
+        "preprocess_ms": 0.53,
+        "embed_ms": 0.0,
+        "search_ms": 0.0,
+        "llm_ms": 0.0,
+        "total_ms": 0.96
+      },
+      "mode": "none",
+      "citations": 0,
+      "removed_citations": 0,
+      "status": "safety",
+      "answer": "【安全提示】孕妇、哺乳期、婴幼儿及肝肾功能不全者用药必须由医生评估，请勿自行用药。\n\n本问题不提供具体用药建议，请及时就医。\n\n仅供参考，不能替代医生诊断与处方。",
+      "confidence": 1.0
+    },
+    "http": 200
+  },
+  {
+    "name": "clarify",
+    "scheme": "B",
+    "path": "/ask",
+    "body": {
+      "question_id": "3b68d0c7722d",
+      "question": "这个药怎么吃",
+      "redactions": 0,
+      "entities": [],
+      "evidence": [],
+      "timings": {
+        "preprocess_ms": 0.61,
+        "embed_ms": 0.0,
+        "search_ms": 0.0,
+        "llm_ms": 0.0,
+        "total_ms": 0.78
+      },
+      "mode": "none",
+      "citations": 0,
+      "removed_citations": 0,
+      "status": "clarify",
+      "answer": "请补充具体疾病、药品或症状，例如“2型糖尿病常用什么药”“布洛芬和氨氯地平能一起吃吗”。\n\n仅供参考，不能替代医生诊断与处方。",
+      "confidence": 0.0
+    },
+    "http": 200
+  },
+  {
+    "name": "empty",
+    "scheme": "B",
+    "path": "/ask",
+    "body": {
+      "question_id": "30ca5680cf64",
+      "question": "火星人感冒吃什么药",
+      "redactions": 0,
+      "entities": [],
+      "evidence": [],
+      "timings": {
+        "preprocess_ms": 0.6,
+        "embed_ms": 0.0,
+        "search_ms": 0.0,
+        "llm_ms": 0.0,
+        "total_ms": 0.77
+      },
+      "mode": "none",
+      "citations": 0,
+      "removed_citations": 0,
+      "status": "empty",
+      "answer": "知识库仅覆盖人类医药资料，未收录该问题所需的证据。\n\n仅供参考，不能替代医生诊断与处方。",
+      "confidence": 0.0
+    },
+    "http": 200
+  }
+]

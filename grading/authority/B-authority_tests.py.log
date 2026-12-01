@@ -1,0 +1,12 @@
+test_chunks_have_factual_scope_and_provenance (__main__.AuthorityTests.test_chunks_have_factual_scope_and_provenance) ... ok
+test_empty_or_invalid_fact_anchors_rejected (__main__.AuthorityTests.test_empty_or_invalid_fact_anchors_rejected) ... ok
+test_missing_evidence_anchor_blocks_source (__main__.AuthorityTests.test_missing_evidence_anchor_blocks_source) ... ok
+test_review_required_blocks_then_approval_publishes_once (__main__.AuthorityTests.test_review_required_blocks_then_approval_publishes_once) ... ok
+test_review_switch_can_disable_pending (__main__.AuthorityTests.test_review_switch_can_disable_pending) ... ok
+test_url_allowlist_and_credential_rejection (__main__.AuthorityTests.test_url_allowlist_and_credential_rejection) ... ok
+test_fallback_keeps_source_scope (__main__.RetrievalScopeTests.test_fallback_keeps_source_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.639s
+
+OK

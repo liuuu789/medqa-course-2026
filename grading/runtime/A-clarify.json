@@ -1,0 +1,76 @@
+{
+  "scheme": "A",
+  "path": "/ask",
+  "body": {
+    "question_id": "3b98b2266527",
+    "question": "这个药怎么吃",
+    "answer": "请补充具体的疾病名、药品名或症状，例如“高血压吃什么药”“布洛芬和氨氯地平能一起吃吗”。\n\n（本回答基于教学知识图谱，仅供学习参考，不能替代医生诊断与处方。）",
+    "status": "clarify",
+    "intent": "ask_drug",
+    "entity": "",
+    "entities": [],
+    "confidence": 0.3,
+    "confidence_detail": {
+      "ner": 0.0,
+      "intent": 0.687
+    },
+    "evidence": {
+      "backend": "neo4j",
+      "cypher": "",
+      "params": {},
+      "rows": [],
+      "doc_ids": [],
+      "sources": [
+        "临床诊疗指南（教学模拟版）",
+        "药品说明书（教学模拟版）"
+      ]
+    },
+    "timings": {
+      "preprocess_ms": 0.39,
+      "ner_ms": 125.71,
+      "intent_ms": 35.09,
+      "query_ms": 0.0,
+      "answer_ms": 0.01,
+      "model_ms": 160.8,
+      "total_ms": 162.68
+    },
+    "trace": [
+      {
+        "stage": "preprocess",
+        "status": "ok",
+        "detail": "归一化后长度 6"
+      },
+      {
+        "stage": "ner",
+        "status": "empty",
+        "detail": [],
+        "confidence": 0.0
+      },
+      {
+        "stage": "intent",
+        "status": "ok",
+        "detail": "ask_drug",
+        "confidence": 0.687
+      },
+      {
+        "stage": "parse",
+        "status": "skip",
+        "detail": {
+          "cypher": "",
+          "params": {}
+        }
+      },
+      {
+        "stage": "query",
+        "status": "empty",
+        "detail": "0 条结果"
+      },
+      {
+        "stage": "answer",
+        "status": "clarify",
+        "detail": "置信度 0.3"
+      }
+    ]
+  },
+  "http": 200
+}

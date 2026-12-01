@@ -1,0 +1,17 @@
+{
+  "scheme": "B",
+  "path": "/health",
+  "body": {
+    "mongo": true,
+    "qdrant": true,
+    "points": 11235,
+    "raw_docs": 11235,
+    "clean_docs": 11235,
+    "ollama": true,
+    "status": "up",
+    "embed_model": "qwen3-embedding:0.6b",
+    "llm_model": "gpt-4o-mini",
+    "llm_key_configured": false
+  },
+  "http": 200
+}

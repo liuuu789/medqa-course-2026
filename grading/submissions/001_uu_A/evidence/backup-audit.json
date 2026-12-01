@@ -1,0 +1,98 @@
+{
+  "package": "backup-20261119-184220.tar.gz",
+  "size_mb": 4.34,
+  "file_count": 68,
+  "categories": {
+    "配置": [
+      ".env.example",
+      "config.py",
+      "docker-compose.yml",
+      "Dockerfile",
+      "requirements.txt",
+      "up.ps1",
+      "up.sh"
+    ],
+    "代码": [
+      "acceptance.py",
+      "assets.py",
+      "backup/__init__.py",
+      "backup/backup.py",
+      "backup/healthcheck.py",
+      "backup/publish.py",
+      "backup/scheduler.py",
+      "backup/sensitive.py",
+      "bootstrap.py",
+      "build_graph.py",
+      "clean.py",
+      "config.py",
+      "corpus_gen.py",
+      "evaluate_models.py",
+      "GUI.py",
+      "ingest.py",
+      "kb/__init__.py",
+      "kb/authority.py",
+      "kb/auto_add.py",
+      "kb/publish.py",
+      "kb/question_bank.py",
+      "kb/watcher.py",
+      "models.py",
+      "parser.py",
+      "qa_service.py",
+      "retention.py",
+      "schema.py",
+      "segment.py",
+      "train.py",
+      "verify.py"
+    ],
+    "词典": [
+      "resource/authority/sources.json",
+      "resource/dict/drug_alias.json",
+      "resource/dict/entity_dict.json",
+      "resource/dict/entity_table.json",
+      "resource/dict/interaction_rules.json",
+      "resource/dict/relation_candidates.jsonl",
+      "resource/dict/term_alias.json"
+    ],
+    "语料": [
+      "data/corpus/clean_docs.jsonl",
+      "data/corpus/question_bank.json",
+      "data/corpus/raw_docs.jsonl",
+      "data/corpus/triples.jsonl"
+    ],
+    "题库/集合导出": [
+      "data/authority/state.json"
+    ],
+    "脱敏日志摘要": [
+      "log-summary.json"
+    ],
+    "方案文档": [
+      "docs/model_challenge.jsonl",
+      "docs/方案.md",
+      "docs/质量与扩展设计.md",
+      "NOTES.md"
+    ],
+    "移动端壳": [
+      "mobile/android/app/build.gradle",
+      "mobile/android/app/src/main/AndroidManifest.xml",
+      "mobile/android/app/src/main/java/edu/demo/medqaa/MainActivity.java",
+      "mobile/android/build.gradle",
+      "mobile/android/README.md",
+      "mobile/android/settings.gradle",
+      "mobile/index.html",
+      "mobile/README_APP.txt"
+    ]
+  },
+  "category_counts": {
+    "配置": 7,
+    "代码": 30,
+    "词典": 7,
+    "语料": 4,
+    "题库/集合导出": 1,
+    "脱敏日志摘要": 1,
+    "方案文档": 4,
+    "移动端壳": 8
+  },
+  "excluded_present": [],
+  "sensitive_hits": {},
+  "sensitive_total": 0
+}

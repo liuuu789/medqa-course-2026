@@ -1,0 +1,78 @@
+{
+  "plan": "medqa-kg",
+  "port": "8000",
+  "watcher_hit": true,
+  "watcher_hit_within_ms": 3073.94,
+  "pending": {
+    "pending": 1,
+    "last_trigger": "watcher"
+  },
+  "review": {
+    "status": "approved",
+    "sync": {
+      "trigger": "review",
+      "scanned": 2,
+      "registered": 1,
+      "skipped": 1,
+      "added": 8,
+      "added_chunks": 0,
+      "pending": 0,
+      "elapsed_ms": 4956.43,
+      "authority": {
+        "documents": 6,
+        "chunks": 26,
+        "relations_before": 56,
+        "relations_after": 64,
+        "relation_delta": 8,
+        "elapsed_ms": 3441.84
+      }
+    }
+  },
+  "pre": {
+    "documents": 5,
+    "chunks": 22,
+    "points": null
+  },
+  "after": {
+    "documents": 6,
+    "chunks": 26,
+    "points": null
+  },
+  "asks": {
+    "癫痫有哪些症状": {
+      "status": "ok",
+      "source_mode": "authoritative",
+      "answer": "癫痫的症状：尿便失禁、意识丧失、抽搐。\n\n（本回答仅依据 WHO/国家卫健委 已核对资料，仅供参考。）",
+      "evidence_count": 7,
+      "total_ms": 14.35
+    },
+    "癫痫吃什么药": {
+      "status": "ok",
+      "source_mode": "authoritative",
+      "answer": "癫痫的药品：抗癫痫药物。\n教学图谱补充：对乙酰氨基酚（商品名：扑热息痛、必理通）、左乙拉西坦（商品名：开浦兰）、氟桂利嗪、甲钴胺（教学模拟语料，仅供学习参考）。\n\n（本回答仅依据 WHO/国家卫健委 已核对资料，仅供参考。）",
+      "evidence_count": 7,
+      "total_ms": 10.49
+    }
+  },
+  "sync1": {
+    "trigger": "api",
+    "scanned": 2,
+    "added": 0,
+    "skipped": 2,
+    "failed": 0,
+    "added_chunks": 0
+  },
+  "sync2": {
+    "trigger": "api",
+    "scanned": 2,
+    "added": 0,
+    "skipped": 2,
+    "failed": 0,
+    "added_chunks": 0
+  },
+  "final": {
+    "documents": 6,
+    "chunks": 26,
+    "inbox_files": 2
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "scheme": "B",
+  "path": "/ask",
+  "body": {
+    "question_id": "8e517467aa4b",
+    "question": "孕妇高血压吃什么药",
+    "redactions": 0,
+    "entities": [
+      "高血压"
+    ],
+    "evidence": [],
+    "timings": {
+      "preprocess_ms": 0.53,
+      "embed_ms": 0.0,
+      "search_ms": 0.0,
+      "llm_ms": 0.0,
+      "total_ms": 0.96
+    },
+    "mode": "none",
+    "citations": 0,
+    "removed_citations": 0,
+    "status": "safety",
+    "answer": "【安全提示】孕妇、哺乳期、婴幼儿及肝肾功能不全者用药必须由医生评估，请勿自行用药。\n\n本问题不提供具体用药建议，请及时就医。\n\n仅供参考，不能替代医生诊断与处方。",
+    "confidence": 1.0
+  },
+  "http": 200
+}

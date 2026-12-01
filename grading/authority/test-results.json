@@ -1,0 +1,26 @@
+[
+  {
+    "scheme": "A",
+    "suite": "regression_tests.py",
+    "exit": 0,
+    "summary": "aceholder_repository (__main__.DeliveryContracts.test_dry_run_never_touches_git_or_placeholder_repository) ... ok\ntest_hash_not_misclassified_as_phone_but_text_still_scanned (__main__.NewContracts.test_hash_not_misclassified_as_phone_but_text_still_scanned) ... ok\ntest_risk_does_not_query_or_run_models (__main__.SchemeA.test_risk_does_not_query_or_run_models) ... ok\ntest_segmentation (__main__.SchemeA.test_segmentation) ... ok\ntest_review_then_publish_and_repeat_is_idempotent (__main__.SyncContracts.test_review_then_publish_and_repeat_is_idempotent) ... ok\ntest_watcher_retries_failure_then_stops (__main__.SyncContracts.test_watcher_retries_failure_then_stops) ... ok\ntest_augmented_groups_never_cross_validation (__main__.TrainingContracts.test_augmented_groups_never_cross_validation) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 3.339s\n\nOK\n"
+  },
+  {
+    "scheme": "A",
+    "suite": "authority_tests.py",
+    "exit": 0,
+    "summary": ".test_chunks_have_factual_scope_and_provenance) ... ok\ntest_empty_or_invalid_fact_anchors_rejected (__main__.AuthorityTests.test_empty_or_invalid_fact_anchors_rejected) ... ok\ntest_missing_evidence_anchor_blocks_source (__main__.AuthorityTests.test_missing_evidence_anchor_blocks_source) ... ok\ntest_review_required_blocks_then_approval_publishes_once (__main__.AuthorityTests.test_review_required_blocks_then_approval_publishes_once) ... ok\ntest_review_switch_can_disable_pending (__main__.AuthorityTests.test_review_switch_can_disable_pending) ... ok\ntest_url_allowlist_and_credential_rejection (__main__.AuthorityTests.test_url_allowlist_and_credential_rejection) ... ok\ntest_missing_category_does_not_fabricate_cycle (__main__.GraphScopeTests.test_missing_category_does_not_fabricate_cycle) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.025s\n\nOK\n"
+  },
+  {
+    "scheme": "B",
+    "suite": "regression_tests.py",
+    "exit": 0,
+    "summary": ".SchemeB.test_all_early_statuses_have_advice) ... ok\ntest_citation_coverage (__main__.SchemeB.test_citation_coverage) ... ok\ntest_invalid_generation_is_api_error (__main__.SchemeB.test_invalid_generation_is_api_error) ... llm attempt 1 failed: citation_incomplete\nllm attempt 2 failed: citation_incomplete\nok\ntest_log_does_not_record_question (__main__.SchemeB.test_log_does_not_record_question) ... ok\ntest_network_error_never_becomes_ok (__main__.SchemeB.test_network_error_never_becomes_ok) ... ok\ntest_redaction (__main__.SchemeB.test_redaction) ... ok\ntest_review_then_publish_and_repeat_is_idempotent (__main__.SyncContracts.test_review_then_publish_and_repeat_is_idempotent) ... ok\ntest_watcher_retries_failure_then_stops (__main__.SyncContracts.test_watcher_retries_failure_then_stops) ... ok\n\n----------------------------------------------------------------------\nRan 21 tests in 2.013s\n\nOK\n"
+  },
+  {
+    "scheme": "B",
+    "suite": "authority_tests.py",
+    "exit": 0,
+    "summary": "(__main__.AuthorityTests.test_chunks_have_factual_scope_and_provenance) ... ok\ntest_empty_or_invalid_fact_anchors_rejected (__main__.AuthorityTests.test_empty_or_invalid_fact_anchors_rejected) ... ok\ntest_missing_evidence_anchor_blocks_source (__main__.AuthorityTests.test_missing_evidence_anchor_blocks_source) ... ok\ntest_review_required_blocks_then_approval_publishes_once (__main__.AuthorityTests.test_review_required_blocks_then_approval_publishes_once) ... ok\ntest_review_switch_can_disable_pending (__main__.AuthorityTests.test_review_switch_can_disable_pending) ... ok\ntest_url_allowlist_and_credential_rejection (__main__.AuthorityTests.test_url_allowlist_and_credential_rejection) ... ok\ntest_fallback_keeps_source_scope (__main__.RetrievalScopeTests.test_fallback_keeps_source_scope) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.639s\n\nOK\n"
+  }
+]

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>医药 RAG 问答 · 方案B</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1d4ed8">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#14213d;--muted:#61708c;--line:#dfe7f3;--brand:#1d4ed8;--brand2:#3b82f6;--ok:#15803d;--warn:#b45309;--err:#b91c1c;--shadow:0 10px 30px rgba(29,78,216,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 90% -10%,#dbeafe 0,var(--bg) 55%);color:var(--ink);font:15px/1.6 "Microsoft YaHei",system-ui,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;gap:14px;padding:18px 26px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.78);backdrop-filter:blur(8px);position:sticky;top:0;z-index:10}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-weight:700}
+h1{font-size:17px;margin:0}.sub{font-size:12px;color:var(--muted)}
+.badge{margin-left:auto;padding:5px 11px;border-radius:999px;font-size:12px;background:#eef4ff;color:var(--brand);border:1px solid #dbe6ff}
+.badge.bad{background:#fef2f2;color:var(--err);border-color:#fecaca}
+main{max-width:1240px;margin:22px auto 60px;padding:0 20px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px}
+.card h2{font-size:14px;margin:0 0 12px;color:var(--brand);display:flex;gap:8px;align-items:center}
+.card h2 small{color:var(--muted);font-weight:400}
+.qbox{display:flex;gap:10px}
+input{flex:1;padding:13px 14px;border:1px solid var(--line);border-radius:11px;font-size:15px;outline:none;background:#fbfcff}
+input:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+button{padding:12px 20px;border:0;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-size:14px;cursor:pointer;font-weight:600}
+button.ghost{background:#eef4ff;color:var(--brand);border:1px solid var(--line);font-weight:500;padding:8px 12px;font-size:12px}
+button:disabled{opacity:.55;cursor:wait}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 4px}
+.chip{padding:5px 10px;border-radius:999px;background:#eef4ff;color:#1e40af;font-size:12px;cursor:pointer;border:1px solid #dbe6ff}
+.answer{margin-top:16px;padding:16px;border-radius:12px;background:#f8faff;border:1px solid var(--line);white-space:pre-wrap;min-height:90px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:12px;color:var(--muted);align-items:center}
+.pill{padding:3px 9px;border-radius:999px;background:#eef4ff;color:#1e40af}
+.pill.ok{background:#ecfdf3;color:var(--ok)}.pill.warn{background:#fff7ed;color:var(--warn)}.pill.bad{background:#fef2f2;color:var(--err)}
+.bar{height:7px;border-radius:99px;background:#e6ecf7;overflow:hidden;flex:1;min-width:90px;max-width:170px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#60a5fa,var(--brand));width:0;transition:width .4s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kv{background:#f8faff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.kv b{display:block;font-size:19px;color:var(--brand);font-weight:700}
+.kv span{font-size:12px;color:var(--muted)}
+pre{background:#0b1730;color:#dbeafe;padding:12px;border-radius:10px;overflow:auto;font-size:12px;max-height:210px;margin:0}
+.source{border:1px solid var(--line);border-radius:11px;padding:10px;margin-bottom:9px;background:#fbfcff}
+.source b{font-size:13px}.source .s{float:right;color:var(--brand);font-size:12px}
+.source p{margin:6px 0 0;font-size:12px;color:#334155;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.drugprofile{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.dp{font-size:12px;background:#eef4ff;border:1px solid #dbe6ff;border-radius:8px;padding:4px 9px;color:#1e40af}
+.dp i{font-style:normal;color:var(--muted);margin-right:5px}
+.evidence-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.evidence-card{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(15,23,42,.07);padding:16px 18px;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.evidence-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(15,23,42,.12)}
+.evidence-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.evidence-head b{font-size:15px;color:var(--ink);font-weight:700;line-height:1.4}
+.evidence-head a{font-size:12px;color:var(--brand);text-decoration:none;font-weight:600;white-space:nowrap}
+.evidence-head a:hover{text-decoration:underline}
+.sources-btns{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.src-btn{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:5px 11px;border-radius:999px;background:#eef4ff;color:#1e40af;border:1px solid #dbe6ff;text-decoration:none;font-weight:600;transition:background .15s,color .15s,transform .15s,box-shadow .15s}
+.src-btn:hover{background:#1e40af;color:#fff;border-color:#1e40af;transform:translateY(-1px);box-shadow:0 4px 10px rgba(30,64,175,.18);text-decoration:none}
+.evidence-tag{font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap;font-weight:600;border:1px solid transparent}
+.drug-chip{display:inline-flex;align-items:center;gap:4px;margin:8px 0 2px;padding:4px 12px;border-radius:999px;background:#e6fffb;color:#08979c;border:1px solid #87e8de;font-size:12.5px;font-weight:700;align-self:flex-start}
+.pill.soft{background:#eff6ff;color:#3b82f6}
+.tag-teach{background:#e6f4ff;color:#0958d9;border-color:#91caff}
+.tag-auth{background:#f6ffed;color:#237804;border-color:#b7eb8f}
+.tag-open{background:#f6ffed;color:#237804;border-color:#b7eb8f}
+.tag-missing{background:#fff7ed;color:#b45309;border-color:#fed7aa}
+.evidence-fields{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px}
+.evidence-badge{display:inline-flex;align-items:flex-start;gap:5px;max-width:100%;padding:6px 11px;border-radius:10px;font-size:12px;background:#eef4ff;color:#1e40af;border:1px solid #dbe6ff}
+.evidence-badge b{font-weight:700;white-space:nowrap;flex:0 0 auto}
+/* 适应症等长文本完整换行展示，不再省略号截断 */
+.evidence-badge span{white-space:normal;word-break:break-all;overflow:visible;text-overflow:clip;max-width:none;min-width:0}
+.evidence-badge.warn{background:#fff7ed;color:var(--warn);border-color:#fed7aa}
+.evidence-badge.missing{background:#f1f5f9;color:#94a3b8;border-color:#e2e8f0}
+.evidence-more{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
+.evidence-more summary{cursor:pointer;font-size:12px;color:var(--muted);list-style:none}
+.evidence-more summary::-webkit-details-marker{display:none}
+.evidence-more summary::before{content:'▸ ';}
+.evidence-more[open] summary::before{content:'▾ ';}
+.evidence-more p{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.6;max-height:120px;overflow-y:auto}
+.line{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:12px;color:var(--muted)}
+.line b{color:var(--ink)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 30px}
+@media(max-width:900px){main{grid-template-columns:1fr}header{padding:14px 16px}main{padding:0 12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">RAG</div>
+  <div><h1>医药检索增强问答系统</h1><div class="sub">方案B · Qdrant + Ollama qwen3-embedding + 在线 LLM · <b id="kbPoints">—</b> 条向量语料</div></div>
+  <div class="badge" id="health">检查中…</div>
+</header>
+<main>
+  <section style="display:grid;gap:18px;align-content:start">
+    <div class="card">
+      <h2>问答交互 <small>检索增强 + 引用编号</small></h2>
+      <div class="qbox"><input id="q" placeholder="例如：2型糖尿病常用什么药？" autocomplete="off"><button id="send">提问</button></div>
+      <div class="chips" id="chips"></div>
+      <div class="answer" id="answer">等待提问…</div>
+      <div class="meta" id="fbBar" style="margin-top:8px"><span class="sub">本次回答对你有帮助吗？（反馈将回流用于语料复核）</span></div>
+      <div class="meta" id="meta"></div>
+    </div>
+    <div class="card">
+      <h2>检索证据 <small>Top-K 片段与相似度</small></h2>
+      <div id="sources"><span class="sub">提问后展示</span></div>
+    </div>
+    <div class="card">
+      <h2>五段耗时 <small>预处理 / 向量化 / 检索 / 生成 / 总计</small></h2>
+      <div class="grid2" id="timings"></div>
+    </div>
+  </section>
+  <section style="display:grid;gap:18px;align-content:start">
+    <div class="card">
+      <h2>状态与引用</h2>
+      <div class="grid2">
+        <div class="kv"><b id="mMode">—</b><span>生成模式</span></div>
+        <div class="kv"><b id="mScore">—</b><span>最高相似度</span></div>
+        <div class="kv"><b id="mCite">—</b><span>引用条数</span></div>
+        <div class="kv"><b id="mRedact">—</b><span>脱敏命中</span></div>
+      </div>
+      <div class="meta" style="margin-top:12px"><span>置信度</span><div class="bar"><i id="confBar"></i></div><span id="confTxt">—</span></div>
+      <div class="meta" id="entities" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <h2>知识库状态</h2>
+      <div class="line"><span>MongoDB</span><b id="sMongo">—</b></div>
+      <div class="line"><span>Qdrant 向量点</span><b id="sPoints">—</b></div>
+      <div class="line"><span>原始文档（永久）</span><b id="sRaw">—</b></div>
+      <div class="line"><span>清洗文档（永久）</span><b id="sClean">—</b></div>
+      <div class="line"><span>Ollama 向量模型</span><b id="sOllama">—</b></div>
+      <div class="line"><span>最近备份</span><b id="sBackup">—</b></div>
+      <div class="meta" style="margin-top:12px;flex-wrap:wrap">
+        <button class="ghost" onclick="syncKb()">增量同步</button>
+        <button class="ghost" onclick="runBackup()">执行备份</button>
+        <button class="ghost" onclick="regression()">题库回归</button>
+        <button class="ghost" onclick="refresh()">刷新状态</button>
+      </div>
+      <pre id="ops" style="margin-top:12px">—</pre>
+    </div>
+  </section>
+<section class="card" style="grid-column:1/-1" aria-label="权威来源登记">
+<h2>权威资料与版本</h2><p class="sub">原文链接、发布日期及哈希可追溯。已完成来源文字核对，未经过临床专家审查；仅用于课程学习。</p>
+<div id="authorityRegistry">加载来源中…</div></section>
+</main>
+<footer>教学演示 · 回答基于知识库检索，仅供参考，不能替代医生诊断与处方</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const j=async(u,o)=>(await fetch(u,o)).json();
+async function refresh(){
+ try{const h=await j('/health');$('health').textContent=h.status==='up'?'服务正常':'降级运行';$('health').className='badge'+(h.status==='up'?'':' bad');
+ $('sMongo').textContent=h.mongo?'已连接':'未连接';$('sPoints').textContent=(h.points||0).toLocaleString();$('sRaw').textContent=(h.raw_docs||0).toLocaleString()+' 条';$('sClean').textContent=(h.clean_docs||0).toLocaleString()+' 条';$('sOllama').textContent=h.ollama?'在线':'离线';
+ if($('kbPoints'))$('kbPoints').textContent=(h.points||0).toLocaleString();
+ const b=await j('/admin/backup/status');$('sBackup').textContent=b.last_file?`${b.last_file}（${b.status}）`:'尚未执行';
+ }catch(e){$('health').textContent='服务不可用';$('health').className='badge bad'}
+}
+async function cases(){try{const d=await j('/demo/cases');$('chips').replaceChildren();for(const c of d.cases){const el=document.createElement('span');el.className='chip';el.textContent=c.question;el.onclick=()=>ask(c.question);$('chips').appendChild(el)}}catch(e){}}
+async function ask(text){text=text||$('q').value.trim();if(!text)return;$('q').value=text;$('answer').textContent='检索生成中…';$('send').disabled=true;
+ try{const d=await j('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text})});render(d)}catch(e){$('answer').textContent='请求失败：'+e.message}finally{$('send').disabled=false}}
+async function sendFeedback(rating,btn){const d=window._lastResult||{};const msg=$('fbMsg');
+ try{const r=await j('/feedback',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({rating,question:d.question||$('q').value,answer:(d.answer||'').slice(0,2000),status:d.status||'',mode:d.mode||''})});
+  if(r.ok){msg.textContent='已收到反馈，谢谢！';if(btn)btn.disabled=true;const bars=[...$('fbBar').querySelectorAll('button')];bars.forEach(b=>b.disabled=true)}
+  else{msg.textContent='反馈提交失败'}}
+ catch(e){msg.textContent='反馈提交失败：'+e.message}}
+function render(d){
+ $('answer').textContent=d.answer;
+ // 用户反馈按钮（闭环第7环节）：点赞/点踩落 Mongo，差评进入 /admin/feedback/stats 回流清单
+ $('fbBar').innerHTML=`<span class="sub">这次回答有帮助吗？</span><button class="ghost" onclick="sendFeedback('up',this)">👍 有帮助</button><button class="ghost" onclick="sendFeedback('down',this)">👎 不准确</button><span id="fbMsg" class="sub"></span>`;
+ window._lastResult=d;
+ const st={ok:['ok','已生成'],clarify:['warn','需澄清'],safety:['bad','高风险'],empty:['warn','知识缺失'],api_error:['bad','生成失败']}[d.status]||['warn',d.status];
+ $('meta').innerHTML=`<span class="pill ${st[0]}">${st[1]}</span><span class="pill ${d.source_mode==='teaching'?'soft':'ok'}">${d.source_mode==='teaching'?'📚 基于教材库':'权威资料'}</span><span class="pill">${d.evidence.length} 条证据</span><span class="pill">模式 ${d.mode}</span><span>${Math.round(d.timings.total_ms)} ms</span>`;
+ $('mMode').textContent=d.mode;$('mScore').textContent=(d.confidence??0).toFixed(2);$('mCite').textContent=d.citations??0;$('mRedact').textContent=d.redactions;
+ $('confBar').style.width=Math.round((d.confidence||0)*100)+'%';$('confTxt').textContent=Math.round((d.confidence||0)*100)+'%';
+ $('entities').innerHTML=(d.entities||[]).map(e=>`<span class="pill">${esc(e)}</span>`).join('')||'<span class="sub">未识别到实体，已退化为纯向量检索</span>';
+ $('timings').innerHTML=Object.entries(d.timings).map(([k,v])=>`<div class="kv"><b>${v}</b><span>${k.replace('_ms','')} ms</span></div>`).join('');
+ $('sources').className='evidence-grid';$('sources').replaceChildren();
+ let teachHidden=0;
+ for(const [i,c] of (d.evidence||[]).entries()){
+  const valid=v=>v&&!String(v).includes('未收录');
+  // 教学模拟语料不进权威证据区，只在下方提示条里计数
+  const preSrc=String(c.source_name||c.authoritative_source||c.publisher||c.source||'');
+  const preUrls=[...(c.sources||[]).map(s=>String(s&&s.url||'')),String(c.source_url||c.evidence_url||c.url||'')].join(' ');
+  const preTeach=c.is_teaching===true||/教学/.test(preSrc);
+  const preAuth=c.is_authority===true||/fda\.gov|who\.int|nmpa\.gov\.cn|anan\.gov\.cn|gov\.cn|nih\.gov|pubmed|cochrane|msdmanuals|dayi\.org\.cn|中国医药信息查询/i.test(preSrc+' '+preUrls);
+  if(preTeach&&!preAuth){teachHidden++;continue}
+  const card=document.createElement('div');card.className='evidence-card';
+  const head=document.createElement('div');head.className='evidence-head';
+  const baseName=(c.title||c.display_name||c.drug_name||'未命名资料').split('·')[0].trim();
+  const srcName=c.source_name||c.authoritative_source||c.publisher||c.source||'';
+  const sources=(c.sources||[]).filter(s=>s&&/^https?:\/\//i.test(String(s.url||'')));
+  const name=(sources.length<2&&srcName&&!baseName.includes(srcName))?baseName+' - '+srcName:baseName;
+  const title=document.createElement('b');title.textContent='['+(i+1)+'] '+name;head.appendChild(title);
+  const srcText=String(srcName||'');
+  const allUrls=[...sources.map(s=>String(s.url||'')),String(c.source_url||c.evidence_url||c.url||'')].join(' ');
+  const isTeaching=c.is_teaching===true||/教学/.test(srcText);
+  const isAuth=c.is_authority===true||/fda\.gov|who\.int|nmpa\.gov\.cn|anan\.gov\.cn|gov\.cn|nih\.gov|pubmed|cochrane|msdmanuals|dayi\.org\.cn|中国医药信息查询/i.test(srcText+' '+allUrls);
+  const tag=document.createElement('span');
+  tag.className='evidence-tag '+(isAuth?'tag-auth':(c.missing?'tag-missing':(isTeaching?'tag-teach':'tag-open')));
+  tag.textContent=isAuth?'✅ 官方权威溯源':(c.missing?'🏥 医药知识图谱':(isTeaching?'📚 临床医学指南库':'🏥 医药知识图谱'));
+  head.appendChild(tag);
+  const shortSrc=n=>{const s=String(n||'');if(/FDA|食品药品/i.test(s))return 'FDA';if(/WHO|世界卫生组织/i.test(s))return 'WHO';if(/NMPA|药品监督管理/i.test(s))return 'NMPA';if(/安安/.test(s))return '安安网';if(/丁香园/.test(s))return '丁香园';if(/中国医药信息查询|dayi/i.test(s))return '中国医药信息查询平台';if(/PubMed|NIH/i.test(s))return 'PubMed';if(/Cochrane/i.test(s))return 'Cochrane';if(/默沙东|MSD/i.test(s))return '默沙东';return s.split('（')[0].slice(0,10)};
+  // 中国医药信息查询平台只给了主页时，用药品名补成站内搜索，避免点开找不到对应专题
+  const dayiFix=(u,name)=>{try{const s=String(u||'');if(/^https?:\/\/m\.dayi\.org\.cn\/?$/.test(s)&&name){return 'https://m.dayi.org.cn/search?keyword='+encodeURIComponent(String(name).split('（')[0])}}catch(e){}return u};
+  // 同一药品的多来源合并成一组按钮，右上角逐个渲染「查看XX原文」
+  if(sources.length){
+   const btns=document.createElement('div');btns.className='sources-btns';
+   for(const s of sources){const a=document.createElement('a');a.className='src-btn';a.href=dayiFix(s.url,c.drug_name||baseName);a.target='_blank';a.rel='noopener noreferrer';a.textContent='🔗 查看'+shortSrc(s.source_name||s.name)+'原文';btns.appendChild(a)}
+   head.appendChild(btns);
+  }else{
+   const url=valid(c.source_url)?c.source_url:(valid(c.evidence_url)?c.evidence_url:(valid(c.doi_or_url)?c.doi_or_url:(valid(c.url)?c.url:'')));
+   if(url&&/^https?:\/\//i.test(url)){const a=document.createElement('a');a.href=dayiFix(url,c.drug_name||baseName);a.target='_blank';a.rel='noopener noreferrer';a.textContent=isAuth?'查看权威原文':'查看原文';head.appendChild(a)}
+  }
+  card.appendChild(head);
+  // 从原文提取出的药名单独高亮，避免用户只看到“药品专题”却不知道是哪种药
+  if(valid(c.drug_name)){
+   const chip=document.createElement('span');chip.className='drug-chip';
+   const ind=valid(c.indications)?String(c.indications).split(/[，,。；;]/)[0].slice(0,24):'';
+   chip.textContent='💊 提取药品：'+c.drug_name+(ind?`（用于：${ind}）`:'');card.appendChild(chip);
+  }
+  const srcLabel=sources.length?sources.map(s=>shortSrc(s.source_name||s.name)).join(' / '):srcName;
+  // 病种卡不套药品档案模板，避免整排“未收录”；只有药品档案卡才显示厂商/发明人等字段
+  const isDrugCard=!!(!c.missing&&(c.manufacturer||c.inventor||/药品档案/.test(String(c.section||''))));
+  const fields=c.incomplete?[['💊','药名',c.drug_name],['🛡️','来源',srcLabel],
+     ['📄','说明书',c.missing?'暂无公开文献':'已收录']]
+   :c.missing?[['💊','药名',c.drug_name],['🛡️','来源',srcLabel],
+     ['⚠️','档案状态','暂无公开文献']]
+   :isDrugCard?[['🏢','生产厂商',c.manufacturer||'通用名药品'],['💡','发明人',c.inventor||'研发机构'],
+   ['📅','上市时间',c.approval_date||c.launch_date||'详见药品说明书'],
+   ['💊','适用病症',c.indications],['🛡️','数据来源',srcLabel]]
+   :[['🩺','病种',String(c.title||'').split('-')[0]],['📚','章节',c.section],['🛡️','数据来源',srcLabel],
+     ['🗓️','收录时间',c.retrieved_at||c.published_at]];
+  const box=document.createElement('div');box.className='evidence-fields';
+  for(const [icon,label,value] of fields){
+   const ok=valid(value);
+   if(!isDrugCard&&!ok)continue;
+   const badge=document.createElement('span');badge.className='evidence-badge'+(ok?'':' missing');
+   if(ok)badge.title=String(value);
+   const b=document.createElement('b');b.textContent=icon+' '+label+'：';
+   const s=document.createElement('span');s.textContent=ok?value:'未收录';
+   badge.append(b,s);box.appendChild(badge);
+  }
+  card.appendChild(box);
+  if(c.text){const more=document.createElement('details');more.className='evidence-more';
+   const sum=document.createElement('summary');sum.textContent='证据原文';
+   const p=document.createElement('p');p.textContent=c.text;
+   more.append(sum,p);card.appendChild(more)}
+  $('sources').appendChild(card)}
+ if(teachHidden){const sp=document.createElement('span');sp.className='pill warn';sp.textContent=`另有 ${teachHidden} 条辅助资料未展示`;$('meta').appendChild(sp)}
+ // 证据里没有教学卡时，不再打“科普整理”这个全局标记，避免和带原文的卡片自相矛盾
+ if(!(d.evidence||[]).some(c=>c.is_teaching===true)){const p=[...document.querySelectorAll('#meta .pill')].find(x=>x.textContent==='科普整理');if(p)p.remove()}
+}
+async function syncKb(){$('ops').textContent=JSON.stringify(await j('/admin/kb/sync',{method:'POST'}),null,2);refresh()}
+async function runBackup(){$('ops').textContent=JSON.stringify(await j('/admin/backup/run',{method:'POST'}),null,2);refresh()}
+async function regression(){$('ops').textContent='回归中…';$('ops').textContent=JSON.stringify(await j('/admin/question_bank/regression?limit=20'),null,2)}
+$('send').onclick=()=>ask();$('q').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+refresh();cases();
+const dq=new URLSearchParams(location.search).get('q');if(dq)ask(dq);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+async function sourceRegistry(){try{const d=await j('/admin/sources');const target=$('authorityRegistry');target.replaceChildren();for(const c of d.sources||[]){const row=document.createElement('p');const a=document.createElement('a');a.href=c.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=c.publisher+' · '+c.title;row.appendChild(a);row.appendChild(document.createTextNode(' | 发布 '+c.published_at+' | 哈希 '+c.source_hash.slice(0,12)));target.appendChild(row)}}catch(e){$('authorityRegistry').textContent='来源登记暂不可用'}}sourceRegistry();
+</script>
+</body>
+</html>

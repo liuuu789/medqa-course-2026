@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>医药问答 · 移动端</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7f6;font:15px/1.6 "Microsoft YaHei",system-ui;color:#12312e}
+.bar{position:sticky;top:0;padding:14px 16px;background:#0f766e;color:#fff;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:#fbbf24;margin-right:6px;display:inline-block}
+.chat{padding:14px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr);padding-bottom:80px}
+.bubble{max-width:86%;padding:11px 13px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.me{justify-self:end;background:#0f766e;color:#fff;border-bottom-right-radius:4px}
+.bot{justify-self:start;background:#fff;border:1px solid #dce9e6;border-bottom-left-radius:4px}
+.meta{font-size:11px;color:#5d7a76;margin-top:6px}
+.input{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dce9e6}
+input{flex:1;padding:11px;border:1px solid #dce9e6;border-radius:10px;font-size:14px;outline:none}
+button{padding:10px 16px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-weight:600}
+</style>
+</head>
+<body>
+<div class="bar"><span><i class="dot" id="dot"></i>医药知识图谱问答</span><span style="font-size:12px;opacity:.85" id="stat">连接中</span></div>
+<div class="chat" id="chat">
+  <div class="bubble bot">你好，我是医药知识图谱助手。可以问我：高血压吃什么药？</div>
+</div>
+<div class="input"><input id="q" placeholder="输入疾病 / 药品 / 症状"><button onclick="send()">发送</button></div>
+<script>
+const API = location.origin;
+const $=id=>document.getElementById(id);
+async function health(){try{const r=await fetch(API+'/health');const h=await r.json();$('stat').textContent=h.status==='up'?'在线':'降级';$('dot').style.background=h.status==='up'?'#4ade80':'#fbbf24'}catch(e){$('stat').textContent='离线'}}
+async function examples(){try{const r=await fetch(API+'/demo/cases');const d=await r.json();const box=$('chat');d.cases.slice(0,3).forEach(c=>{const el=document.createElement('div');el.className='bubble bot';el.style.cursor='pointer';el.textContent='试试：'+c.question;el.onclick=()=>{$('q').value=c.question;send()};box.appendChild(el)})}catch(e){}}
+function add(text,cls,meta){const el=document.createElement('div');el.className='bubble '+cls;el.textContent=text;if(meta){const m=document.createElement('div');m.className='meta';m.textContent=meta;el.appendChild(m)}$('chat').appendChild(el);window.scrollTo(0,document.body.scrollHeight)}
+async function send(){const q=$('q').value.trim();if(!q)return;$('q').value='';add(q,'me');add('思考中…','bot');const thinking=$('chat').lastChild;try{const r=await fetch(API+'/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});const d=await r.json();thinking.textContent=d.answer;const m=document.createElement('div');m.className='meta';m.textContent=`${d.source_mode==='teaching'?'教学图谱':'权威资料'} · ${d.intent} · 置信度 ${d.confidence} · ${Math.round(d.timings.total_ms)}ms · ${d.evidence.rows.length} 条关系`;thinking.appendChild(m)}catch(e){thinking.textContent='请求失败：'+e.message}}
+health();examples();setInterval(health,30000);
+const dq=new URLSearchParams(location.search).get('q');if(dq){$('q').value=dq;send()}
+</script>
+</body>
+</html>

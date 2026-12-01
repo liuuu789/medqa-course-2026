@@ -1,0 +1,10 @@
+{
+  "name": "医药检索增强问答系统 · 方案B",
+  "short_name": "MedQA-RAG",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#1d4ed8",
+  "description": "基于 Qdrant + Ollama 向量化 + 在线 LLM 的医药 RAG 问答系统",
+  "icons": [{"src": "/icon.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"}]
+}

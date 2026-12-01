@@ -1,0 +1,95 @@
+{
+  "package": "backup-20261119-184235.tar.gz",
+  "size_mb": 2.39,
+  "file_count": 65,
+  "categories": {
+    "配置": [
+      ".env.example",
+      "config.py",
+      "docker-compose.yml",
+      "Dockerfile",
+      "requirements.txt",
+      "up.ps1",
+      "up.sh"
+    ],
+    "代码": [
+      "acceptance.py",
+      "backup/__init__.py",
+      "backup/backup.py",
+      "backup/healthcheck.py",
+      "backup/publish.py",
+      "backup/scheduler.py",
+      "backup/sensitive.py",
+      "bootstrap.py",
+      "clean.py",
+      "config.py",
+      "configure_llm.py",
+      "corpus_gen.py",
+      "GUI.py",
+      "ingest.py",
+      "kb/__init__.py",
+      "kb/authority.py",
+      "kb/publish.py",
+      "kb/sync.py",
+      "kb/watcher.py",
+      "parser.py",
+      "rag/__init__.py",
+      "rag/embed.py",
+      "rag/generate.py",
+      "rag/ingest.py",
+      "rag/pipeline.py",
+      "rag/redact.py",
+      "rag/safety.py",
+      "rag/store.py",
+      "retention.py",
+      "verify.py"
+    ],
+    "词典": [
+      "resource/authority/sources.json",
+      "resource/dict/drug_alias.json",
+      "resource/dict/entity_dict.json",
+      "resource/dict/interaction_rules.json",
+      "resource/dict/term_alias.json"
+    ],
+    "语料": [
+      "data/corpus/chunks.jsonl",
+      "data/corpus/clean_docs.jsonl",
+      "data/corpus/question_bank.json",
+      "data/corpus/raw_docs.jsonl"
+    ],
+    "题库/集合导出": [
+      "data/authority/chunks.json",
+      "data/authority/state.json"
+    ],
+    "脱敏日志摘要": [
+      "log-summary.json"
+    ],
+    "方案文档": [
+      "docs/方案.md",
+      "NOTES.md"
+    ],
+    "移动端壳": [
+      "mobile/android/app/build.gradle",
+      "mobile/android/app/src/main/AndroidManifest.xml",
+      "mobile/android/app/src/main/java/edu/demo/medqab/MainActivity.java",
+      "mobile/android/build.gradle",
+      "mobile/android/README.md",
+      "mobile/android/settings.gradle",
+      "mobile/index.html",
+      "mobile/README_APP.txt"
+    ]
+  },
+  "category_counts": {
+    "配置": 7,
+    "代码": 30,
+    "词典": 5,
+    "语料": 4,
+    "题库/集合导出": 2,
+    "脱敏日志摘要": 1,
+    "方案文档": 2,
+    "移动端壳": 8
+  },
+  "excluded_present": [],
+  "sensitive_hits": {},
+  "sensitive_total": 0
+}

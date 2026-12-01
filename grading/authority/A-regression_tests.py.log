@@ -1,0 +1,20 @@
+test_backup_blocks_dry_run_and_push (__main__.Common.test_backup_blocks_dry_run_and_push) ... backup blocked: sensitive_hits=1
+backup blocked: sensitive_hits=1
+ok
+test_backup_clean_package_excludes_weights_and_env (__main__.Common.test_backup_clean_package_excludes_weights_and_env) ... ok
+test_clean_semantics (__main__.Common.test_clean_semantics) ... ok
+test_scan_key_identity_private_key (__main__.Common.test_scan_key_identity_private_key) ... ok
+test_scanner_jsonl_and_redacted_report (__main__.Common.test_scanner_jsonl_and_redacted_report) ... ok
+test_watcher_detects_content_change (__main__.Common.test_watcher_detects_content_change) ... ok
+test_dry_run_never_touches_git_or_placeholder_repository (__main__.DeliveryContracts.test_dry_run_never_touches_git_or_placeholder_repository) ... ok
+test_hash_not_misclassified_as_phone_but_text_still_scanned (__main__.NewContracts.test_hash_not_misclassified_as_phone_but_text_still_scanned) ... ok
+test_risk_does_not_query_or_run_models (__main__.SchemeA.test_risk_does_not_query_or_run_models) ... ok
+test_segmentation (__main__.SchemeA.test_segmentation) ... ok
+test_review_then_publish_and_repeat_is_idempotent (__main__.SyncContracts.test_review_then_publish_and_repeat_is_idempotent) ... ok
+test_watcher_retries_failure_then_stops (__main__.SyncContracts.test_watcher_retries_failure_then_stops) ... ok
+test_augmented_groups_never_cross_validation (__main__.TrainingContracts.test_augmented_groups_never_cross_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.339s
+
+OK

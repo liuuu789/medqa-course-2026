@@ -1,0 +1,16 @@
+{
+  "scheme": "A",
+  "path": "/health",
+  "body": {
+    "neo4j": true,
+    "graph_backend": "neo4j",
+    "dict_entities": 792,
+    "ner_model": true,
+    "intent_model": true,
+    "threshold": 0.75,
+    "intent_target": 0.96,
+    "mongodb": true,
+    "status": "up"
+  },
+  "http": 200
+}

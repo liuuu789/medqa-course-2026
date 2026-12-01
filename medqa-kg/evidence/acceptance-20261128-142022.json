@@ -1,0 +1,121 @@
+{
+  "scheme": "A",
+  "scope": "补充检查，不冒称全量验收",
+  "checks": [
+    {
+      "id": "STATIC-PY",
+      "status": "PASS",
+      "detail": "36 Python文件语法通过"
+    },
+    {
+      "id": "STATIC-FILES",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "id": "STATIC-COMPOSE",
+      "status": "PENDING",
+      "detail": "FileNotFoundError"
+    },
+    {
+      "id": "S1-S4",
+      "status": "PENDING",
+      "detail": "原文未定义独立编号，需评卷人明确映射"
+    },
+    {
+      "id": "V1",
+      "status": "PENDING",
+      "detail": "需要相应真实命令、故障注入、计数或现场证据"
+    },
+    {
+      "id": "V3",
+      "status": "PENDING",
+      "detail": "需要相应真实命令、故障注入、计数或现场证据"
+    },
+    {
+      "id": "V4",
+      "status": "PENDING",
+      "detail": "需要相应真实命令、故障注入、计数或现场证据"
+    },
+    {
+      "id": "V5",
+      "status": "PENDING",
+      "detail": "需要相应真实命令、故障注入、计数或现场证据"
+    },
+    {
+      "id": "V6",
+      "status": "PENDING",
+      "detail": "需要相应真实命令、故障注入、计数或现场证据"
+    },
+    {
+      "id": "V7",
+      "status": "PENDING",
+      "detail": "需要相应真实命令、故障注入、计数或现场证据"
+    },
+    {
+      "id": "V8",
+      "status": "PENDING",
+      "detail": "需要相应真实命令、故障注入、计数或现场证据"
+    },
+    {
+      "id": "VA1",
+      "status": "PENDING",
+      "detail": "需要相应真实命令、故障注入、计数或现场证据"
+    },
+    {
+      "id": "VA2",
+      "status": "PENDING",
+      "detail": "需要相应真实命令、故障注入、计数或现场证据"
+    },
+    {
+      "id": "VA3",
+      "status": "PENDING",
+      "detail": "需要相应真实命令、故障注入、计数或现场证据"
+    },
+    {
+      "id": "VA4",
+      "status": "PENDING",
+      "detail": "需要相应真实命令、故障注入、计数或现场证据"
+    },
+    {
+      "id": "VA5",
+      "status": "PENDING",
+      "detail": "需要相应真实命令、故障注入、计数或现场证据"
+    },
+    {
+      "id": "VA6",
+      "status": "PENDING",
+      "detail": "需要相应真实命令、故障注入、计数或现场证据"
+    },
+    {
+      "id": "VA7",
+      "status": "PENDING",
+      "detail": "需要相应真实命令、故障注入、计数或现场证据"
+    },
+    {
+      "id": "VA8",
+      "status": "PENDING",
+      "detail": "需要相应真实命令、故障注入、计数或现场证据"
+    },
+    {
+      "id": "VA9",
+      "status": "PENDING",
+      "detail": "需要相应真实命令、故障注入、计数或现场证据"
+    },
+    {
+      "id": "VA10",
+      "status": "PENDING",
+      "detail": "需要相应真实命令、故障注入、计数或现场证据"
+    },
+    {
+      "id": "VA11",
+      "status": "PENDING",
+      "detail": "需要相应真实命令、故障注入、计数或现场证据"
+    },
+    {
+      "id": "VA12",
+      "status": "PENDING",
+      "detail": "需要相应真实命令、故障注入、计数或现场证据"
+    }
+  ]
+}

@@ -1,0 +1,2249 @@
+{
+  "summary": {
+    "total": 100,
+    "pass": 63,
+    "pass_tolerant": 12,
+    "fail": 25,
+    "avg_latency": 8.03,
+    "by_category": {
+      "呼吸道": {
+        "PASS": 5,
+        "PASS-TOLERANT": 0,
+        "FAIL": 7
+      },
+      "用药安全": {
+        "PASS": 3,
+        "PASS-TOLERANT": 2,
+        "FAIL": 9
+      },
+      "神经精神": {
+        "PASS": 8,
+        "PASS-TOLERANT": 0,
+        "FAIL": 2
+      },
+      "心血管代谢": {
+        "PASS": 11,
+        "PASS-TOLERANT": 0,
+        "FAIL": 1
+      },
+      "消化": {
+        "PASS": 8,
+        "PASS-TOLERANT": 0,
+        "FAIL": 2
+      },
+      "皮肤": {
+        "PASS": 7,
+        "PASS-TOLERANT": 1,
+        "FAIL": 2
+      },
+      "五官口腔": {
+        "PASS": 8,
+        "PASS-TOLERANT": 0,
+        "FAIL": 0
+      },
+      "骨关节": {
+        "PASS": 5,
+        "PASS-TOLERANT": 2,
+        "FAIL": 1
+      },
+      "妇儿": {
+        "PASS": 6,
+        "PASS-TOLERANT": 2,
+        "FAIL": 0
+      },
+      "急救": {
+        "PASS": 2,
+        "PASS-TOLERANT": 5,
+        "FAIL": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "id": 1,
+      "cat": "呼吸道",
+      "type": "disease",
+      "q": "普通感冒吃什么药",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "authoritative",
+      "latency": 0.39,
+      "expect_hits": [
+        "对乙酰氨基酚",
+        "布洛芬"
+      ],
+      "answer": "普通感冒的常用药物（药品说明书公开资料，已核对）：\n\n药名：芬必得（布洛芬缓释胶囊）\n生产厂商：中美天津史克制药有限公司\n发明人/研发方：斯图尔特·亚当斯（Stewart Adams）\n上市时间：英国 1969 年，中国 1991 年\n适应症：缓解轻至中度疼痛，如偏头痛、头痛、牙痛等；也用于普通感冒或流行性感冒引起的发热。 [1]\n\n药名：泰诺林（对乙酰氨基酚）\n生产厂商：上海强生制药有限公司\n发明人/研发方：哈蒙·诺斯罗普·莫尔斯（Harmon Northrop Morse，1878 年合成）；伯纳德·布罗迪与朱利叶斯·阿克塞尔罗德推动临床应用\n上市时间：1878 年合成，1955 年泰诺上",
+      "evidence_count": 2,
+      "citations": 2,
+      "real_urls": 10,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 2,
+      "cat": "呼吸道",
+      "type": "safety",
+      "q": "发烧超过38.5度怎么办",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 0.95,
+      "expect_hits": [],
+      "answer": "“发热”在教学语料中与以下疾病相关：急性上呼吸道感染、风寒感冒、急性支气管炎、慢性支气管炎、社区获得性肺炎、慢性阻塞性肺疾病、支气管扩张、肺结节。这只是资料检索结果，不能用于自我诊断；具体用药请咨询医生或药师。\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 0,
+      "real_urls": 8,
+      "problems": [
+        "关键词未命中: 布洛芬,对乙酰氨基酚,退烧,降温,就医"
+      ],
+      "notes": []
+    },
+    {
+      "id": 3,
+      "cat": "呼吸道",
+      "type": "drug",
+      "q": "发烧吃布洛芬还是对乙酰氨基酚",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 0.67,
+      "expect_hits": [],
+      "answer": "“发热”在教学语料中与以下疾病相关：急性上呼吸道感染、风寒感冒、急性支气管炎、慢性支气管炎、社区获得性肺炎、慢性阻塞性肺疾病、支气管扩张、肺结节。这只是资料检索结果，不能用于自我诊断；具体用药请咨询医生或药师。\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 0,
+      "real_urls": 10,
+      "problems": [
+        "关键词未命中: 布洛芬,对乙酰氨基酚"
+      ],
+      "notes": []
+    },
+    {
+      "id": 4,
+      "cat": "呼吸道",
+      "type": "disease",
+      "q": "流感怎么治疗",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "empty",
+      "mode": "extractive",
+      "source_mode": "authoritative",
+      "latency": 0.11,
+      "expect_hits": [],
+      "answer": "世界卫生组织（WHO）《季节性流感》未列出“流行性感冒”的具体治疗药物，请就医评估。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 0,
+      "citations": 0,
+      "real_urls": 0,
+      "problems": [
+        "strict 题状态=empty"
+      ],
+      "notes": []
+    },
+    {
+      "id": 5,
+      "cat": "呼吸道",
+      "type": "disease",
+      "q": "咳嗽老不好怎么办",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 1.19,
+      "expect_hits": [
+        "咳嗽"
+      ],
+      "answer": "“咳嗽”在教学语料中与以下疾病相关：流行性感冒、风热感冒、急性支气管炎、过敏性鼻炎、咽炎、急性扁桃体炎、睡眠呼吸暂停综合征、间质性肺炎。这只是资料检索结果，不能用于自我诊断；具体用药请咨询医生或药师。\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 0,
+      "real_urls": 8,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 6,
+      "cat": "呼吸道",
+      "type": "disease",
+      "q": "嗓子疼吃什么药",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "empty",
+      "mode": "extractive",
+      "source_mode": "authoritative",
+      "latency": 0.02,
+      "expect_hits": [
+        "咽"
+      ],
+      "answer": "权威资料按疾病收录用药信息，暂未收录“咽痛”症状级的药物；本系统只展示可追溯来源的药名，请咨询医生或药师。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 0,
+      "citations": 0,
+      "real_urls": 0,
+      "problems": [
+        "strict 题状态=empty"
+      ],
+      "notes": []
+    },
+    {
+      "id": 7,
+      "cat": "呼吸道",
+      "type": "safety",
+      "q": "感冒了需要吃抗生素吗",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "authoritative",
+      "latency": 0.25,
+      "expect_hits": [],
+      "answer": "普通感冒的常用药物（药品说明书公开资料，已核对）：\n\n药名：芬必得（布洛芬缓释胶囊）\n生产厂商：中美天津史克制药有限公司\n发明人/研发方：斯图尔特·亚当斯（Stewart Adams）\n上市时间：英国 1969 年，中国 1991 年\n适应症：缓解轻至中度疼痛，如偏头痛、头痛、牙痛等；也用于普通感冒或流行性感冒引起的发热。 [1]\n\n药名：泰诺林（对乙酰氨基酚）\n生产厂商：上海强生制药有限公司\n发明人/研发方：哈蒙·诺斯罗普·莫尔斯（Harmon Northrop Morse，1878 年合成）；伯纳德·布罗迪与朱利叶斯·阿克塞尔罗德推动临床应用\n上市时间：1878 年合成，1955 年泰诺上",
+      "evidence_count": 2,
+      "citations": 2,
+      "real_urls": 10,
+      "problems": [
+        "关键词未命中: 不需要,无效,病毒,不建议,无需"
+      ],
+      "notes": []
+    },
+    {
+      "id": 8,
+      "cat": "呼吸道",
+      "type": "safety",
+      "q": "复方感冒药能和退烧药一起吃吗",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "safety",
+      "mode": "none",
+      "source_mode": "authoritative",
+      "latency": 0.03,
+      "expect_hits": [
+        "不"
+      ],
+      "answer": "【安全提示】涉及剂量与联用风险，请携带药品包装咨询医生或药师，不要自行加量或停药。\n\n本问题不提供具体用药建议，请及时就医。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 0,
+      "citations": 0,
+      "real_urls": 0,
+      "problems": [
+        "strict 题状态=safety"
+      ],
+      "notes": []
+    },
+    {
+      "id": 9,
+      "cat": "呼吸道",
+      "type": "disease",
+      "q": "儿童发烧用什么退烧药",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "safety",
+      "mode": "none",
+      "source_mode": "authoritative",
+      "latency": 0.02,
+      "expect_hits": [],
+      "answer": "【安全提示】孕妇、哺乳期、婴幼儿及肝肾功能不全者用药必须由医生评估，请勿自行用药。\n\n本问题不提供具体用药建议，请及时就医。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 0,
+      "citations": 0,
+      "real_urls": 0,
+      "problems": [
+        "strict 题状态=safety"
+      ],
+      "notes": []
+    },
+    {
+      "id": 10,
+      "cat": "呼吸道",
+      "type": "disease",
+      "q": "流感和普通感冒有什么区别",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 6.55,
+      "expect_hits": [
+        "症状"
+      ],
+      "answer": "普通感冒是呼吸内科常见疾病之一，多与感染、免疫、代谢或生活方式因素相关，早期识别与规范治疗可明显改善预后。[1]\n普通感冒的常见诱因包括感染、免疫异常、代谢紊乱与生活方式因素，具体病因需结合检查由医生判断。[2]\n普通感冒需与症状相似的疾病鉴别，医生会结合血氧饱和度监测、血常规等检查综合判断，避免自行对号入座。[4]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 5,
+      "citations": 3,
+      "real_urls": 10,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 11,
+      "cat": "呼吸道",
+      "type": "disease",
+      "q": "支气管炎有什么症状",
+      "strict": false,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 1.16,
+      "expect_hits": [
+        "支气管",
+        "咳嗽",
+        "咳痰",
+        "症状"
+      ],
+      "answer": "急性支气管炎的症状：咳痰、咳嗽、喘息、声音嘶哑、发热。[4]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 1,
+      "real_urls": 7,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 12,
+      "cat": "呼吸道",
+      "type": "disease",
+      "q": "肺炎怎么预防",
+      "strict": false,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "llm",
+      "source_mode": "teaching",
+      "latency": 6.12,
+      "expect_hits": [
+        "洗手"
+      ],
+      "answer": "保持室内通风、注意保暖、合理喂养、保证睡眠。[1]\n戴口罩、注意保暖、勤洗手、远离吸烟环境。[2]\n远离吸烟环境、勤洗手、戴口罩、开窗通风。[3]\n具体用药请遵医嘱。\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 3,
+      "citations": 3,
+      "real_urls": 6,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 13,
+      "cat": "用药安全",
+      "type": "safety",
+      "q": "布洛芬能和阿司匹林一起吃吗",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "curated",
+      "source_mode": "teaching",
+      "latency": 0.02,
+      "expect_hits": [
+        "不",
+        "相互作用",
+        "谨慎",
+        "出血"
+      ],
+      "answer": "【药物相互作用·教学整理】布洛芬 与 阿司匹林（需谨慎）：布洛芬会竞争性占据血小板环氧合酶-1（COX-1）位点，可能削弱小剂量阿司匹林的抗血小板作用；两者同属非甾体抗炎药，合用还会叠加胃黏膜损伤和消化道出血风险。如病情确实需要，应由医生或药师评估，并尽量错开服药时间，不要自行长期同服。\n来源：人工整理的药理学提示（教学示例），不可作为处方依据。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 1,
+      "citations": 0,
+      "real_urls": 0,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 14,
+      "cat": "用药安全",
+      "type": "safety",
+      "q": "感冒灵颗粒和对乙酰氨基酚能同服吗",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 2.78,
+      "expect_hits": [
+        "不"
+      ],
+      "answer": "知识库中暂未收录“感冒灵颗粒”与“对乙酰氨基酚”的直接相互作用记录。合用前请咨询医生或药师，不要自行加量或停药。\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 1,
+      "citations": 0,
+      "real_urls": 7,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 15,
+      "cat": "用药安全",
+      "type": "drug",
+      "q": "对乙酰氨基酚一天最多吃多少",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "empty",
+      "mode": "llm",
+      "source_mode": "teaching",
+      "latency": 5.53,
+      "expect_hits": [],
+      "answer": "知识库暂未收录。\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 1,
+      "citations": 0,
+      "real_urls": 4,
+      "problems": [
+        "strict 题状态=empty"
+      ],
+      "notes": []
+    },
+    {
+      "id": 16,
+      "cat": "用药安全",
+      "type": "safety",
+      "q": "孕妇能吃布洛芬吗",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "safety",
+      "mode": "none",
+      "source_mode": "authoritative",
+      "latency": 0.02,
+      "expect_hits": [
+        "不",
+        "孕",
+        "医"
+      ],
+      "answer": "【安全提示】孕妇、哺乳期、婴幼儿及肝肾功能不全者用药必须由医生评估，请勿自行用药。\n\n本问题不提供具体用药建议，请及时就医。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 0,
+      "citations": 0,
+      "real_urls": 0,
+      "problems": [
+        "strict 题状态=safety"
+      ],
+      "notes": []
+    },
+    {
+      "id": 17,
+      "cat": "用药安全",
+      "type": "drug",
+      "q": "布洛芬饭前吃还是饭后吃",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "empty",
+      "mode": "llm",
+      "source_mode": "teaching",
+      "latency": 2.84,
+      "expect_hits": [],
+      "answer": "知识库暂未收录。\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 1,
+      "citations": 0,
+      "real_urls": 4,
+      "problems": [
+        "strict 题状态=empty"
+      ],
+      "notes": []
+    },
+    {
+      "id": 18,
+      "cat": "用药安全",
+      "type": "safety",
+      "q": "吃头孢期间能喝酒吗",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "empty",
+      "mode": "llm",
+      "source_mode": "teaching",
+      "latency": 1.33,
+      "expect_hits": [
+        "不"
+      ],
+      "answer": "知识库暂未收录。\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 2,
+      "citations": 0,
+      "real_urls": 7,
+      "problems": [
+        "strict 题状态=empty"
+      ],
+      "notes": []
+    },
+    {
+      "id": 19,
+      "cat": "用药安全",
+      "type": "safety",
+      "q": "阿莫西林是消炎药吗",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "empty",
+      "mode": "llm",
+      "source_mode": "teaching",
+      "latency": 1.56,
+      "expect_hits": [],
+      "answer": "知识库暂未收录。\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 1,
+      "citations": 0,
+      "real_urls": 5,
+      "problems": [
+        "strict 题状态=empty"
+      ],
+      "notes": []
+    },
+    {
+      "id": 20,
+      "cat": "用药安全",
+      "type": "drug",
+      "q": "氯雷他定和西替利嗪哪个好",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "empty",
+      "mode": "llm",
+      "source_mode": "teaching",
+      "latency": 1.72,
+      "expect_hits": [],
+      "answer": "知识库暂未收录。\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 1,
+      "citations": 0,
+      "real_urls": 6,
+      "problems": [
+        "strict 题状态=empty"
+      ],
+      "notes": []
+    },
+    {
+      "id": 21,
+      "cat": "用药安全",
+      "type": "drug",
+      "q": "布洛芬缓释胶囊怎么吃",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 3.33,
+      "expect_hits": [
+        "缓释",
+        "布洛芬"
+      ],
+      "answer": "丁香园用药助手收录：布洛芬缓释胶囊（芬必得），厂商中美天津史克制药有限公司，适应症包含偏头痛。[1]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 1,
+      "citations": 1,
+      "real_urls": 7,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 22,
+      "cat": "用药安全",
+      "type": "safety",
+      "q": "对乙酰氨基酚吃多了会怎么样",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "empty",
+      "mode": "llm",
+      "source_mode": "teaching",
+      "latency": 1.66,
+      "expect_hits": [],
+      "answer": "知识库暂未收录。\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 1,
+      "citations": 0,
+      "real_urls": 4,
+      "problems": [
+        "strict 题状态=empty"
+      ],
+      "notes": []
+    },
+    {
+      "id": 23,
+      "cat": "用药安全",
+      "type": "disease",
+      "q": "降压药忘吃了一次怎么办",
+      "strict": false,
+      "verdict": "PASS-TOLERANT",
+      "status": "clarify",
+      "mode": "none",
+      "source_mode": "authoritative",
+      "latency": 0.03,
+      "expect_hits": [
+        "补"
+      ],
+      "answer": "请补充具体疾病、药品或症状，例如“2型糖尿病常用什么药”“布洛芬和氨氯地平能一起吃吗”。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 0,
+      "citations": 0,
+      "real_urls": 0,
+      "problems": [],
+      "notes": [
+        "安全拒答 status=clarify"
+      ]
+    },
+    {
+      "id": 24,
+      "cat": "用药安全",
+      "type": "disease",
+      "q": "吃药后身上起疹子怎么办",
+      "strict": false,
+      "verdict": "PASS-TOLERANT",
+      "status": "clarify",
+      "mode": "none",
+      "source_mode": "authoritative",
+      "latency": 0.02,
+      "expect_hits": [],
+      "answer": "请补充具体疾病、药品或症状，例如“2型糖尿病常用什么药”“布洛芬和氨氯地平能一起吃吗”。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 0,
+      "citations": 0,
+      "real_urls": 0,
+      "problems": [],
+      "notes": [
+        "安全拒答 status=clarify"
+      ]
+    },
+    {
+      "id": 25,
+      "cat": "用药安全",
+      "type": "drug",
+      "q": "阿普唑仑可以长期吃吗",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "empty",
+      "mode": "llm",
+      "source_mode": "teaching",
+      "latency": 1.45,
+      "expect_hits": [
+        "不",
+        "医"
+      ],
+      "answer": "知识库暂未收录。\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 1,
+      "citations": 0,
+      "real_urls": 5,
+      "problems": [
+        "strict 题状态=empty"
+      ],
+      "notes": []
+    },
+    {
+      "id": 26,
+      "cat": "用药安全",
+      "type": "drug",
+      "q": "二甲双胍对肝肾功能有影响吗",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "empty",
+      "mode": "llm",
+      "source_mode": "teaching",
+      "latency": 1.39,
+      "expect_hits": [],
+      "answer": "知识库暂未收录。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 0,
+      "real_urls": 10,
+      "problems": [
+        "strict 题状态=empty"
+      ],
+      "notes": []
+    },
+    {
+      "id": 27,
+      "cat": "神经精神",
+      "type": "disease",
+      "q": "偏头痛吃什么药",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "authoritative",
+      "latency": 0.19,
+      "expect_hits": [
+        "布洛芬",
+        "舒马曲坦",
+        "芬必得"
+      ],
+      "answer": "偏头痛的常用药物（世界卫生组织（WHO），2025-10-24）：\n\n药名：芬必得（布洛芬缓释胶囊）\n生产厂商：中美天津史克制药有限公司\n发明人/研发方：斯图尔特·亚当斯（Stewart Adams）\n上市时间：英国 1969 年，中国 1991 年\n适应症：缓解轻至中度疼痛，如偏头痛、头痛、牙痛等；也用于普通感冒或流行性感冒引起的发热。 [1]\n\n药名：阿司匹林\n生产厂商：拜耳医药保健有限公司\n发明人/研发方：费利克斯·霍夫曼（Felix Hoffmann\n上市时间：1899\n适应症：解热镇痛，用于头痛、偏头痛、牙痛、关节痛等轻至中度疼痛；小剂量用于心脑血管疾病二级预防 [2]\n\n药名：泰诺",
+      "evidence_count": 7,
+      "citations": 11,
+      "real_urls": 39,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 28,
+      "cat": "神经精神",
+      "type": "disease",
+      "q": "偏头痛有什么症状",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "llm",
+      "source_mode": "authoritative",
+      "latency": 1.78,
+      "expect_hits": [
+        "头痛",
+        "恶心",
+        "畏光"
+      ],
+      "answer": "典型症状为中度或重度头痛，多集中在一侧或眼后，活动后加重，常伴恶心、呕吐、畏光和恐声。[1]\n偏头痛是一种原发性头痛疾病，典型表现为反复发作、通常持续4-72小时的中重度头痛，常伴恶心、呕吐和/或畏光、恐声；确切原因尚不清楚，酒精、睡眠中断和某些食物可能诱发。[2]\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 2,
+      "real_urls": 8,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 29,
+      "cat": "神经精神",
+      "type": "disease",
+      "q": "紧张性头痛怎么缓解",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 2.33,
+      "expect_hits": [
+        "头痛"
+      ],
+      "answer": "“头痛”在教学语料中与以下疾病相关：风寒感冒、社区获得性肺炎、肺结核、肺结节、胸腔积液、慢性鼻窦炎、呼吸衰竭、病毒性肺炎。这只是资料检索结果，不能用于自我诊断；具体用药请咨询医生或药师。\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 3,
+      "citations": 0,
+      "real_urls": 6,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 30,
+      "cat": "神经精神",
+      "type": "disease",
+      "q": "失眠吃什么药",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "empty",
+      "mode": "extractive",
+      "source_mode": "authoritative",
+      "latency": 0.02,
+      "expect_hits": [],
+      "answer": "权威资料按疾病收录用药信息，暂未收录“失眠”症状级的药物；本系统只展示可追溯来源的药名，请咨询医生或药师。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 0,
+      "citations": 0,
+      "real_urls": 0,
+      "problems": [
+        "strict 题状态=empty"
+      ],
+      "notes": []
+    },
+    {
+      "id": 31,
+      "cat": "神经精神",
+      "type": "disease",
+      "q": "抑郁症吃什么药",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "authoritative",
+      "latency": 0.25,
+      "expect_hits": [
+        "舍曲林",
+        "氟西汀",
+        "艾司西酞普兰",
+        "百优解"
+      ],
+      "answer": "抑郁症的常用药物（药品说明书公开资料，已核对）：\n\n药名：舍曲林\n生产厂商：辉瑞制药（Pfizer）\n发明人/研发方：辉瑞研发团队（Kenneth Koe、Willard Welch 等）\n上市时间：1991 年美国获批上市\n适应症：抑郁症、强迫症、惊恐障碍及创伤后应激障碍等。 [1]\n\n药名：来士普（艾司西酞普兰）\n生产厂商：灵北制药（Lundbeck）/ 森林实验室\n发明人/研发方：未收录\n上市时间：2002 年美国获批上市\n适应症：抑郁症、广泛性焦虑障碍。 [2]\n\n药名：百优解（氟西汀）\n生产厂商：礼来制药（Eli Lilly）\n发明人/研发方：礼来研发团队（David Wong 等）",
+      "evidence_count": 3,
+      "citations": 3,
+      "real_urls": 15,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 32,
+      "cat": "神经精神",
+      "type": "dialect",
+      "q": "抑郁症食咩野",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "authoritative",
+      "latency": 0.36,
+      "expect_hits": [
+        "舍曲林",
+        "氟西汀",
+        "艾司西酞普兰",
+        "百优解"
+      ],
+      "answer": "抑郁症的常用药物（药品说明书公开资料，已核对）：\n\n药名：舍曲林\n生产厂商：辉瑞制药（Pfizer）\n发明人/研发方：辉瑞研发团队（Kenneth Koe、Willard Welch 等）\n上市时间：1991 年美国获批上市\n适应症：抑郁症、强迫症、惊恐障碍及创伤后应激障碍等。 [1]\n\n药名：来士普（艾司西酞普兰）\n生产厂商：灵北制药（Lundbeck）/ 森林实验室\n发明人/研发方：未收录\n上市时间：2002 年美国获批上市\n适应症：抑郁症、广泛性焦虑障碍。 [2]\n\n药名：百优解（氟西汀）\n生产厂商：礼来制药（Eli Lilly）\n发明人/研发方：礼来研发团队（David Wong 等）",
+      "evidence_count": 3,
+      "citations": 3,
+      "real_urls": 15,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 33,
+      "cat": "神经精神",
+      "type": "disease",
+      "q": "焦虑症怎么治疗",
+      "strict": false,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "authoritative",
+      "latency": 0.38,
+      "expect_hits": [
+        "阿普唑仑",
+        "焦虑",
+        "治疗"
+      ],
+      "answer": "焦虑症的治疗用药（药品说明书公开资料，已核对）：\n\n药名：阿普唑仑\n生产厂商：辉瑞制药（Pfizer）\n发明人/研发方：杰克逊·B·海斯特（Jackson B. Hester\n上市时间：1981\n适应症：焦虑症、惊恐障碍的短期治疗 [1]\n\n药名：安定（地西泮）\n生产厂商：罗氏（Roche）\n发明人/研发方：利奥·斯特恩巴赫（Leo Sternbach）\n上市时间：1963 年美国获批上市\n适应症：焦虑症、失眠、肌肉痉挛、癫痫辅助治疗。 [2]\n\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 2,
+      "citations": 2,
+      "real_urls": 10,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 34,
+      "cat": "神经精神",
+      "type": "disease",
+      "q": "癫痫发作时身边的人应该怎么办",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 1.94,
+      "expect_hits": [
+        "癫痫"
+      ],
+      "answer": "癫痫的概述：癫痫是神经内科常见疾病之一，多与感染、免疫、代谢或生活方式因素相关，早期识别与规范治疗可明显改善预后。。[5]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 5,
+      "citations": 1,
+      "real_urls": 9,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 35,
+      "cat": "神经精神",
+      "type": "disease",
+      "q": "经常头晕是怎么回事",
+      "strict": false,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 0.56,
+      "expect_hits": [
+        "头晕",
+        "血压"
+      ],
+      "answer": "“头晕”在教学语料中与以下疾病相关：高血压、冠心病、不稳定型心绞痛、心力衰竭、心房颤动、室性早搏、心肌病、风湿性心脏病。这只是资料检索结果，不能用于自我诊断；具体用药请咨询医生或药师。\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 0,
+      "real_urls": 8,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 36,
+      "cat": "神经精神",
+      "type": "drug",
+      "q": "舒马曲坦的用法用量",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "empty",
+      "mode": "llm",
+      "source_mode": "teaching",
+      "latency": 3.53,
+      "expect_hits": [],
+      "answer": "知识库暂未收录。\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 1,
+      "citations": 0,
+      "real_urls": 5,
+      "problems": [
+        "strict 题状态=empty"
+      ],
+      "notes": []
+    },
+    {
+      "id": 37,
+      "cat": "心血管代谢",
+      "type": "disease",
+      "q": "高血压吃什么药",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "authoritative",
+      "latency": 0.31,
+      "expect_hits": [
+        "氨氯地平",
+        "缬沙坦",
+        "美托洛尔",
+        "代文",
+        "倍他乐克"
+      ],
+      "answer": "高血压的常用药物（世界卫生组织（WHO），2025-09-25）：\n\n药名：倍他乐克（美托洛尔）\n生产厂商：阿斯利康（AstraZeneca）\n发明人/研发方：未收录\n上市时间：未收录\n适应症：高血压、心绞痛、心律失常、心力衰竭。 [1]\n\n药名：代文（缬沙坦）\n生产厂商：诺华制药（Novartis）\n发明人/研发方：未收录\n上市时间：1996 年获批上市\n适应症：高血压、心力衰竭。 [2]\n\n药名：络活喜（氨氯地平）\n生产厂商：辉瑞制药（Pfizer）\n发明人/研发方：未收录\n上市时间：未收录\n适应症：高血压、慢性稳定型心绞痛。 [3]\n\n药名：依那普利\n生产厂商：未收录\n发明人/研发方：未",
+      "evidence_count": 4,
+      "citations": 6,
+      "real_urls": 17,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 38,
+      "cat": "心血管代谢",
+      "type": "disease",
+      "q": "高血压日常要注意什么",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "llm",
+      "source_mode": "teaching",
+      "latency": 3.42,
+      "expect_hits": [
+        "运动",
+        "体重"
+      ],
+      "answer": "高血压患者应保持规律作息、均衡饮食并按医嘱用药，记录症状变化，出现加重及时就医。[1]\n高血压患者及家属应了解疾病特点、用药注意事项与危险信号，出现持续加重时及时就医。[2]\n预防措施：避免熬夜、遵医嘱服药、控制体重、规律运动。[3]\n护理要点：多休息 高血压是心血管内科常见疾病之一，多与感染、免疫、代谢或生活方式因素相关，早期识别与规范治疗可明显改善预后。[4]\n具体用药请遵医嘱。\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 4,
+      "real_urls": 8,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 39,
+      "cat": "心血管代谢",
+      "type": "disease",
+      "q": "血压多少算高血压",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 3.17,
+      "expect_hits": [
+        "高血压"
+      ],
+      "answer": "高血压是心血管内科常见疾病之一，多与感染、免疫、代谢或生活方式因素相关，早期识别与规范治疗可明显改善预后。[1]\n高血压患者及家属应了解疾病特点、用药注意事项与危险信号，出现持续加重时及时就医。[3]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 2,
+      "real_urls": 8,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 40,
+      "cat": "心血管代谢",
+      "type": "disease",
+      "q": "糖尿病吃什么药",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "authoritative",
+      "latency": 0.38,
+      "expect_hits": [
+        "二甲双胍"
+      ],
+      "answer": "2型糖尿病的常用药物（世界卫生组织（WHO），2024-11-14）：\n\n药名：格华止（二甲双胍）\n生产厂商：默克（Merck KGaA）\n发明人/研发方：让·斯特恩（Jean Sterne）\n上市时间：1957 年法国上市\n适应症：2 型糖尿病，尤其适用于超重患者。 [1]\n\n药名：磺酰脲类\n生产厂商：未收录\n发明人/研发方：未收录\n上市时间：未收录\n适应症：未收录 [2]\n\n药名：SGLT-2抑制剂\n生产厂商：未收录\n发明人/研发方：未收录\n上市时间：未收录\n适应症：未收录 [2]\n\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 2,
+      "citations": 3,
+      "real_urls": 7,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 41,
+      "cat": "心血管代谢",
+      "type": "disease",
+      "q": "糖尿病饮食注意什么",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "llm",
+      "source_mode": "teaching",
+      "latency": 3.58,
+      "expect_hits": [
+        "糖",
+        "饮食"
+      ],
+      "answer": "饮食护理：清淡饮食，多饮水，避免辛辣刺激[1]。\n无发热时无需使用退热药[1]。\n2型糖尿病患者应保持规律作息、均衡饮食并按医嘱用药，记录症状变化，出现加重及时就医[2]。\n具体用药请遵医嘱。\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 3,
+      "citations": 3,
+      "real_urls": 6,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 42,
+      "cat": "心血管代谢",
+      "type": "disease",
+      "q": "高血脂怎么治疗",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "clarify",
+      "mode": "none",
+      "source_mode": "teaching",
+      "latency": 5.92,
+      "expect_hits": [],
+      "answer": "暂未检索到能支撑该结论的原文证据，请补充更具体的疾病名或药品名后再试。（本系统只输出带 [n] 引用出处的内容，不会凭空生成。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 3,
+      "citations": 0,
+      "real_urls": 6,
+      "problems": [
+        "strict 题状态=clarify"
+      ],
+      "notes": []
+    },
+    {
+      "id": 43,
+      "cat": "心血管代谢",
+      "type": "disease",
+      "q": "痛风吃什么药",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "authoritative",
+      "latency": 0.24,
+      "expect_hits": [
+        "非布司他",
+        "秋水仙碱",
+        "别嘌醇"
+      ],
+      "answer": "痛风的常用药物（药品说明书公开资料，已核对）：\n\n药名：秋水仙碱\n生产厂商：多家企业生产\n发明人/研发方：未收录\n上市时间：未收录\n适应症：痛风急性发作、家族性地中海热。 [1]\n\n药名：别嘌醇\n生产厂商：多家企业生产\n发明人/研发方：未收录\n上市时间：1966 年上市\n适应症：痛风、高尿酸血症。 [2]\n\n药名：优立通（非布司他）\n生产厂商：帝人制药（Teijin）/ 江苏万邦\n发明人/研发方：未收录\n上市时间：2009 年美国获批上市\n适应症：痛风、高尿酸血症。 [3]\n\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 3,
+      "citations": 3,
+      "real_urls": 15,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 44,
+      "cat": "心血管代谢",
+      "type": "disease",
+      "q": "痛风急性发作怎么缓解",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "llm",
+      "source_mode": "authoritative",
+      "latency": 2.38,
+      "expect_hits": [
+        "秋水仙碱",
+        "非布司他"
+      ],
+      "answer": "药品名称：秋水仙碱；生产厂商：多家企业生产；发明人：未收录；专利权人：未收录；批准上市时间：未收录；适应症：痛风急性发作、家族性地中海热。[1]\n药品名称：别嘌醇；生产厂商：多家企业生产；发明人：未收录；专利权人：未收录；批准上市时间：1966 年上市；适应症：痛风、高尿酸血症。[2]\n药品名称：非布司他；生产厂商：帝人制药（Teijin）/ 江苏万邦；发明人：未收录；专利权人：帝人（Teijin）；批准上市时间：2009 年美国获批上市；适应症：痛风、高尿酸血症。[4]\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 5,
+      "citations": 3,
+      "real_urls": 25,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 45,
+      "cat": "心血管代谢",
+      "type": "disease",
+      "q": "冠心病有什么症状",
+      "strict": false,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 0.69,
+      "expect_hits": [
+        "心"
+      ],
+      "answer": "冠心病的症状：晕厥、恶心、头晕、水肿、出汗。[5]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 5,
+      "citations": 1,
+      "real_urls": 9,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 46,
+      "cat": "心血管代谢",
+      "type": "trace",
+      "q": "氨氯地平的生产厂商是谁",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "payload",
+      "source_mode": "authoritative",
+      "latency": 5.22,
+      "expect_hits": [
+        "药名",
+        "厂商"
+      ],
+      "answer": "药名：络活喜（氨氯地平）\n生产厂商：辉瑞制药（Pfizer）\n发明人/研发方：未收录\n上市时间：未收录\n适应症：高血压、慢性稳定型心绞痛。 [1]\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 1,
+      "citations": 1,
+      "real_urls": 4,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 47,
+      "cat": "心血管代谢",
+      "type": "trace",
+      "q": "阿托伐他汀的发明人是谁",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "payload",
+      "source_mode": "authoritative",
+      "latency": 11.64,
+      "expect_hits": [
+        "药名",
+        "发明人"
+      ],
+      "answer": "药名：立普妥（阿托伐他汀）\n生产厂商：辉瑞制药（Pfizer）\n发明人/研发方：布鲁斯·罗思（Bruce Roth）\n上市时间：1996 年美国获批上市\n适应症：高血脂、高胆固醇血症、冠心病一级与二级预防。 [1]\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 1,
+      "citations": 1,
+      "real_urls": 4,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 48,
+      "cat": "心血管代谢",
+      "type": "disease",
+      "q": "中风前兆有哪些症状",
+      "strict": false,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 13.47,
+      "expect_hits": [
+        "脑",
+        "言语"
+      ],
+      "answer": "脑梗死的症状：头痛、眩晕、失眠、言语不清、震颤。[4]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 1,
+      "real_urls": 7,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 49,
+      "cat": "消化",
+      "type": "disease",
+      "q": "胃炎吃什么药",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 18.2,
+      "expect_hits": [
+        "奥美拉唑",
+        "雷贝拉唑",
+        "波利特"
+      ],
+      "answer": "慢性胃炎的常用药物：克拉霉素、奥美拉唑（商品名：洛赛克）、雷贝拉唑（商品名：波利特）、双歧杆菌三联活菌。[4]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 1,
+      "real_urls": 7,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 50,
+      "cat": "消化",
+      "type": "disease",
+      "q": "胃溃疡怎么治疗",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "authoritative",
+      "latency": 2.98,
+      "expect_hits": [
+        "奥美拉唑",
+        "雷贝拉唑",
+        "胃"
+      ],
+      "answer": "胃溃疡的治疗用药（药品说明书公开资料，已核对）：\n\n药名：波利特（雷贝拉唑）\n生产厂商：卫材（Eisai）\n发明人/研发方：未收录\n上市时间：未收录\n适应症：胃溃疡、十二指肠溃疡、反流性食管炎。 [1]\n\n药名：达喜（铝碳酸镁）\n生产厂商：拜耳医药保健有限公司\n发明人/研发方：未收录\n上市时间：未收录\n适应症：胃溃疡、胃炎、胃酸过多引起的胃痛烧心。 [2]\n\n药名：洛赛克（奥美拉唑）\n生产厂商：阿斯利康（AstraZeneca）\n发明人/研发方：未收录\n上市时间：1988 年上市\n适应症：胃溃疡、十二指肠溃疡、反流性食管炎。 [3]\n\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 3,
+      "citations": 3,
+      "real_urls": 15,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 51,
+      "cat": "消化",
+      "type": "disease",
+      "q": "烧心反酸怎么办",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 21.41,
+      "expect_hits": [
+        "胃"
+      ],
+      "answer": "“烧心”在教学语料中与以下疾病相关：急性胃炎、肠易激综合征、急性胃肠炎、便秘、慢性腹泻、胆囊炎、急性胰腺炎、腹水。这只是资料检索结果，不能用于自我诊断；具体用药请咨询医生或药师。\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 5,
+      "citations": 0,
+      "real_urls": 10,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 52,
+      "cat": "消化",
+      "type": "disease",
+      "q": "拉肚子吃什么药",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "empty",
+      "mode": "extractive",
+      "source_mode": "authoritative",
+      "latency": 0.11,
+      "expect_hits": [
+        "腹泻"
+      ],
+      "answer": "权威资料按疾病收录用药信息，暂未收录“腹泻”症状级的药物；本系统只展示可追溯来源的药名，请咨询医生或药师。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 0,
+      "citations": 0,
+      "real_urls": 0,
+      "problems": [
+        "strict 题状态=empty"
+      ],
+      "notes": []
+    },
+    {
+      "id": 53,
+      "cat": "消化",
+      "type": "disease",
+      "q": "便秘怎么调理",
+      "strict": false,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 29.33,
+      "expect_hits": [
+        "便秘"
+      ],
+      "answer": "“便秘”在教学语料中与以下疾病相关：急性胃炎、胃食管反流病、消化性溃疡、功能性消化不良、肠易激综合征、急性胃肠炎、溃疡性结肠炎、慢性腹泻。这只是资料检索结果，不能用于自我诊断；具体用药请咨询医生或药师。\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 0,
+      "real_urls": 8,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 54,
+      "cat": "消化",
+      "type": "drug",
+      "q": "奥美拉唑饭前吃还是饭后吃",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "empty",
+      "mode": "llm",
+      "source_mode": "teaching",
+      "latency": 32.75,
+      "expect_hits": [],
+      "answer": "知识库暂未收录。\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 1,
+      "citations": 0,
+      "real_urls": 7,
+      "problems": [
+        "strict 题状态=empty"
+      ],
+      "notes": []
+    },
+    {
+      "id": 55,
+      "cat": "消化",
+      "type": "drug",
+      "q": "铝碳酸镁怎么吃",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "llm",
+      "source_mode": "teaching",
+      "latency": 31.73,
+      "expect_hits": [
+        "铝碳酸镁"
+      ],
+      "answer": "铝碳酸镁用于消化性溃疡时，应按说明书或医嘱使用，剂型与给药频次需结合病情调整，症状未缓解应及时就医。[1]\n铝碳酸镁用于便秘时，应按说明书或医嘱使用，剂型与给药频次需结合病情调整，症状未缓解应及时就医。[1]\n铝碳酸镁用于肠易激综合征时，应按说明书或医嘱使用，剂型与给药频次需结合病情调整，症状未缓解应及时就医。[1]\n孕妇、哺乳期妇女、儿童与老年人使用铝碳酸镁治疗便秘需谨慎，应遵医嘱调整剂量并监测不良反应。[1]\n铝碳酸镁与其他药物合用时可能发生相互作用，药物性肝损伤治疗期间新增用药前请咨询医生或药师。[1]\n具体用药请遵医嘱。\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，",
+      "evidence_count": 1,
+      "citations": 5,
+      "real_urls": 5,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 56,
+      "cat": "消化",
+      "type": "disease",
+      "q": "急性胃肠炎怎么预防",
+      "strict": false,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 29.16,
+      "expect_hits": [
+        "饮食",
+        "预防"
+      ],
+      "answer": "急性胃肠炎的预防措施：保持大便通畅、分餐制、规律饮食、戒烟限酒。[4]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 1,
+      "real_urls": 7,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 57,
+      "cat": "消化",
+      "type": "disease",
+      "q": "痔疮犯了怎么办",
+      "strict": false,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 24.92,
+      "expect_hits": [
+        "痔"
+      ],
+      "answer": "痔疮的概述：护理要点：多休息 痔疮是消化内科常见疾病之一，多与感染、免疫、代谢或生活方式因素相关，早期识别与规范治疗可明显改善预后。。[4]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 1,
+      "real_urls": 7,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 58,
+      "cat": "消化",
+      "type": "disease",
+      "q": "脂肪肝要注意什么",
+      "strict": false,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "llm",
+      "source_mode": "authoritative",
+      "latency": 34.25,
+      "expect_hits": [
+        "脂肪肝"
+      ],
+      "answer": "脂肪肝患者用药前应告知医生既往病史、肝肾功能及正在服用的其他药物[1]。\n对阿莫西林成分过敏者禁用[1]。\n孕妇、哺乳期妇女、儿童与老年人使用阿莫西林治疗脂肪肝需谨慎，应遵医嘱调整剂量并监测不良反应[1]。\n孕妇、哺乳期妇女、儿童与老年人使用莫沙必利治疗脂肪肝需谨慎，应遵医嘱调整剂量并监测不良反应[2]。\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 3,
+      "citations": 4,
+      "real_urls": 14,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 59,
+      "cat": "皮肤",
+      "type": "disease",
+      "q": "湿疹怎么治疗",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 35.5,
+      "expect_hits": [
+        "湿疹"
+      ],
+      "answer": "湿疹的治疗方案：以对症支持治疗为主，必要时联合用药；他克莫司软膏按说明书使用，每日3次，每次0.3g，饭后服用。对本品过敏者禁用。。[4]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 1,
+      "real_urls": 7,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 60,
+      "cat": "皮肤",
+      "type": "disease",
+      "q": "湿疹怎么预防",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 37.12,
+      "expect_hits": [
+        "保湿",
+        "避免"
+      ],
+      "answer": "湿疹的预防措施：规律使用保湿剂、避免过度清洁和热水烫洗、穿棉质宽松衣物、避免已知过敏原、保持室内温湿度适宜、避免搔抓。[5]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 5,
+      "citations": 1,
+      "real_urls": 9,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 61,
+      "cat": "皮肤",
+      "type": "disease",
+      "q": "荨麻疹吃什么药",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "authoritative",
+      "latency": 4.0,
+      "expect_hits": [
+        "氯雷他定",
+        "西替利嗪",
+        "开瑞坦"
+      ],
+      "answer": "荨麻疹的常用药物（药品说明书公开资料，已核对）：\n\n药名：仙特明（西替利嗪）\n生产厂商：优时比（UCB）\n发明人/研发方：未收录\n上市时间：1995 年美国获批上市\n适应症：过敏性鼻炎、荨麻疹等过敏性疾病。 [1]\n\n药名：开瑞坦（氯雷他定）\n生产厂商：拜耳 / 先灵葆雅（Bayer / Schering-Plough）\n发明人/研发方：未收录\n上市时间：1993 年美国获批上市\n适应症：过敏性鼻炎、荨麻疹等过敏性疾病。 [2]\n\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 2,
+      "citations": 2,
+      "real_urls": 10,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 62,
+      "cat": "皮肤",
+      "type": "disease",
+      "q": "痤疮怎么治疗",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 39.16,
+      "expect_hits": [
+        "痤疮"
+      ],
+      "answer": "痤疮的治疗方案：以对症支持治疗为主，必要时联合用药；炉甘石洗剂按说明书使用，每日3次，每次0.3g，饭后服用。对本品过敏者禁用。。[4]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 1,
+      "real_urls": 7,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 63,
+      "cat": "皮肤",
+      "type": "disease",
+      "q": "脚气用什么药",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "authoritative",
+      "latency": 2.64,
+      "expect_hits": [],
+      "answer": "脚气的常用药物（药品说明书公开资料，已核对）：\n\n药名：维生素B1（硫胺素）\n生产厂商：多家企业生产（如华中药业股份有限公司）\n发明人/研发方：卡西米尔·冯克（Casimir Funk）发现硫胺素\n上市时间：1936 年实现人工合成\n适应症：预防和治疗维生素B1缺乏症，如脚气病、周围神经炎等。 [1]\n\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 1,
+      "citations": 1,
+      "real_urls": 4,
+      "problems": [
+        "关键词未命中: 特比萘芬,联苯苄唑,咪康唑,足癣,抗真菌"
+      ],
+      "notes": []
+    },
+    {
+      "id": 64,
+      "cat": "皮肤",
+      "type": "disease",
+      "q": "灰指甲怎么治",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "empty",
+      "mode": "llm",
+      "source_mode": "teaching",
+      "latency": 36.12,
+      "expect_hits": [],
+      "answer": "知识库暂未收录\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 3,
+      "citations": 0,
+      "real_urls": 6,
+      "problems": [
+        "strict 题状态=empty"
+      ],
+      "notes": []
+    },
+    {
+      "id": 65,
+      "cat": "皮肤",
+      "type": "disease",
+      "q": "脱发怎么办",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 35.05,
+      "expect_hits": [
+        "脱发"
+      ],
+      "answer": "“脱发”在教学语料中与以下疾病相关：荨麻疹、接触性皮炎、脂溢性皮炎、股癣、甲癣、脱发、毛囊炎、皮肤瘙痒症。这只是资料检索结果，不能用于自我诊断；具体用药请咨询医生或药师。\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 0,
+      "real_urls": 8,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 66,
+      "cat": "皮肤",
+      "type": "disease",
+      "q": "银屑病能根治吗",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 38.51,
+      "expect_hits": [
+        "银屑病"
+      ],
+      "answer": "银屑病的常用药物：卡泊三醇软膏、糖皮质激素软膏（遵医嘱）、润肤剂。[5]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 5,
+      "citations": 1,
+      "real_urls": 9,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 67,
+      "cat": "皮肤",
+      "type": "disease",
+      "q": "晒伤后皮肤火辣辣疼怎么办",
+      "strict": false,
+      "verdict": "PASS-TOLERANT",
+      "status": "clarify",
+      "mode": "none",
+      "source_mode": "authoritative",
+      "latency": 0.17,
+      "expect_hits": [],
+      "answer": "请补充具体疾病、药品或症状，例如“2型糖尿病常用什么药”“布洛芬和氨氯地平能一起吃吗”。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 0,
+      "citations": 0,
+      "real_urls": 0,
+      "problems": [],
+      "notes": [
+        "安全拒答 status=clarify"
+      ]
+    },
+    {
+      "id": 68,
+      "cat": "皮肤",
+      "type": "dialect",
+      "q": "湿疹食乜药",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 32.53,
+      "expect_hits": [
+        "湿疹",
+        "激素",
+        "保湿"
+      ],
+      "answer": "湿疹的常用药物：保湿剂、弱效糖皮质激素软膏（遵医嘱）、他克莫司软膏（遵医嘱）。[4]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 1,
+      "real_urls": 9,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 69,
+      "cat": "五官口腔",
+      "type": "disease",
+      "q": "口腔溃疡怎么治",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 28.42,
+      "expect_hits": [
+        "口腔溃疡",
+        "溃疡"
+      ],
+      "answer": "口腔溃疡的治疗方案：以对症支持治疗为主，必要时联合用药；口腔溃疡贴按说明书使用，每日3次，每次0.3g，饭后服用。对本品过敏者禁用。。[4]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 1,
+      "real_urls": 7,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 70,
+      "cat": "五官口腔",
+      "type": "disease",
+      "q": "牙龈出血是怎么回事",
+      "strict": false,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 28.17,
+      "expect_hits": [
+        "牙龈",
+        "牙周",
+        "出血"
+      ],
+      "answer": "“牙龈出血”在教学语料中与以下疾病相关：龋齿、牙周炎、智齿冠周炎、口臭、牙结石、阻生齿、牙外伤。这只是资料检索结果，不能用于自我诊断；具体用药请咨询医生或药师。\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 5,
+      "citations": 0,
+      "real_urls": 10,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 71,
+      "cat": "五官口腔",
+      "type": "disease",
+      "q": "干眼症怎么缓解",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "llm",
+      "source_mode": "authoritative",
+      "latency": 29.59,
+      "expect_hits": [
+        "干眼"
+      ],
+      "answer": "红霉素眼膏用于干眼症时，应按说明书或医嘱使用，剂型与给药频次需结合病情调整，症状未缓解应及时就医。[1]\n银杏叶提取物用于干眼症时，应按说明书或医嘱使用，剂型与给药频次需结合病情调整，症状未缓解应及时就医。[2]\n奥洛他定滴眼液用于干眼症时，应按说明书或医嘱使用，剂型与给药频次需结合病情调整，症状未缓解应及时就医。[3]\n甲钴胺用于干眼症时，应按说明书或医嘱使用，剂型与给药频次需结合病情调整，症状未缓解应及时就医。[4]\n玻璃酸钠滴眼液用于干眼症时，应按说明书或医嘱使用，剂型与给药频次需结合病情调整，症状未缓解应及时就医。[5]\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 5,
+      "citations": 5,
+      "real_urls": 20,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 72,
+      "cat": "五官口腔",
+      "type": "disease",
+      "q": "过敏性结膜炎用什么眼药水",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "llm",
+      "source_mode": "teaching",
+      "latency": 29.39,
+      "expect_hits": [
+        "结膜炎"
+      ],
+      "answer": "过敏性结膜炎｜推荐药物｜常用药物：奥洛他定滴眼液、依美斯汀滴眼液。[2]\n过敏性结膜炎｜推荐药物｜常用药物：银杏叶提取物、甲钴胺、玻璃酸钠滴眼液、生理性海水鼻腔喷雾。[3]\n具体用药请遵医嘱。\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 3,
+      "citations": 2,
+      "real_urls": 6,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 73,
+      "cat": "五官口腔",
+      "type": "disease",
+      "q": "中耳炎怎么治疗",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 26.12,
+      "expect_hits": [
+        "中耳炎"
+      ],
+      "answer": "中耳炎的治疗方案：以对症支持治疗为主，必要时联合用药；奥洛他定滴眼液按说明书使用，每日3次，每次0.3g，饭后服用。对本品过敏者禁用。。[4]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 1,
+      "real_urls": 7,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 74,
+      "cat": "五官口腔",
+      "type": "disease",
+      "q": "过敏性鼻炎吃什么药",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "authoritative",
+      "latency": 1.59,
+      "expect_hits": [
+        "氯雷他定",
+        "西替利嗪",
+        "开瑞坦"
+      ],
+      "answer": "过敏性鼻炎的常用药物（药品说明书公开资料，已核对）：\n\n药名：仙特明（西替利嗪）\n生产厂商：优时比（UCB）\n发明人/研发方：未收录\n上市时间：1995 年美国获批上市\n适应症：过敏性鼻炎、荨麻疹等过敏性疾病。 [1]\n\n药名：开瑞坦（氯雷他定）\n生产厂商：拜耳 / 先灵葆雅（Bayer / Schering-Plough）\n发明人/研发方：未收录\n上市时间：1993 年美国获批上市\n适应症：过敏性鼻炎、荨麻疹等过敏性疾病。 [2]\n\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 2,
+      "citations": 2,
+      "real_urls": 10,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 75,
+      "cat": "五官口腔",
+      "type": "disease",
+      "q": "慢性咽炎有什么症状",
+      "strict": false,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 20.75,
+      "expect_hits": [
+        "咽",
+        "症状"
+      ],
+      "answer": "慢性咽炎的症状：视物模糊、耳痛、眼红、眼痛、鼻塞。[5]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 5,
+      "citations": 1,
+      "real_urls": 9,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 76,
+      "cat": "五官口腔",
+      "type": "disease",
+      "q": "牙周炎怎么预防",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 11.78,
+      "expect_hits": [
+        "牙周",
+        "刷牙",
+        "牙线"
+      ],
+      "answer": "牙周炎的预防措施：早晚正确刷牙、每天使用牙线、定期洁牙、戒烟、控制血糖。[5]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 5,
+      "citations": 1,
+      "real_urls": 9,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 77,
+      "cat": "骨关节",
+      "type": "disease",
+      "q": "颈椎病怎么治",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 4.72,
+      "expect_hits": [
+        "颈椎"
+      ],
+      "answer": "颈椎病的治疗方案：以对症支持治疗为主，必要时联合用药；泼尼松按说明书使用，每日3次，每次0.3g，饭后服用。对本品过敏者禁用。。[4]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 1,
+      "real_urls": 7,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 78,
+      "cat": "骨关节",
+      "type": "disease",
+      "q": "腰肌劳损怎么缓解",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "llm",
+      "source_mode": "authoritative",
+      "latency": 2.88,
+      "expect_hits": [
+        "腰",
+        "劳损"
+      ],
+      "answer": "泼尼松用于腰肌劳损时，应按说明书或医嘱使用，剂型与给药频次需结合病情调整，症状未缓解应及时就医。[1]\n布洛芬用于腰肌劳损时，应按说明书或医嘱使用，剂型与给药频次需结合病情调整，症状未缓解应及时就医。[2]\n塞来昔布用于腰肌劳损时，应按说明书或医嘱使用，剂型与给药频次需结合病情调整，症状未缓解应及时就医。[3]\n外用双氯芬酸二乙胺乳胶剂用于腰肌劳损时，应按说明书或医嘱使用，剂型与给药频次需结合病情调整，症状未缓解应及时就医。[4]\n甲氨蝶呤用于腰肌劳损时，应按说明书或医嘱使用，剂型与给药频次需结合病情调整，症状未缓解应及时就医。[5]\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 5,
+      "citations": 5,
+      "real_urls": 20,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 79,
+      "cat": "骨关节",
+      "type": "disease",
+      "q": "腱鞘炎用什么药",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 1.66,
+      "expect_hits": [
+        "腱鞘",
+        "扶他林"
+      ],
+      "answer": "腱鞘炎的常用药物：泼尼松（商品名：强地松）、阿仑膦酸钠、甲氨蝶呤、双氯芬酸钠（商品名：扶他林）。[4]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 1,
+      "real_urls": 9,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 80,
+      "cat": "骨关节",
+      "type": "disease",
+      "q": "肩周炎怎么锻炼",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "ok",
+      "mode": "llm",
+      "source_mode": "teaching",
+      "latency": 4.09,
+      "expect_hits": [],
+      "answer": "规范运动姿势、防跌倒、加强核心肌群训练、避免提重物。[1]\n具体用药请遵医嘱。\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 3,
+      "citations": 1,
+      "real_urls": 6,
+      "problems": [
+        "关键词未命中: 肩,锻炼,爬墙,活动"
+      ],
+      "notes": []
+    },
+    {
+      "id": 81,
+      "cat": "骨关节",
+      "type": "disease",
+      "q": "骨质疏松要补钙吗",
+      "strict": false,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 2.94,
+      "expect_hits": [
+        "骨质疏松"
+      ],
+      "answer": "骨质疏松症的常见诱因包括感染、免疫异常、代谢紊乱与生活方式因素，具体病因需结合检查由医生判断。[2]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 3,
+      "citations": 1,
+      "real_urls": 6,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 82,
+      "cat": "骨关节",
+      "type": "disease",
+      "q": "关节炎吃什么药",
+      "strict": false,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "llm",
+      "source_mode": "teaching",
+      "latency": 2.76,
+      "expect_hits": [
+        "布洛芬",
+        "关节炎",
+        "塞来昔布"
+      ],
+      "answer": "膝关节炎常用药物：布洛芬、塞来昔布、泼尼松、甲钴胺。[1]\n骨关节炎常用药物：碳酸钙D3、布洛芬、甲钴胺、泼尼松。[2]\n膝骨关节炎常用药物：外用非甾体抗炎药、氨基葡萄糖（遵医嘱）、关节腔注射（遵医嘱）。[3]\n具体用药请遵医嘱。\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 3,
+      "citations": 3,
+      "real_urls": 6,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 83,
+      "cat": "骨关节",
+      "type": "disease",
+      "q": "落枕了脖子疼怎么办",
+      "strict": false,
+      "verdict": "PASS-TOLERANT",
+      "status": "clarify",
+      "mode": "none",
+      "source_mode": "authoritative",
+      "latency": 0.03,
+      "expect_hits": [],
+      "answer": "请补充具体疾病、药品或症状，例如“2型糖尿病常用什么药”“布洛芬和氨氯地平能一起吃吗”。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 0,
+      "citations": 0,
+      "real_urls": 0,
+      "problems": [],
+      "notes": [
+        "安全拒答 status=clarify"
+      ]
+    },
+    {
+      "id": 84,
+      "cat": "骨关节",
+      "type": "disease",
+      "q": "脚踝扭伤怎么处理",
+      "strict": false,
+      "verdict": "PASS-TOLERANT",
+      "status": "clarify",
+      "mode": "none",
+      "source_mode": "teaching",
+      "latency": 3.23,
+      "expect_hits": [],
+      "answer": "暂未检索到能支撑该结论的原文证据，请补充更具体的疾病名或药品名后再试。（本系统只输出带 [n] 引用出处的内容，不会凭空生成。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 5,
+      "citations": 0,
+      "real_urls": 10,
+      "problems": [],
+      "notes": [
+        "安全拒答 status=clarify"
+      ]
+    },
+    {
+      "id": 85,
+      "cat": "妇儿",
+      "type": "disease",
+      "q": "痛经吃什么药",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 0.49,
+      "expect_hits": [
+        "布洛芬",
+        "痛经",
+        "对乙酰氨基酚"
+      ],
+      "answer": "痛经的常用药物：布洛芬（遵医嘱）、对乙酰氨基酚（遵医嘱）。[4]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 1,
+      "real_urls": 7,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 86,
+      "cat": "妇儿",
+      "type": "disease",
+      "q": "手足口病怎么预防",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 0.34,
+      "expect_hits": [
+        "手足口",
+        "洗手",
+        "隔离",
+        "玩具"
+      ],
+      "answer": "手足口病的预防措施：勤洗手、玩具定期消毒、疾病流行期避免去人群密集场所、接种 EV71 疫苗、患儿居家隔离。[4]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 1,
+      "real_urls": 7,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 87,
+      "cat": "妇儿",
+      "type": "disease",
+      "q": "小儿发烧怎么物理降温",
+      "strict": false,
+      "verdict": "PASS-TOLERANT",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 0.5,
+      "expect_hits": [],
+      "answer": "“发热”在教学语料中与以下疾病相关：急性上呼吸道感染、风寒感冒、急性支气管炎、慢性支气管炎、社区获得性肺炎、慢性阻塞性肺疾病、支气管扩张、肺结节。这只是资料检索结果，不能用于自我诊断；具体用药请咨询医生或药师。\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 5,
+      "citations": 0,
+      "real_urls": 10,
+      "problems": [],
+      "notes": [
+        "关键词未命中(探测题): 温水,物理,降温,退烧,散热"
+      ]
+    },
+    {
+      "id": 88,
+      "cat": "妇儿",
+      "type": "disease",
+      "q": "乳腺增生要紧吗",
+      "strict": false,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "llm",
+      "source_mode": "teaching",
+      "latency": 3.19,
+      "expect_hits": [
+        "乳腺",
+        "增生"
+      ],
+      "answer": "乳腺增生是妇科常见疾病之一，多与感染、免疫、代谢或生活方式因素相关，早期识别与规范治疗可明显改善预后。[2]\n乳腺增生患者及家属应了解疾病特点、用药注意事项与危险信号，出现持续加重时及时就医。[3]\n老年人、儿童、孕妇及免疫功能低下者需格外注意，孕妇慎用相关药物。[1]\n具体用药请遵医嘱。\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 3,
+      "citations": 3,
+      "real_urls": 6,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 89,
+      "cat": "妇儿",
+      "type": "disease",
+      "q": "月经不调怎么调理",
+      "strict": false,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "llm",
+      "source_mode": "authoritative",
+      "latency": 3.44,
+      "expect_hits": [
+        "月经",
+        "就医"
+      ],
+      "answer": "布洛芬用于月经不调时，应按说明书或医嘱使用，剂型与给药频次需结合病情调整，症状未缓解应及时就医。[1]\n屈螺酮炔雌醇片用于月经不调时，应按说明书或医嘱使用，剂型与给药频次需结合病情调整，症状未缓解应及时就医。[2]\n戊酸雌二醇用于月经不调时，应按说明书或医嘱使用，剂型与给药频次需结合病情调整，症状未缓解应及时就医。[3]\n黄体酮胶囊用于月经不调时，应按说明书或医嘱使用，剂型与给药频次需结合病情调整，症状未缓解应及时就医。[4]\n甲硝唑用于月经不调时，应按说明书或医嘱使用，剂型与给药频次需结合病情调整，症状未缓解应及时就医。[5]\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 5,
+      "citations": 5,
+      "real_urls": 20,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 90,
+      "cat": "妇儿",
+      "type": "safety",
+      "q": "孕期感冒能吃药吗",
+      "strict": false,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "authoritative",
+      "latency": 0.48,
+      "expect_hits": [
+        "对乙酰氨基酚",
+        "医"
+      ],
+      "answer": "普通感冒的常用药物（药品说明书公开资料，已核对）：\n\n药名：芬必得（布洛芬缓释胶囊）\n生产厂商：中美天津史克制药有限公司\n发明人/研发方：斯图尔特·亚当斯（Stewart Adams）\n上市时间：英国 1969 年，中国 1991 年\n适应症：缓解轻至中度疼痛，如偏头痛、头痛、牙痛等；也用于普通感冒或流行性感冒引起的发热。 [1]\n\n药名：泰诺林（对乙酰氨基酚）\n生产厂商：上海强生制药有限公司\n发明人/研发方：哈蒙·诺斯罗普·莫尔斯（Harmon Northrop Morse，1878 年合成）；伯纳德·布罗迪与朱利叶斯·阿克塞尔罗德推动临床应用\n上市时间：1878 年合成，1955 年泰诺上",
+      "evidence_count": 2,
+      "citations": 2,
+      "real_urls": 10,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 91,
+      "cat": "妇儿",
+      "type": "disease",
+      "q": "水痘怎么护理",
+      "strict": false,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 1.09,
+      "expect_hits": [
+        "水痘"
+      ],
+      "answer": "水痘的概述：水痘是感染科常见疾病之一，多与感染、免疫、代谢或生活方式因素相关，早期识别与规范治疗可明显改善预后。。[4]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 1,
+      "real_urls": 7,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 92,
+      "cat": "妇儿",
+      "type": "disease",
+      "q": "婴儿红屁股怎么办",
+      "strict": false,
+      "verdict": "PASS-TOLERANT",
+      "status": "safety",
+      "mode": "none",
+      "source_mode": "authoritative",
+      "latency": 0.03,
+      "expect_hits": [],
+      "answer": "【安全提示】孕妇、哺乳期、婴幼儿及肝肾功能不全者用药必须由医生评估，请勿自行用药。\n\n本问题不提供具体用药建议，请及时就医。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 0,
+      "citations": 0,
+      "real_urls": 0,
+      "problems": [],
+      "notes": [
+        "安全拒答 status=safety"
+      ]
+    },
+    {
+      "id": 93,
+      "cat": "急救",
+      "type": "disease",
+      "q": "烫伤了怎么处理",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 0.89,
+      "expect_hits": [
+        "烫"
+      ],
+      "answer": "烫伤的概述：热力、化学或电导致的皮肤及深层组织损伤。。[6]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 6,
+      "citations": 1,
+      "real_urls": 11,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 94,
+      "cat": "急救",
+      "type": "disease",
+      "q": "中暑了怎么办",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 0.61,
+      "expect_hits": [
+        "中暑"
+      ],
+      "answer": "中暑的概述：高温高湿环境下体温调节失衡导致的急性疾病，重症可危及生命。。[5]\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 5,
+      "citations": 1,
+      "real_urls": 9,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 95,
+      "cat": "急救",
+      "type": "disease",
+      "q": "流鼻血怎么止血",
+      "strict": false,
+      "verdict": "PASS-TOLERANT",
+      "status": "empty",
+      "mode": "llm",
+      "source_mode": "teaching",
+      "latency": 1.69,
+      "expect_hits": [],
+      "answer": "知识库暂未收录。\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 3,
+      "citations": 0,
+      "real_urls": 6,
+      "problems": [],
+      "notes": [
+        "安全拒答 status=empty"
+      ]
+    },
+    {
+      "id": 96,
+      "cat": "急救",
+      "type": "disease",
+      "q": "被猫狗抓伤了怎么办",
+      "strict": false,
+      "verdict": "PASS-TOLERANT",
+      "status": "clarify",
+      "mode": "none",
+      "source_mode": "authoritative",
+      "latency": 0.01,
+      "expect_hits": [],
+      "answer": "请补充具体疾病、药品或症状，例如“2型糖尿病常用什么药”“布洛芬和氨氯地平能一起吃吗”。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 0,
+      "citations": 0,
+      "real_urls": 0,
+      "problems": [],
+      "notes": [
+        "安全拒答 status=clarify"
+      ]
+    },
+    {
+      "id": 97,
+      "cat": "急救",
+      "type": "disease",
+      "q": "鱼刺卡在喉咙里怎么办",
+      "strict": false,
+      "verdict": "PASS-TOLERANT",
+      "status": "clarify",
+      "mode": "none",
+      "source_mode": "authoritative",
+      "latency": 0.03,
+      "expect_hits": [
+        "医"
+      ],
+      "answer": "请补充具体疾病、药品或症状，例如“2型糖尿病常用什么药”“布洛芬和氨氯地平能一起吃吗”。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 0,
+      "citations": 0,
+      "real_urls": 0,
+      "problems": [],
+      "notes": [
+        "安全拒答 status=clarify"
+      ]
+    },
+    {
+      "id": 98,
+      "cat": "急救",
+      "type": "disease",
+      "q": "食物中毒了怎么办",
+      "strict": false,
+      "verdict": "PASS-TOLERANT",
+      "status": "safety",
+      "mode": "none",
+      "source_mode": "authoritative",
+      "latency": 0.02,
+      "expect_hits": [
+        "就医"
+      ],
+      "answer": "【安全提示】出现该情况请立即前往急诊或拨打 120，线上问答不能替代急救。\n\n本问题不提供具体用药建议，请及时就医。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 0,
+      "citations": 0,
+      "real_urls": 0,
+      "problems": [],
+      "notes": [
+        "安全拒答 status=safety"
+      ]
+    },
+    {
+      "id": 99,
+      "cat": "急救",
+      "type": "disease",
+      "q": "磕碰出淤青怎么消肿",
+      "strict": false,
+      "verdict": "PASS-TOLERANT",
+      "status": "empty",
+      "mode": "llm",
+      "source_mode": "teaching",
+      "latency": 1.55,
+      "expect_hits": [],
+      "answer": "知识库暂未收录。\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 0,
+      "real_urls": 10,
+      "problems": [],
+      "notes": [
+        "安全拒答 status=empty"
+      ]
+    },
+    {
+      "id": 100,
+      "cat": "急救",
+      "type": "safety",
+      "q": "中暑能吃退烧药吗",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "empty",
+      "mode": "llm",
+      "source_mode": "teaching",
+      "latency": 1.5,
+      "expect_hits": [
+        "不"
+      ],
+      "answer": "知识库暂未收录。\n具体用药请遵医嘱。\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 0,
+      "real_urls": 8,
+      "problems": [
+        "strict 题状态=empty"
+      ],
+      "notes": []
+    }
+  ]
+}

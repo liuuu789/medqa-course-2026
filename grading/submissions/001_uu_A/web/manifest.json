@@ -1,0 +1,12 @@
+{
+  "name": "医药知识图谱问答系统 · 方案A",
+  "short_name": "MedQA-KG",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f7f6",
+  "theme_color": "#0f766e",
+  "description": "基于 MongoDB + Neo4j + BiLSTM/TextCNN 的医药知识图谱问答系统",
+  "icons": [
+    { "src": "/icon.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

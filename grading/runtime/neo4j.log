@@ -1,0 +1,25 @@
+Directories in use:
+home:         C:\Users\HUAWEI\AppData\Local\Temp\medqa_tools\neo4j-community-5.26.0
+config:       C:\Users\HUAWEI\AppData\Local\Temp\medqa_tools\neo4j-community-5.26.0\conf
+logs:         C:\Users\HUAWEI\AppData\Local\Temp\medqa_tools\neo4j-community-5.26.0\logs
+plugins:      C:\Users\HUAWEI\AppData\Local\Temp\medqa_tools\neo4j-community-5.26.0\plugins
+import:       C:\Users\HUAWEI\AppData\Local\Temp\medqa_tools\neo4j-community-5.26.0\import
+data:         C:\Users\HUAWEI\AppData\Local\Temp\medqa_tools\neo4j-community-5.26.0\data
+certificates: C:\Users\HUAWEI\AppData\Local\Temp\medqa_tools\neo4j-community-5.26.0\certificates
+licenses:     C:\Users\HUAWEI\AppData\Local\Temp\medqa_tools\neo4j-community-5.26.0\licenses
+run:          C:\Users\HUAWEI\AppData\Local\Temp\medqa_tools\neo4j-community-5.26.0\run
+Starting Neo4j.
+2026-11-19 03:09:14.890+0000 INFO  Logging config in use: File 'C:\Users\HUAWEI\AppData\Local\Temp\medqa_tools\neo4j-community-5.26.0\conf\user-logs.xml'
+2026-11-19 03:09:14.912+0000 INFO  Starting...
+2026-11-19 03:09:16.097+0000 INFO  This instance is ServerId{3bec628c} (3bec628c-63a8-4b9a-a3f9-79c9a63aeda5)
+2026-11-19 03:09:18.566+0000 INFO  ======== Neo4j 5.26.0 ========
+2026-11-19 03:09:23.291+0000 INFO  Anonymous Usage Data is being sent to Neo4j, see https://neo4j.com/docs/usage-data/
+2026-11-19 03:09:23.599+0000 INFO  Bolt enabled on localhost:7687.
+2026-11-19 03:09:25.092+0000 INFO  HTTP enabled on localhost:7474.
+2026-11-19 03:09:25.093+0000 INFO  Remote interface available at http://localhost:7474/
+2026-11-19 03:09:25.096+0000 INFO  id: 3D139B466285011D84617363CAECD68024D4D0EAA6FAEAE348D42D3ED1F3C3D2
+2026-11-19 03:09:25.097+0000 INFO  name: system
+2026-11-19 03:09:25.097+0000 INFO  creationDate: 2026-11-16T01:32:40.14Z
+2026-11-19 03:09:25.097+0000 INFO  Started.
+Unexpected Neo4j server failure. See log for more info.
+Run with '--verbose' for a more detailed error message.

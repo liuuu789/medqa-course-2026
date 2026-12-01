@@ -1,0 +1,28 @@
+[
+  {
+    "name": "mongo",
+    "pid": 47884,
+    "state": "started"
+  },
+  {
+    "name": "neo4j",
+    "pid": 12544,
+    "state": "started"
+  },
+  {
+    "name": "ollama",
+    "state": "already_listening"
+  },
+  {
+    "name": "api-A",
+    "pid": 14560,
+    "state": "authority_runtime",
+    "auto_sync": true
+  },
+  {
+    "name": "api-B",
+    "pid": 12840,
+    "state": "authority_runtime",
+    "auto_sync": true
+  }
+]

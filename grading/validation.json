@@ -1,0 +1,29 @@
+[
+  {
+    "scheme": "A",
+    "regression_exit": 0,
+    "regression_count": 12,
+    "compile_exit": 0,
+    "compose_exit": 0,
+    "backup_exit": 1,
+    "backup": {},
+    "backup_packaged": false
+  },
+  {
+    "scheme": "B",
+    "regression_exit": 0,
+    "regression_count": 20,
+    "compile_exit": 0,
+    "compose_exit": 0,
+    "backup_exit": 0,
+    "backup": {
+      "status": "ok",
+      "sensitive_hits": 0,
+      "last_file": "backup-20261119-113355.tar.gz",
+      "size_mb": 2.36,
+      "pushed": false,
+      "dry_run": true
+    },
+    "backup_packaged": true
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-11-19 19:43:56",
+  "mode": "docker compose (containers)",
+  "health": {
+    "neo4j": true,
+    "graph_backend": "neo4j",
+    "dict_entities": 840,
+    "aliases": 92,
+    "interaction_rules": 14,
+    "ner_model": true,
+    "intent_model": true,
+    "threshold": 0.75,
+    "intent_target": 0.96,
+    "mongodb": true,
+    "source_mode": "authoritative",
+    "authoritative_documents": 6,
+    "status": "up"
+  },
+  "ask": {
+    "question": "高血压吃什么药",
+    "status": "ok",
+    "intent": "ask_drug",
+    "entity": "高血压",
+    "confidence": 0.99,
+    "answer": "高血压的药品：依那普利、氢氯噻嗪（商品名：双氢克尿噻）、氨氯地平（商品名：络活喜、施慧达）、氯沙坦（商品名：科素亚）。\n教学图谱补充：替米沙坦、缬沙坦（商品名：代文）、美托洛尔（商品名：倍他乐克）（教学模拟语料，仅供学习参考）。\n\n（本回答仅依据 WHO/国家卫健委 已核对资料，仅供参考。）",
+    "evidence_backend": "neo4j",
+    "sources": [
+      "世界卫生组织（WHO）：https://www.who.int/zh/news-room/fact-sheets/detail/hypertension"
+    ]
+  }
+}

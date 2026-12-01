@@ -1,0 +1,12 @@
+{
+  "runs": 329,
+  "added": 21,
+  "skipped": 57,
+  "failed": 0,
+  "pending": 2,
+  "last_trigger": "scheduler",
+  "last_run": "2026-11-28T15:52:41.803565+00:00",
+  "documents": 6,
+  "chunks": 27,
+  "mode": "authoritative"
+}

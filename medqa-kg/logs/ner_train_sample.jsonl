@@ -1,0 +1,200 @@
+{"text": "多囊肾有哪些并发症", "tags": ["B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，颈椎病如何预防，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：神经衰弱的症状表现是什么，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：急性胰腺炎治疗周期多久，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，肾囊肿的症状表现是什么，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，出现腰背痛是什么原因，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "B-Symptom", "I-Symptom", "I-Symptom", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：怎么预防高钾血症，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O"]}
+{"text": "口腔溃疡怎么确诊", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O"]}
+{"text": "我想了解一下，小儿发热怎么确诊，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，畏寒可能是什么病，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Symptom", "I-Symptom", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，风热感冒的症状表现是什么，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，怎么预防踝关节扭伤，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：牙外伤需要做什么检查，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，阴道炎用什么药治疗，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，维生素D缺乏症怎么治疗，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，流行性腮腺炎有哪些症状，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，尿失禁如何预防，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，骨质疏松性骨折有哪些症状，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：新生儿黄疸的症状表现是什么，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：胃溃疡有哪些症状，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：唇炎怎么确诊，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，克拉霉素和蒙脱石散能一起吃吗，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，出现腹泻是什么原因，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "B-Symptom", "I-Symptom", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "梨状肌综合征有哪些并发症", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，牙周炎治疗周期多久，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，风寒感冒需要治疗多长时间，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：输尿管结石怎么确诊，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，手足麻木可能是什么病，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Symptom", "I-Symptom", "I-Symptom", "I-Symptom", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，病毒性脑炎有哪些症状，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "静脉血栓栓塞症吃什么药", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O"]}
+{"text": "我想了解一下，脑梗死的治疗方案是什么，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，布洛芬和氟化钠牙膏能一起吃吗，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：急性心肌梗死有哪些症状，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：疥疮用什么药治疗，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，骨折的治疗方案是什么，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Symptom", "I-Symptom", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，黄褐斑吃什么药，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "妊娠期高血压怎么确诊", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，银屑病的治疗方案是什么，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "唇炎的治疗方案是什么", "tags": ["B-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，破伤风需要做什么检查，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：对乙酰氨基酚和感冒灵颗粒能一起吃吗，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，支气管扩张吃什么药，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，小儿尿路感染需要做什么检查，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，肾囊肿吃什么药，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，对乙酰氨基酚与甲硝唑有相互作用吗，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "膝关节炎有哪些并发症", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，头孢曲松和屈螺酮炔雌醇片能一起吃吗，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "足底筋膜炎有哪些症状", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，慢性鼻窦炎治疗周期多久，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：智齿冠周炎需要治疗多长时间，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "梅尼埃病如何预防", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O"]}
+{"text": "慢性肠炎需要治疗多长时间", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：癫痫如何预防，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，病态窦房结综合征用什么药治疗，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "风湿性心脏病需要做什么检查", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：出现耳痛是什么原因，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Symptom", "I-Symptom", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "新生儿黄疸需要做什么检查", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，丁酸氢化可的松乳膏和他克莫司软膏能一起吃吗，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：短暂性脑缺血发作吃什么药，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "糖尿病足用什么药治疗", "tags": ["B-Symptom", "I-Symptom", "I-Symptom", "I-Symptom", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，缬沙坦和阿司匹林能一起吃吗，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，头孢克肟和对乙酰氨基酚能一起吃吗，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：奥司他韦和对乙酰氨基酚能一起吃吗，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "克罗恩病用什么药治疗", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：替米沙坦与氯吡格雷有相互作用吗，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，痛经需要治疗多长时间，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：脱屑可能是什么病，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Symptom", "I-Symptom", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，血管性痴呆如何预防，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "异维A酸和炉甘石洗剂能一起吃吗", "tags": ["B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O"]}
+{"text": "慢性肾小球肾炎怎么确诊", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，怎么预防踝关节扭伤，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O"]}
+{"text": "我想了解一下，支气管哮喘怎么治疗，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "肠易激综合征有哪些并发症", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，肺气肿如何预防，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，亚急性甲状腺炎有哪些并发症，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "乳腺增生用什么药治疗", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：颈肩痛可能是什么病，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Symptom", "I-Symptom", "I-Symptom", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "冠心病会引发什么并发症", "tags": ["B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，急性肺损伤需要做什么检查，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，出现盗汗是什么原因，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "B-Symptom", "I-Symptom", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，支气管哮喘吃什么药，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：抑郁障碍的治疗方案是什么，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：颈椎病需要治疗多长时间，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，出现回避社交是什么原因，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "B-Symptom", "I-Symptom", "I-Symptom", "I-Symptom", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：腰椎间盘突出症需要治疗多长时间，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，甲状腺结节怎么确诊，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "抑郁症的症状表现是什么", "tags": ["B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：呋塞米与替米沙坦有相互作用吗，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：克霉唑阴道片和屈螺酮炔雌醇片能一起吃吗，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，麻疹有哪些症状，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "异维A酸与氯雷他定有相互作用吗", "tags": ["B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，狂犬病暴露用什么药治疗，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "怎么预防急性胃肠炎", "tags": ["O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease"]}
+{"text": "想咨询一个问题：麻疹需要治疗多长时间，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：酒精性肝病会引发什么并发症，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，蛋白尿怎么治疗，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：比索洛尔与氯吡格雷有相互作用吗，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：多潘立酮与奥美拉唑有相互作用吗，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，血管性痴呆怎么确诊，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "急性肾损伤治疗周期多久", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，唇炎治疗周期多久，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "美托洛尔与阿司匹林有相互作用吗", "tags": ["B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，黄褐斑怎么治疗，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，骨质疏松性骨折用什么药治疗，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：肌筋膜炎有哪些症状，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：慢性胃炎有哪些症状，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：强迫症用什么药治疗，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，强迫症治疗周期多久，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，闭经需要做什么检查，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，布地奈德鼻喷雾剂和甲钴胺能一起吃吗，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，病毒性肝炎吃什么药，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "布地奈德与板蓝根颗粒有相互作用吗", "tags": ["B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，抑郁障碍怎么治疗，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "良性阵发性位置性眩晕的治疗方案是什么", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "呋喃妥因和坦索罗辛能一起吃吗", "tags": ["B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，小儿哮喘如何预防，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，口腔溃疡需要做什么检查，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，类风湿关节炎有哪些症状，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "病毒性肺炎怎么确诊", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：呋塞米和瑞舒伐他汀能一起吃吗，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，晕厥可能是什么病，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Symptom", "I-Symptom", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：他克莫司软膏和糠酸莫米松乳膏能一起吃吗，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：流行性腮腺炎的治疗方案是什么，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，胸痛可能是什么病，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Symptom", "I-Symptom", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，白癜风需要治疗多长时间，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，霰粒肿的治疗方案是什么，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "急性上呼吸道感染用什么药治疗", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，伊曲康唑与氯雷他定有相互作用吗，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，克罗恩病需要做什么检查，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "踝关节扭伤需要治疗多长时间", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，原发性醛固酮增多症有哪些症状，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：左氧氟沙星滴眼液和盐酸氨溴索能一起吃吗，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，病毒性肝炎怎么治疗，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，牙结石怎么确诊，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：怎么预防急性胃肠炎，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：痔疮治疗周期多久，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：库欣综合征会引发什么并发症，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，支气管扩张会引发什么并发症，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：风疹有哪些并发症，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "特应性皮炎会引发什么并发症", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：坦索罗辛和复方α酮酸能一起吃吗，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，慢性肠炎需要做什么检查，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，麦粒肿的治疗方案是什么，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "怎么预防肩周炎", "tags": ["O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease"]}
+{"text": "请帮忙查询：怎么预防糖尿病周围神经病变，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：强迫症会引发什么并发症，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "怎么预防唇炎", "tags": ["O", "O", "O", "O", "B-Disease", "I-Disease"]}
+{"text": "请帮忙查询：肛裂的治疗方案是什么，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "偏头痛治疗周期多久", "tags": ["B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，多囊肾用什么药治疗，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "小儿支气管炎需要做什么检查", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，静脉血栓栓塞症治疗周期多久，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "双歧杆菌三联活菌和莫沙必利能一起吃吗", "tags": ["B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，对乙酰氨基酚与氟桂利嗪有相互作用吗，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，蛋白尿需要做什么检查，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：不宁腿综合征吃什么药，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：阿尔茨海默病治疗周期多久，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "头孢克肟和布洛芬能一起吃吗", "tags": ["B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：失眠吃什么药，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Symptom", "I-Symptom", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：腹胀可能是什么病，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Symptom", "I-Symptom", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，克拉霉素和多潘立酮能一起吃吗，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：别嘌醇与左甲状腺素钠有相互作用吗，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "滑膜炎怎么治疗", "tags": ["B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：体癣怎么确诊，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "肌筋膜炎需要做什么检查", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：肺栓塞怎么确诊，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，心肌病怎么确诊，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，体位性低血压需要做什么检查，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，怎么预防根尖周炎，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O"]}
+{"text": "想咨询一个问题：急性肾小球肾炎需要做什么检查，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：替米沙坦与氯吡格雷有相互作用吗，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：小儿便秘会引发什么并发症，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "脂肪肝的症状表现是什么", "tags": ["B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：惊恐障碍需要做什么检查，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：手足麻木可能是什么病，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Symptom", "I-Symptom", "I-Symptom", "I-Symptom", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "丁酸氢化可的松乳膏与伊曲康唑有相互作用吗", "tags": ["B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，出现白带异常是什么原因，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "B-Symptom", "I-Symptom", "I-Symptom", "I-Symptom", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，小儿支气管炎怎么确诊，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "支气管扩张吃什么药", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：卵巢囊肿有哪些症状，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "产后抑郁有哪些并发症", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：原发性高血压治疗周期多久，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：牙外伤怎么治疗，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：肛裂吃什么药，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：酒精依赖有哪些症状，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，多潘立酮与蒙脱石散有相互作用吗，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "我想了解一下，手足癣怎么治疗，能介绍一下吗", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：右美沙芬与对乙酰氨基酚有相互作用吗，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，风热感冒的症状表现是什么，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：怎么预防登革热，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：心包炎怎么治疗，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：布洛芬和戊酸雌二醇能一起吃吗，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，心脏瓣膜病怎么确诊，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "麻烦解释一下，呼吸衰竭的治疗方案是什么，谢谢", "tags": ["O", "O", "O", "O", "O", "O", "O", "B-Symptom", "I-Symptom", "I-Symptom", "I-Symptom", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：病毒性肺炎怎么确诊，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：呋塞米和替米沙坦能一起吃吗，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Drug", "I-Drug", "I-Drug", "O", "B-Drug", "I-Drug", "I-Drug", "I-Drug", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "干燥综合征有哪些并发症", "tags": ["B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O"]}
+{"text": "请帮忙查询：高尿酸血症治疗周期多久，请简单说明", "tags": ["O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "想咨询一个问题：高脂血症怎么确诊，想看相关资料", "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+{"text": "怎么预防慢性肠炎", "tags": ["O", "O", "O", "O", "B-Disease", "I-Disease", "I-Disease", "I-Disease"]}

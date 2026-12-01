@@ -1,0 +1,15 @@
+{
+  "ner_f1": 1.0,
+  "intent_acc": 1.0,
+  "train_size": 2700,
+  "val_size": 300,
+  "intent_train": 5350,
+  "intent_val": 594,
+  "epochs": 20,
+  "seconds": 120.3,
+  "question_bank": 5944,
+  "dataset_docs": 11235,
+  "corpus_source": "D:\\东软面向对象\\python\\第6章_基于数据挖掘的医药问答系统\\medqa-kg\\data\\corpus\\question_bank.json",
+  "ner_metric": "token_micro_f1",
+  "validation": "固定种子随机切分教学题库，保留同分布模板"
+}

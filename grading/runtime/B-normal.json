@@ -1,0 +1,80 @@
+{
+  "scheme": "B",
+  "path": "/ask",
+  "body": {
+    "question_id": "86756f3d71ab",
+    "question": "2型糖尿病常用什么药",
+    "redactions": 0,
+    "entities": [
+      "2型糖尿病"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "facbf8db4a400ae88195a21799be2129",
+        "doc_id": "76624d6df1782352a0b3fa5347e8282b",
+        "title": "2型糖尿病-推荐药物",
+        "section": "推荐药物",
+        "source": "临床诊疗指南（教学模拟版）",
+        "url": "https://corpus.med.local/内分泌科/2型糖尿病/推荐药物/0",
+        "text": "2型糖尿病｜推荐药物｜常用药物：二甲双胍、甲巯咪唑、胰岛素、达格列净。",
+        "score": 0.8415
+      },
+      {
+        "chunk_id": "f14ed0416d0f08252f4e503ae510b2aa",
+        "doc_id": "df173533425c008af2551d7fcfa14073",
+        "title": "2型糖尿病-推荐药物",
+        "section": "推荐药物",
+        "source": "药品说明书（教学模拟版）",
+        "url": "https://corpus.med.local/内分泌科/2型糖尿病/推荐药物/1",
+        "text": "2型糖尿病｜推荐药物｜常用药物：二甲双胍、甲巯咪唑、胰岛素、达格列净。",
+        "score": 0.8415
+      },
+      {
+        "chunk_id": "4e04be9f6087f8248d75bb2389cd41d0",
+        "doc_id": "0ce8fa217c093d2131f9f17b551d9c5b",
+        "title": "2型糖尿病-高危人群",
+        "section": "高危人群",
+        "source": "临床诊疗指南（教学模拟版）",
+        "url": "https://corpus.med.local/内分泌科/2型糖尿病/高危人群/0",
+        "text": "2型糖尿病｜高危人群｜高危人群：老年人、儿童、孕妇及免疫功能低下者需格外注意，孕妇慎用相关药物。",
+        "score": 0.7482
+      },
+      {
+        "chunk_id": "784da2302a213acf032c42d9498d4979",
+        "doc_id": "e2306d19c8ccb8a120536aa5e292e14c",
+        "title": "2型糖尿病-高危人群",
+        "section": "高危人群",
+        "source": "药品说明书（教学模拟版）",
+        "url": "https://corpus.med.local/内分泌科/2型糖尿病/高危人群/1",
+        "text": "2型糖尿病｜高危人群｜高危人群：老年人、儿童、孕妇及免疫功能低下者需格外注意，孕妇慎用相关药物。",
+        "score": 0.7482
+      },
+      {
+        "chunk_id": "33c386c99660f6ab26c1a370ca7281a5",
+        "doc_id": "887aabb7a45a2ef7e64b3559f9d0b743",
+        "title": "2型糖尿病-治疗方案",
+        "section": "治疗方案",
+        "source": "临床诊疗指南（教学模拟版）",
+        "url": "https://corpus.med.local/内分泌科/2型糖尿病/治疗方案/0",
+        "text": "2型糖尿病｜治疗方案｜治疗方案：以对症支持治疗为主，必要时联合用药；二甲双胍按说明书使用，每日3次，每次0.3g，饭后服用。对本品过敏者禁用。",
+        "score": 0.7344
+      }
+    ],
+    "timings": {
+      "preprocess_ms": 1.38,
+      "embed_ms": 3479.54,
+      "search_ms": 461.31,
+      "llm_ms": 0.36,
+      "total_ms": 3943.56
+    },
+    "mode": "extractive",
+    "citations": 3,
+    "removed_citations": 0,
+    "status": "api_error",
+    "answer": "根据知识库检索到的资料：\n1. 2型糖尿病｜推荐药物｜常用药物：二甲双胍、甲巯咪唑、胰岛素、达格列净。 [1]\n2. 2型糖尿病｜推荐药物｜常用药物：二甲双胍、甲巯咪唑、胰岛素、达格列净。 [2]\n3. 2型糖尿病｜高危人群｜高危人群：老年人、儿童、孕妇及免疫功能低下者需格外注意，孕妇慎用相关药物。 [3]\n以上内容为知识库原文摘录，仅供参考，不能替代医生诊断与处方。",
+    "confidence": 0.842,
+    "entity_filter_used": true,
+    "error": "RuntimeError"
+  },
+  "http": 200
+}

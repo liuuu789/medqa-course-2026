@@ -1,0 +1,75 @@
+﻿{
+  "drug_name": "布洛芬",
+  "brand_name": "芬必得（中美史克）",
+  "indications_keyword": "偏头痛",
+  "sources": [
+    {
+      "slug": "cochrane-ibuprofen-migraine",
+      "drug_name": "布洛芬",
+      "brand_name": "芬必得",
+      "display_name": "布洛芬 · Cochrane 系统综述",
+      "manufacturer": "未收录",
+      "inventor": "未收录",
+      "approval_date": "未收录",
+      "indications": "急性偏头痛（Cochrane 系统综述：400mg 布洛芬在 2 小时头痛缓解方面显著优于安慰剂，57% vs 25%）",
+      "evidence_level": "Cochrane 系统综述（最高循证等级）",
+      "authoritative_source": "PubMed / NIH（Cochrane 系统综述）",
+      "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/23633348/",
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/23633348/"
+      ],
+      "summary": "系统综述结论：布洛芬是急性偏头痛的有效治疗药物，400mg 剂量 2 小时头痛缓解率 57%，安慰剂组 25%。"
+    },
+    {
+      "slug": "msd-ibuprofen-migraine",
+      "drug_name": "布洛芬",
+      "brand_name": "芬必得",
+      "display_name": "布洛芬 · 默沙东诊疗手册",
+      "manufacturer": "未收录",
+      "inventor": "未收录",
+      "approval_date": "未收录",
+      "indications": "轻至中度偏头痛（非甾体类抗炎药 NSAID，布洛芬为其中一种）",
+      "evidence_level": "临床诊疗手册",
+      "authoritative_source": "默沙东诊疗手册（MSD Manuals）",
+      "evidence_url": "https://www.msdmanuals.cn/home/brain-spinal-cord-and-nerve-disorders/headaches/migraines",
+      "source_urls": [
+        "https://www.msdmanuals.cn/home/brain-spinal-cord-and-nerve-disorders/headaches/migraines"
+      ],
+      "summary": "默沙东诊疗手册：对于轻度至中度偏头痛，通常使用非甾体类抗炎药（NSAID），布洛芬是其中一种。"
+    },
+    {
+      "slug": "dayi-fenbid-migraine",
+      "drug_name": "布洛芬",
+      "brand_name": "芬必得",
+      "display_name": "芬必得（布洛芬缓释胶囊）· 中国医药信息查询平台",
+      "manufacturer": "中美天津史克制药有限公司",
+      "inventor": "未收录",
+      "approval_date": "未收录",
+      "indications": "偏头痛、头痛、关节痛、牙痛等轻至中度疼痛",
+      "evidence_level": "国家中医药管理局主办查询平台",
+      "authoritative_source": "中国医药信息查询平台（国家中医药管理局主办）",
+      "evidence_url": "https://m.dayi.org.cn/search?keyword=%E5%B8%83%E6%B4%9B%E8%8A%AC",
+      "source_urls": [
+        "https://m.dayi.org.cn/search?keyword=%E5%B8%83%E6%B4%9B%E8%8A%AC"
+      ],
+      "summary": "芬必得是布洛芬缓释胶囊的商品名，用于缓解疼痛，如头痛、关节痛、偏头痛、牙痛等。"
+    },
+    {
+      "slug": "dxy-fenbid-migraine",
+      "drug_name": "布洛芬",
+      "brand_name": "芬必得",
+      "display_name": "芬必得（布洛芬缓释胶囊）· 丁香园用药助手",
+      "manufacturer": "中美天津史克制药有限公司",
+      "inventor": "未收录",
+      "approval_date": "未收录",
+      "indications": "偏头痛（布洛芬缓释胶囊说明书适应症之一）",
+      "evidence_level": "临床用药数据库",
+      "authoritative_source": "丁香园用药助手",
+      "evidence_url": "https://drugs.dxy.cn/pc/search?keyword=%E8%8A%AC%E5%BF%85%E5%BE%97",
+      "source_urls": [
+        "https://drugs.dxy.cn/pc/search?keyword=%E8%8A%AC%E5%BF%85%E5%BE%97"
+      ],
+      "summary": "丁香园用药助手收录：布洛芬缓释胶囊（芬必得），厂商中美天津史克制药有限公司，适应症包含偏头痛。"
+    }
+  ]
+}

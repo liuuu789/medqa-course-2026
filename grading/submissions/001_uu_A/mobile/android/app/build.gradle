@@ -1,0 +1,21 @@
+plugins { id 'com.android.application' }
+def apiOrigin = providers.gradleProperty('apiOrigin').orElse('').get()
+if (!apiOrigin.startsWith('http://') && !apiOrigin.startsWith('https://')) {
+    throw new GradleException('请用 -PapiOrigin=https://你的服务地址 指定服务地址')
+}
+if (apiOrigin.contains('"') || apiOrigin.contains('\\')) {
+    throw new GradleException('服务地址包含不支持的字符')
+}
+android {
+    namespace 'edu.demo.medqaa'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'edu.demo.medqaa'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+        buildConfigField 'String', 'API_ORIGIN', '"' + apiOrigin + '"'
+    }
+    buildFeatures { buildConfig true }
+}

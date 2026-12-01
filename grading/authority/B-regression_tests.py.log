@@ -1,0 +1,30 @@
+test_backup_blocks_dry_run_and_push (__main__.Common.test_backup_blocks_dry_run_and_push) ... backup blocked: sensitive_hits=1
+backup blocked: sensitive_hits=1
+ok
+test_backup_clean_package_excludes_weights_and_env (__main__.Common.test_backup_clean_package_excludes_weights_and_env) ... ok
+test_clean_semantics (__main__.Common.test_clean_semantics) ... ok
+test_scan_key_identity_private_key (__main__.Common.test_scan_key_identity_private_key) ... ok
+test_scanner_jsonl_and_redacted_report (__main__.Common.test_scanner_jsonl_and_redacted_report) ... ok
+test_watcher_detects_content_change (__main__.Common.test_watcher_detects_content_change) ... ok
+test_key_only_setup_preserves_other_configuration (__main__.DeepSeekContracts.test_key_only_setup_preserves_other_configuration) ... ok
+test_request_uses_configured_thinking_and_model (__main__.DeepSeekContracts.test_request_uses_configured_thinking_and_model) ... ok
+test_dry_run_never_touches_git_or_placeholder_repository (__main__.DeliveryContracts.test_dry_run_never_touches_git_or_placeholder_repository) ... ok
+test_dimension_mismatch_rejected (__main__.EmbeddingContracts.test_dimension_mismatch_rejected) ... ok
+test_low_score_entity_filter_falls_back_and_sorts (__main__.EmbeddingContracts.test_low_score_entity_filter_falls_back_and_sorts) ... ok
+test_parallel_batches_keep_payload_order (__main__.EmbeddingContracts.test_parallel_batches_keep_payload_order) ... ok
+test_hash_not_misclassified_as_phone_but_text_still_scanned (__main__.NewContracts.test_hash_not_misclassified_as_phone_but_text_still_scanned) ... ok
+test_all_early_statuses_have_advice (__main__.SchemeB.test_all_early_statuses_have_advice) ... ok
+test_citation_coverage (__main__.SchemeB.test_citation_coverage) ... ok
+test_invalid_generation_is_api_error (__main__.SchemeB.test_invalid_generation_is_api_error) ... llm attempt 1 failed: citation_incomplete
+llm attempt 2 failed: citation_incomplete
+ok
+test_log_does_not_record_question (__main__.SchemeB.test_log_does_not_record_question) ... ok
+test_network_error_never_becomes_ok (__main__.SchemeB.test_network_error_never_becomes_ok) ... ok
+test_redaction (__main__.SchemeB.test_redaction) ... ok
+test_review_then_publish_and_repeat_is_idempotent (__main__.SyncContracts.test_review_then_publish_and_repeat_is_idempotent) ... ok
+test_watcher_retries_failure_then_stops (__main__.SyncContracts.test_watcher_retries_failure_then_stops) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 2.013s
+
+OK

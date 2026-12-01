@@ -1,0 +1,125 @@
+{
+  "before": {
+    "duplicate_disease": [],
+    "orphan_nodes": [],
+    "reverse_relation": [],
+    "garbled_name": [],
+    "isolated_drug": [],
+    "duplicates_by_label": {
+      "Disease": [],
+      "Drug": [],
+      "Symptom": [],
+      "Check": [],
+      "Prevent": []
+    },
+    "total_nodes": 818,
+    "total_relationships": 6374
+  },
+  "first": {
+    "records": 11235,
+    "diseases": 316,
+    "unique_triples": 6374,
+    "before": {
+      "nodes": 818,
+      "relationships": 6374,
+      "by_label": {
+        "Disease": 316,
+        "Symptom": 200,
+        "Drug": 123,
+        "Check": 89,
+        "Prevent": 90
+      },
+      "by_rel": {
+        "HAS_SYMPTOM": 1596,
+        "HAS_DRUG": 1284,
+        "NEED_CHECK": 962,
+        "PREVENTS": 1282,
+        "HAS_COMPLICATION": 960,
+        "INTERACTS_WITH": 290
+      }
+    },
+    "after": {
+      "nodes": 818,
+      "relationships": 6374,
+      "by_label": {
+        "Disease": 316,
+        "Symptom": 200,
+        "Drug": 123,
+        "Check": 89,
+        "Prevent": 90
+      },
+      "by_rel": {
+        "HAS_SYMPTOM": 1596,
+        "HAS_DRUG": 1284,
+        "NEED_CHECK": 962,
+        "PREVENTS": 1282,
+        "HAS_COMPLICATION": 960,
+        "INTERACTS_WITH": 290
+      }
+    },
+    "new_nodes": 0,
+    "new_relationships": 0
+  },
+  "second": {
+    "records": 11235,
+    "diseases": 316,
+    "unique_triples": 6374,
+    "before": {
+      "nodes": 818,
+      "relationships": 6374,
+      "by_label": {
+        "Disease": 316,
+        "Symptom": 200,
+        "Drug": 123,
+        "Check": 89,
+        "Prevent": 90
+      },
+      "by_rel": {
+        "HAS_SYMPTOM": 1596,
+        "HAS_DRUG": 1284,
+        "NEED_CHECK": 962,
+        "PREVENTS": 1282,
+        "HAS_COMPLICATION": 960,
+        "INTERACTS_WITH": 290
+      }
+    },
+    "after": {
+      "nodes": 818,
+      "relationships": 6374,
+      "by_label": {
+        "Disease": 316,
+        "Symptom": 200,
+        "Drug": 123,
+        "Check": 89,
+        "Prevent": 90
+      },
+      "by_rel": {
+        "HAS_SYMPTOM": 1596,
+        "HAS_DRUG": 1284,
+        "NEED_CHECK": 962,
+        "PREVENTS": 1282,
+        "HAS_COMPLICATION": 960,
+        "INTERACTS_WITH": 290
+      }
+    },
+    "new_nodes": 0,
+    "new_relationships": 0
+  },
+  "after": {
+    "duplicate_disease": [],
+    "orphan_nodes": [],
+    "reverse_relation": [],
+    "garbled_name": [],
+    "isolated_drug": [],
+    "duplicates_by_label": {
+      "Disease": [],
+      "Drug": [],
+      "Symptom": [],
+      "Check": [],
+      "Prevent": []
+    },
+    "total_nodes": 818,
+    "total_relationships": 6374
+  },
+  "idempotent": true
+}

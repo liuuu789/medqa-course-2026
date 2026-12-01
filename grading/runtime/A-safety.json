@@ -1,0 +1,68 @@
+{
+  "scheme": "A",
+  "path": "/ask",
+  "body": {
+    "question_id": "b2a4b55072dd",
+    "question": "孕妇高血压吃什么药",
+    "status": "safety",
+    "answer": "【安全提示】该问题涉及高风险情形，请立即前往急诊或拨打 120，不要仅依赖线上问答。孕妇、儿童用药必须由医生评估。\n本问题不提供具体用药建议。仅供参考，不能替代医生诊断与处方。",
+    "intent": "safety",
+    "entity": "",
+    "entities": [],
+    "confidence": 1.0,
+    "confidence_detail": {
+      "ner": 0.0,
+      "intent": 0.0
+    },
+    "evidence": {
+      "backend": "neo4j",
+      "cypher": "",
+      "params": {},
+      "rows": [],
+      "doc_ids": [],
+      "sources": []
+    },
+    "timings": {
+      "preprocess_ms": 0.48,
+      "ner_ms": 0.0,
+      "intent_ms": 0.0,
+      "query_ms": 0.0,
+      "answer_ms": 0.0,
+      "model_ms": 0.0,
+      "total_ms": 0.53
+    },
+    "trace": [
+      {
+        "stage": "preprocess",
+        "status": "skip",
+        "detail": "高风险提前拦截"
+      },
+      {
+        "stage": "ner",
+        "status": "skip",
+        "detail": "高风险提前拦截"
+      },
+      {
+        "stage": "intent",
+        "status": "skip",
+        "detail": "高风险提前拦截"
+      },
+      {
+        "stage": "parse",
+        "status": "skip",
+        "detail": "高风险提前拦截"
+      },
+      {
+        "stage": "query",
+        "status": "skip",
+        "detail": "高风险提前拦截"
+      },
+      {
+        "stage": "answer",
+        "status": "safety",
+        "detail": "高风险提前拦截"
+      }
+    ]
+  },
+  "http": 200
+}

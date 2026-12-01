@@ -1,0 +1,12 @@
+{"text": "门诊说有高血压，我想了解通常有哪些表现", "entities": [{"start": 4, "end": 7, "label": "Disease"}], "intent": "ask_symptom", "origin": "作者编写的教学挑战问句及跨度标注，待独立人工复核；包含未见实体"}
+{"text": "刚知道是糖尿病，想问应该安排哪些检查", "entities": [{"start": 4, "end": 7, "label": "Disease"}], "intent": "ask_check", "origin": "作者编写的教学挑战问句及跨度标注，待独立人工复核；包含未见实体"}
+{"text": "请介绍预防肺炎的日常办法", "entities": [{"start": 5, "end": 7, "label": "Disease"}], "intent": "ask_prevent", "origin": "作者编写的教学挑战问句及跨度标注，待独立人工复核；包含未见实体"}
+{"text": "关于胃炎，资料里列了哪些药品", "entities": [{"start": 2, "end": 4, "label": "Disease"}], "intent": "ask_drug", "origin": "作者编写的教学挑战问句及跨度标注，待独立人工复核；包含未见实体"}
+{"text": "想了解贫血可能引起的并发问题", "entities": [{"start": 3, "end": 5, "label": "Disease"}], "intent": "ask_complication", "origin": "作者编写的教学挑战问句及跨度标注，待独立人工复核；包含未见实体"}
+{"text": "请查询高血压的治疗方案", "entities": [{"start": 3, "end": 6, "label": "Disease"}], "intent": "ask_plan", "origin": "作者编写的教学挑战问句及跨度标注，待独立人工复核；包含未见实体"}
+{"text": "请查一下肺炎的治疗周期", "entities": [{"start": 4, "end": 6, "label": "Disease"}], "intent": "ask_cycle", "origin": "作者编写的教学挑战问句及跨度标注，待独立人工复核；包含未见实体"}
+{"text": "有咳嗽这种症状可能关联哪些疾病", "entities": [{"start": 1, "end": 3, "label": "Symptom"}], "intent": "ask_disease", "origin": "作者编写的教学挑战问句及跨度标注，待独立人工复核；包含未见实体"}
+{"text": "除了乏力外，糖尿病还有哪些症状", "entities": [{"start": 6, "end": 9, "label": "Disease"}, {"start": 2, "end": 4, "label": "Symptom"}], "intent": "ask_symptom", "origin": "作者编写的教学挑战问句及跨度标注，待独立人工复核；包含未见实体"}
+{"text": "我想查高血压对应的检查项目", "entities": [{"start": 3, "end": 6, "label": "Disease"}], "intent": "ask_check", "origin": "作者编写的教学挑战问句及跨度标注，待独立人工复核；包含未见实体"}
+{"text": "怎样降低发生贫血的风险", "entities": [{"start": 6, "end": 8, "label": "Disease"}], "intent": "ask_prevent", "origin": "作者编写的教学挑战问句及跨度标注，待独立人工复核；包含未见实体"}
+{"text": "胃炎药物有哪些可查资料", "entities": [{"start": 0, "end": 2, "label": "Disease"}], "intent": "ask_drug", "origin": "作者编写的教学挑战问句及跨度标注，待独立人工复核；包含未见实体"}

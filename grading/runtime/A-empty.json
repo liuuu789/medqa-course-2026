@@ -1,0 +1,92 @@
+{
+  "scheme": "A",
+  "path": "/ask",
+  "body": {
+    "question_id": "4fe1ab509469",
+    "question": "布洛芬的治疗周期是多久",
+    "answer": "知识库暂未收录“布洛芬”的治疗周期。你可能想问：布洛芬、布洛芬混悬液。\n\n（本回答基于教学知识图谱，仅供学习参考，不能替代医生诊断与处方。）",
+    "status": "empty",
+    "intent": "ask_cycle",
+    "entity": "布洛芬",
+    "entities": [
+      {
+        "text": "布洛芬",
+        "type": "Drug",
+        "source": "dict"
+      }
+    ],
+    "confidence": 0.981,
+    "confidence_detail": {
+      "ner": 0.98,
+      "intent": 0.982
+    },
+    "evidence": {
+      "backend": "neo4j",
+      "cypher": "MATCH (d:Disease {name: $name}) RETURN d.cycle AS value",
+      "params": {
+        "name": "布洛芬"
+      },
+      "rows": [],
+      "doc_ids": [],
+      "sources": [
+        "临床诊疗指南（教学模拟版）",
+        "药品说明书（教学模拟版）"
+      ]
+    },
+    "timings": {
+      "preprocess_ms": 3.53,
+      "ner_ms": 95.87,
+      "intent_ms": 34.14,
+      "query_ms": 2207.1,
+      "answer_ms": 1.11,
+      "model_ms": 130.01,
+      "total_ms": 2342.09
+    },
+    "trace": [
+      {
+        "stage": "preprocess",
+        "status": "ok",
+        "detail": "归一化后长度 11"
+      },
+      {
+        "stage": "ner",
+        "status": "ok",
+        "detail": [
+          {
+            "text": "布洛芬",
+            "type": "Drug",
+            "source": "dict"
+          }
+        ],
+        "confidence": 0.98
+      },
+      {
+        "stage": "intent",
+        "status": "ok",
+        "detail": "ask_cycle",
+        "confidence": 0.982
+      },
+      {
+        "stage": "parse",
+        "status": "ok",
+        "detail": {
+          "cypher": "MATCH (d:Disease {name: $name}) RETURN d.cycle AS value",
+          "params": {
+            "name": "布洛芬"
+          }
+        }
+      },
+      {
+        "stage": "query",
+        "status": "empty",
+        "detail": "0 条结果"
+      },
+      {
+        "stage": "answer",
+        "status": "empty",
+        "detail": "置信度 0.981"
+      }
+    ]
+  },
+  "http": 200
+}

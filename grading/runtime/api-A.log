@@ -1,0 +1,256 @@
+INFO:     Started server process [32008]
+INFO:     Waiting for application startup.
+2026-11-19 11:09:38,740 INFO apscheduler.scheduler Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-11-19 11:09:38,741 INFO apscheduler.scheduler Added job "lifespan.<locals>.<lambda>" to job store "default"
+2026-11-19 11:09:38,741 INFO apscheduler.scheduler Scheduler started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+2026-11-19 11:10:02,654 INFO preprocess q=高血压吃什么药 len=7
+INFO:     127.0.0.1:45597 - "GET /admin/kb/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45598 - "GET /demo/cases HTTP/1.1" 200 OK
+2026-11-19 11:10:02,703 INFO preprocess q=孕妇高血压吃什么药 len=9
+INFO:     127.0.0.1:45600 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 11:10:02,708 INFO preprocess q=这个药怎么吃 len=6
+2026-11-19 11:10:02,737 INFO preprocess q=布洛芬的治疗周期是多久 len=11
+2026-11-19 11:10:02,834 INFO ner hits=[] conf=0.00
+2026-11-19 11:10:02,834 INFO ner hits=[{'text': '布洛芬', 'type': 'Drug', 'source': 'dict'}] conf=0.98
+2026-11-19 11:10:02,834 INFO ner hits=[{'text': '高血压', 'type': 'Disease', 'source': 'dict'}] conf=0.98
+2026-11-19 11:10:02,868 INFO cls intent=ask_drug conf=0.687
+2026-11-19 11:10:02,868 INFO cls intent=ask_drug conf=1.000
+2026-11-19 11:10:02,869 INFO cls intent=ask_cycle conf=0.982
+2026-11-19 11:10:02,869 INFO query intent=ask_drug entity= rows=0 status=clarify cypher=
+INFO:     127.0.0.1:45601 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45596 - "GET /health HTTP/1.1" 200 OK
+2026-11-19 11:10:04,612 INFO query intent=ask_drug entity=高血压 rows=4 status=ok cypher=MATCH (d:Disease {name: $name})-[:HAS_DRUG]->(n:Drug) RETURN n.name AS name LIMIT 10
+INFO:     127.0.0.1:45599 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 11:10:05,077 WARNING neo4j.notifications Received notification from DBMS server: <GqlStatusObject gql_status='01N52', status_description='warn: property key does not exist. The property `cycle` does not exist. Verify that the spelling is correct.', position=<SummaryInputPosition line=1, column=42, offset=41>, raw_classification='UNRECOGNIZED', classification=<NotificationClassification.UNRECOGNIZED: 'UNRECOGNIZED'>, raw_severity='WARNING', severity=<NotificationSeverity.WARNING: 'WARNING'>, diagnostic_record={'_classification': 'UNRECOGNIZED', '_severity': 'WARNING', '_position': {'offset': 41, 'line': 1, 'column': 42}, 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: 'MATCH (d:Disease {name: $name}) RETURN d.cycle AS value'
+2026-11-19 11:10:05,079 INFO query intent=ask_cycle entity=布洛芬 rows=0 status=empty cypher=MATCH (d:Disease {name: $name}) RETURN d.cycle AS value
+INFO:     127.0.0.1:45602 - "POST /ask HTTP/1.1" 200 OK
+INFO:     Started server process [12444]
+INFO:     Waiting for application startup.
+2026-11-19 11:16:17,646 INFO apscheduler.scheduler Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-11-19 11:16:17,647 INFO apscheduler.scheduler Added job "lifespan.<locals>.<lambda>" to job store "default"
+2026-11-19 11:16:17,647 INFO apscheduler.scheduler Scheduler started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started server process [43488]
+INFO:     Waiting for application startup.
+2026-11-19 11:28:24,091 INFO apscheduler.scheduler Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-11-19 11:28:24,092 INFO apscheduler.scheduler Added job "lifespan.<locals>.<lambda>" to job store "default"
+2026-11-19 11:28:24,094 INFO apscheduler.scheduler Scheduler started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:14340 - "GET /health HTTP/1.1" 200 OK
+2026-11-19 11:35:01,254 INFO preprocess q=高血压吃什么药 len=7
+2026-11-19 11:35:01,274 INFO ner hits=[{'text': '高血压', 'type': 'Disease', 'source': 'dict'}] conf=0.98
+2026-11-19 11:35:01,280 INFO cls intent=ask_drug conf=1.000
+2026-11-19 11:35:01,288 INFO query intent=ask_drug entity=高血压 rows=4 status=ok cypher=MATCH (d:Disease {name: $name})-[:HAS_DRUG]->(n:Drug) RETURN n.name AS name LIMIT 10
+INFO:     127.0.0.1:14408 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 11:35:01,314 INFO preprocess q=高血压吃什么药 len=7
+2026-11-19 11:35:01,315 INFO ner hits=[{'text': '高血压', 'type': 'Disease', 'source': 'dict'}] conf=0.98
+2026-11-19 11:35:01,316 INFO cls intent=ask_drug conf=1.000
+2026-11-19 11:35:01,319 INFO query intent=ask_drug entity=高血压 rows=4 status=ok cypher=MATCH (d:Disease {name: $name})-[:HAS_DRUG]->(n:Drug) RETURN n.name AS name LIMIT 10
+INFO:     127.0.0.1:14451 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 11:35:01,345 INFO preprocess q=高血压吃什么药 len=7
+2026-11-19 11:35:01,345 INFO ner hits=[{'text': '高血压', 'type': 'Disease', 'source': 'dict'}] conf=0.98
+2026-11-19 11:35:01,346 INFO cls intent=ask_drug conf=1.000
+2026-11-19 11:35:01,350 INFO query intent=ask_drug entity=高血压 rows=4 status=ok cypher=MATCH (d:Disease {name: $name})-[:HAS_DRUG]->(n:Drug) RETURN n.name AS name LIMIT 10
+INFO:     127.0.0.1:14452 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 11:35:01,376 INFO preprocess q=高血压吃什么药 len=7
+2026-11-19 11:35:01,376 INFO ner hits=[{'text': '高血压', 'type': 'Disease', 'source': 'dict'}] conf=0.98
+2026-11-19 11:35:01,377 INFO cls intent=ask_drug conf=1.000
+2026-11-19 11:35:01,381 INFO query intent=ask_drug entity=高血压 rows=4 status=ok cypher=MATCH (d:Disease {name: $name})-[:HAS_DRUG]->(n:Drug) RETURN n.name AS name LIMIT 10
+INFO:     127.0.0.1:14453 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 11:35:01,405 INFO preprocess q=高血压吃什么药 len=7
+2026-11-19 11:35:01,408 INFO ner hits=[{'text': '高血压', 'type': 'Disease', 'source': 'dict'}] conf=0.98
+2026-11-19 11:35:01,410 INFO cls intent=ask_drug conf=1.000
+2026-11-19 11:35:01,414 INFO query intent=ask_drug entity=高血压 rows=4 status=ok cypher=MATCH (d:Disease {name: $name})-[:HAS_DRUG]->(n:Drug) RETURN n.name AS name LIMIT 10
+INFO:     127.0.0.1:14454 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19477 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29920 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29920 - "GET /mobile HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29920 - "GET /manifest.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29920 - "GET /demo/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59796 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59803 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59818 - "GET /demo/cases HTTP/1.1" 200 OK
+2026-11-19 14:08:40,347 INFO preprocess q=高血压吃什么药 len=7
+2026-11-19 14:08:40,362 INFO ner hits=[{'text': '高血压', 'type': 'Disease', 'source': 'dict'}] conf=0.98
+2026-11-19 14:08:40,368 INFO cls intent=ask_drug conf=1.000
+2026-11-19 14:08:43,766 INFO query intent=ask_drug entity=高血压 rows=8 status=ok cypher=MATCH (d:Disease {name: $name})-[:HAS_DRUG]->(n:Drug) RETURN n.name AS name LIMIT 10
+INFO:     127.0.0.1:59819 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:08:43,777 INFO preprocess q=这个药怎么吃 len=6
+2026-11-19 14:08:43,791 INFO ner hits=[] conf=0.00
+2026-11-19 14:08:43,794 INFO cls intent=ask_drug conf=0.687
+2026-11-19 14:08:43,795 INFO query intent=ask_drug entity= rows=0 status=clarify cypher=
+INFO:     127.0.0.1:29000 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:08:43,808 INFO preprocess q=孕妇胸痛呼吸困难能吃布洛芬吗 len=14
+INFO:     127.0.0.1:29001 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:08:43,820 INFO preprocess q=布洛芬的治疗周期是多久 len=11
+2026-11-19 14:08:43,834 INFO ner hits=[{'text': '布洛芬', 'type': 'Drug', 'source': 'dict'}] conf=0.98
+2026-11-19 14:08:43,840 INFO cls intent=ask_cycle conf=0.982
+2026-11-19 14:08:44,538 INFO query intent=ask_cycle entity=布洛芬 rows=0 status=empty cypher=MATCH (d:Disease {name: $name}) RETURN d.cycle AS value
+INFO:     127.0.0.1:29002 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32911 - "GET /admin/kb/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32914 - "GET /admin/graph/audit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54489 - "GET /admin/model/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35782 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30851 - "GET /admin/kb/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43878 - "GET /admin/sources HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:12264 - "GET /demo/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30851 - "GET /sw.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35782 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30851 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30851 - "GET /admin/model/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30851 - "GET /admin/backup/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22544 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:13246 - "GET /admin/kb/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61111 - "GET /admin/sources HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:13246 - "GET /sw.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38596 - "GET /demo/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22544 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22544 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40716 - "GET /manifest.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22544 - "GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__a6d63592_751d_468c_8d1b_fa7ff47d7169__0 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:22544 - "GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__79702fa3_5a44_4a15_a667_84bb8e120651__1 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:22544 - "GET /admin/model/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22544 - "GET /admin/backup/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22544 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:38596 - "GET /icon.png HTTP/1.1" 200 OK
+2026-11-19 14:10:07,315 INFO preprocess q=芬必得有什么作用 len=8
+2026-11-19 14:10:07,320 INFO ner hits=[{'text': '芬必得', 'type': 'Disease', 'source': 'model'}] conf=0.60
+2026-11-19 14:10:07,321 INFO cls intent=ask_interaction conf=0.839
+2026-11-19 14:10:07,623 INFO query intent=ask_interaction entity=芬必得 rows=0 status=clarify cypher=MATCH (a:Drug {name: $drug_a})-[r:INTERACTS_WITH]-(b:Drug) RETURN b.name AS name, r.desc AS desc
+INFO:     127.0.0.1:29451 - "POST /ask HTTP/1.1" 200 OK
+INFO:     Started server process [12960]
+INFO:     Waiting for application startup.
+2026-11-19 14:11:41,480 INFO apscheduler.scheduler Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-11-19 14:11:41,488 INFO apscheduler.scheduler Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-11-19 14:11:41,491 INFO apscheduler.scheduler Added job "lifespan.<locals>.<lambda>" to job store "default"
+2026-11-19 14:11:41,491 INFO apscheduler.scheduler Added job "lifespan.<locals>.<lambda>" to job store "default"
+2026-11-19 14:11:41,492 INFO apscheduler.scheduler Scheduler started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+2026-11-19 14:11:44,556 INFO kb_sync sync scanned=0 added=0 skipped=0 failed=0 elapsed_ms=3059.13
+INFO:     127.0.0.1:51640 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51646 - "GET /admin/sources HTTP/1.1" 200 OK
+2026-11-19 14:12:31,319 INFO preprocess q=高血压有哪些症状 len=8
+2026-11-19 14:12:31,427 INFO ner hits=[{'text': '高血压', 'type': 'Disease', 'source': 'dict'}] conf=0.98
+2026-11-19 14:12:31,457 INFO cls intent=ask_symptom conf=1.000
+2026-11-19 14:12:31,735 INFO query intent=ask_symptom entity=高血压 rows=1 status=ok cypher=MATCH (d:Disease {name:$name})-[r:HAS_SYMPTOM]->(n:Symptom) WHERE r.kb_scope=$scope AND r.active=true AND r.source_doc=$doc RETURN DISTINCT n.name AS name ORDER BY name
+INFO:     127.0.0.1:51648 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:12:31,759 INFO preprocess q=高血压吃什么药 len=7
+2026-11-19 14:12:31,761 INFO ner hits=[{'text': '高血压', 'type': 'Disease', 'source': 'dict'}] conf=0.98
+2026-11-19 14:12:31,762 INFO cls intent=ask_drug conf=1.000
+2026-11-19 14:12:31,850 INFO query intent=ask_drug entity=高血压 rows=4 status=ok cypher=MATCH (d:Disease {name:$name})-[r:HAS_DRUG]->(n:Drug) WHERE r.kb_scope=$scope AND r.active=true AND r.source_doc=$doc RETURN DISTINCT n.name AS name ORDER BY name
+INFO:     127.0.0.1:51656 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:12:31,857 INFO preprocess q=这个药怎么吃 len=6
+2026-11-19 14:12:31,858 INFO ner hits=[] conf=0.00
+2026-11-19 14:12:31,859 INFO cls intent=ask_drug conf=0.687
+2026-11-19 14:12:31,859 INFO query intent=ask_drug entity= rows=0 status=clarify cypher=
+INFO:     127.0.0.1:51657 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:12:31,881 INFO preprocess q=孕妇高血压吃什么药 len=9
+INFO:     127.0.0.1:51658 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:12:31,887 INFO preprocess q=布洛芬的治疗周期是多久 len=11
+2026-11-19 14:12:31,889 INFO ner hits=[{'text': '布洛芬', 'type': 'Drug', 'source': 'dict'}] conf=0.98
+2026-11-19 14:12:31,890 INFO cls intent=ask_cycle conf=0.982
+2026-11-19 14:12:31,891 INFO query intent=ask_cycle entity=布洛芬 rows=0 status=empty cypher=
+INFO:     127.0.0.1:51659 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:12:31,895 INFO preprocess q=哮喘有哪些症状 len=7
+2026-11-19 14:12:31,897 INFO ner hits=[] conf=0.00
+2026-11-19 14:12:31,897 INFO cls intent=ask_symptom conf=1.000
+2026-11-19 14:12:31,897 INFO query intent=ask_symptom entity= rows=0 status=clarify cypher=
+INFO:     127.0.0.1:51660 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:13:55,344 INFO preprocess q=1型糖尿病吃什么药 len=9
+2026-11-19 14:13:55,350 INFO ner hits=[{'text': '1型糖尿病', 'type': 'Disease', 'source': 'dict'}] conf=0.98
+2026-11-19 14:13:55,353 INFO cls intent=ask_drug conf=1.000
+2026-11-19 14:13:55,356 INFO query intent=ask_drug entity=1型糖尿病 rows=0 status=empty cypher=
+INFO:     127.0.0.1:18583 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:14:54,342 INFO preprocess q=1型糖尿病吃什么药 len=9
+2026-11-19 14:14:54,344 INFO ner hits=[{'text': '1型糖尿病', 'type': 'Disease', 'source': 'dict'}] conf=0.98
+2026-11-19 14:14:54,346 INFO cls intent=ask_drug conf=1.000
+2026-11-19 14:14:54,350 INFO query intent=ask_drug entity=1型糖尿病 rows=0 status=empty cypher=
+INFO:     127.0.0.1:35023 - "POST /ask HTTP/1.1" 200 OK
+INFO:     Started server process [29016]
+INFO:     Waiting for application startup.
+2026-11-19 14:18:54,233 INFO apscheduler.scheduler Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-11-19 14:18:54,236 INFO apscheduler.scheduler Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-11-19 14:18:54,238 INFO apscheduler.scheduler Added job "lifespan.<locals>.<lambda>" to job store "default"
+2026-11-19 14:18:54,238 INFO apscheduler.scheduler Added job "lifespan.<locals>.<lambda>" to job store "default"
+2026-11-19 14:18:54,238 INFO apscheduler.scheduler Scheduler started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+2026-11-19 14:18:56,672 INFO kb_sync sync scanned=0 added=0 skipped=0 failed=0 elapsed_ms=2431.81
+2026-11-19 14:19:52,602 INFO preprocess q=哮喘有哪些症状 len=7
+2026-11-19 14:19:52,607 INFO ner hits=[] conf=0.00
+2026-11-19 14:19:52,609 INFO cls intent=ask_symptom conf=1.000
+2026-11-19 14:19:52,609 INFO query intent=ask_symptom entity= rows=0 status=clarify cypher=
+INFO:     127.0.0.1:54285 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54286 - "GET /admin/sources HTTP/1.1" 200 OK
+2026-11-19 14:19:54,945 INFO kb_sync sync scanned=1 added=0 skipped=0 failed=0 elapsed_ms=2328.46
+INFO:     127.0.0.1:54287 - "POST /admin/kb/sync HTTP/1.1" 200 OK
+2026-11-19 14:19:55,150 INFO preprocess q=哮喘有哪些症状 len=7
+2026-11-19 14:19:55,157 INFO ner hits=[] conf=0.00
+2026-11-19 14:19:55,160 INFO cls intent=ask_symptom conf=1.000
+2026-11-19 14:19:55,160 INFO query intent=ask_symptom entity= rows=0 status=clarify cypher=
+INFO:     127.0.0.1:54296 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:19:57,254 INFO kb_sync sync scanned=1 added=0 skipped=0 failed=0 elapsed_ms=3430.84
+2026-11-19 14:20:00,838 INFO kb_sync sync scanned=1 added=9 skipped=0 failed=0 elapsed_ms=5609.39
+INFO:     127.0.0.1:54304 - "POST /admin/kb/review/71bb3d8fe84bb9c63ae671dee6be2a42c13e643a15a146a0c15c8df5364d7b73 HTTP/1.1" 200 OK
+2026-11-19 14:20:00,969 INFO preprocess q=哮喘有哪些症状 len=7
+2026-11-19 14:20:00,969 INFO ner hits=[{'text': '哮喘', 'type': 'Disease', 'source': 'dict'}] conf=0.98
+2026-11-19 14:20:00,971 INFO cls intent=ask_symptom conf=1.000
+2026-11-19 14:20:00,975 INFO query intent=ask_symptom entity=哮喘 rows=4 status=ok cypher=MATCH (d:Disease {name:$name})-[r:HAS_SYMPTOM]->(n:Symptom) WHERE r.kb_scope=$scope AND r.active=true AND r.source_doc=$doc RETURN DISTINCT n.name AS name ORDER BY name
+INFO:     127.0.0.1:54352 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:20:03,060 INFO kb_sync sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=2804.66
+2026-11-19 14:20:05,661 INFO kb_sync sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=4681.93
+INFO:     127.0.0.1:54360 - "POST /admin/kb/sync HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54396 - "GET /admin/sources HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10693 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35653 - "GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__4d8cf1e6_a50a_4c77_a06e_73376b726741__0 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:42360 - "GET /admin/sources HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56988 - "GET /demo/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38683 - "GET /admin/kb/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:21965 - "GET /sw.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10693 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10693 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10693 - "GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__c752a31e_88e4_4a29_b57c_27453d809b6a__1 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:10693 - "GET /admin/model/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10693 - "GET /admin/backup/status HTTP/1.1" 200 OK
+2026-11-19 14:20:31,946 INFO preprocess q=1型糖尿病用什么药治疗 len=11
+2026-11-19 14:20:31,952 INFO ner hits=[{'text': '1型糖尿病', 'type': 'Disease', 'source': 'dict'}] conf=0.98
+2026-11-19 14:20:31,955 INFO cls intent=ask_drug conf=1.000
+2026-11-19 14:20:31,957 INFO query intent=ask_drug entity=1型糖尿病 rows=0 status=empty cypher=
+INFO:     127.0.0.1:48037 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:22:28,874 INFO preprocess q=1型糖尿病吃什么药 len=9
+2026-11-19 14:22:28,879 INFO ner hits=[{'text': '1型糖尿病', 'type': 'Disease', 'source': 'dict'}] conf=0.98
+2026-11-19 14:22:28,881 INFO cls intent=ask_drug conf=1.000
+2026-11-19 14:22:28,884 INFO query intent=ask_drug entity=1型糖尿病 rows=0 status=empty cypher=
+INFO:     127.0.0.1:44806 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5617 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36057 - "GET /sw.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36057 - "GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__217606ab_7d48_4859_b6dd_bc71bf9d3c50__0 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:36057 - "GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__ffe6103f_16be_40b9_8ea6_5defac0d7f4b__1 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:36057 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47985 - "GET /admin/sources HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65082 - "GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__43a296f2_9b64_447a_8aee_9bd710648a4b__0 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52584 - "GET /demo/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51156 - "GET /admin/kb/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2339 - "GET /sw.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36057 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36057 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2339 - "GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__e321e3ac_6cd6_4f6f_97eb_dcbfb6a2ce21__1 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:2339 - "GET /admin/model/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2339 - "GET /admin/backup/status HTTP/1.1" 200 OK
+2026-11-19 14:26:59,336 INFO preprocess q=孕妇感冒能吃布洛芬吗 len=10
+INFO:     127.0.0.1:2339 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:27:02,487 INFO preprocess q=这个药怎么吃 len=6
+2026-11-19 14:27:02,489 INFO ner hits=[] conf=0.00
+2026-11-19 14:27:02,492 INFO cls intent=ask_drug conf=0.687
+2026-11-19 14:27:02,492 INFO query intent=ask_drug entity= rows=0 status=clarify cypher=
+INFO:     127.0.0.1:2339 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:27:04,315 INFO preprocess q=1型糖尿病用什么药治疗 len=11
+2026-11-19 14:27:04,321 INFO ner hits=[{'text': '1型糖尿病', 'type': 'Disease', 'source': 'dict'}] conf=0.98
+2026-11-19 14:27:04,323 INFO cls intent=ask_drug conf=1.000
+2026-11-19 14:27:04,328 INFO query intent=ask_drug entity=1型糖尿病 rows=0 status=empty cypher=
+INFO:     127.0.0.1:2339 - "POST /ask HTTP/1.1" 200 OK

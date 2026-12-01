@@ -1,0 +1,25 @@
+{
+  "scheme": "B",
+  "path": "/ask",
+  "body": {
+    "question_id": "30ca5680cf64",
+    "question": "火星人感冒吃什么药",
+    "redactions": 0,
+    "entities": [],
+    "evidence": [],
+    "timings": {
+      "preprocess_ms": 0.6,
+      "embed_ms": 0.0,
+      "search_ms": 0.0,
+      "llm_ms": 0.0,
+      "total_ms": 0.77
+    },
+    "mode": "none",
+    "citations": 0,
+    "removed_citations": 0,
+    "status": "empty",
+    "answer": "知识库仅覆盖人类医药资料，未收录该问题所需的证据。\n\n仅供参考，不能替代医生诊断与处方。",
+    "confidence": 0.0
+  },
+  "http": 200
+}

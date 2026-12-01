@@ -1,0 +1,95 @@
+﻿ Image medqa_b-bootstrap Building 
+ Image medqa_b-api Building 
+ Image medqa_b-backup Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.73kB 0.0s done
+#1 DONE 0.0s
+
+#2 [backup internal] load build definition from Dockerfile
+#2 transferring dockerfile: 425B 0.0s done
+#2 DONE 0.0s
+
+#3 [backup internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 0.0s
+
+#4 [bootstrap internal] load .dockerignore
+#4 transferring context: 161B done
+#4 DONE 0.0s
+
+#5 [bootstrap 1/6] FROM docker.io/library/python:3.11-slim
+#5 DONE 0.0s
+
+#6 [backup internal] load build context
+#6 transferring context: 38.35kB 0.0s done
+#6 DONE 0.0s
+
+#7 [api 5/6] RUN pip install -r requirements.txt
+#7 CACHED
+
+#8 [api 4/6] COPY requirements.txt .
+#8 CACHED
+
+#9 [api 2/6] RUN apt-get update && apt-get install -y --no-install-recommends git openssh-client     && rm -rf /var/lib
+/apt/lists/*
+#9 CACHED
+
+#10 [api 3/6] WORKDIR /app
+#10 CACHED
+
+#11 [api 6/6] COPY . .
+#11 CACHED
+
+#12 [backup] exporting to image
+#12 exporting layers done
+#12 writing image sha256:d31e156a73724a7d7a43d3517826357ffd8380b774acb77ae47dab8dde3920da done
+#12 naming to docker.io/library/medqa_b-backup done
+#12 DONE 0.0s
+
+#13 [api] exporting to image
+#13 exporting layers done
+#13 writing image sha256:f8e9540cf38f4e7250774c050c89d75793ad9b121fae8aef1fec255202ee2886 done
+#13 naming to docker.io/library/medqa_b-api done
+#13 DONE 0.1s
+
+#14 [bootstrap] exporting to image
+#14 exporting layers done
+#14 writing image sha256:a62b0e3d3ea70e1afd48560c9aa834d90ce3d5e43b3b34d8d1c4f1cfccd7d282 done
+#14 naming to docker.io/library/medqa_b-bootstrap done
+#14 DONE 0.1s
+
+#15 [backup] resolving provenance for metadata file
+#15 DONE 0.0s
+
+#16 [api] resolving provenance for metadata file
+#16 DONE 0.0s
+
+#17 [bootstrap] resolving provenance for metadata file
+#17 DONE 0.0s
+ Image medqa_b-bootstrap Built 
+ Image medqa_b-api Built 
+ Image medqa_b-backup Built 
+time="2026-11-19T22:46:50+08:00" level=warning msg="volume \"medqa_b_rag_qdrant_data\" already exists but was not creat
+ed by Docker Compose. Use `external: true` to use an existing volume"
+time="2026-11-19T22:46:50+08:00" level=warning msg="volume \"medqa_b_rag_ollama_data\" already exists but was not creat
+ed by Docker Compose. Use `external: true` to use an existing volume"
+ Container medqa_b-mongo-1 Running 
+ Container medqa_b-qdrant-1 Running 
+ Container medqa_b-ollama-1 Running 
+ Container medqa_b-mongo-1 Waiting 
+ Container medqa_b-ollama-1 Waiting 
+ Container medqa_b-qdrant-1 Waiting 
+ Container medqa_b-qdrant-1 Healthy 
+ Container medqa_b-mongo-1 Healthy 
+ Container medqa_b-ollama-1 Healthy 
+ Container medqa_b-ollama-init-1 Starting 
+ Container medqa_b-ollama-init-1 Started 
+ Container medqa_b-ollama-init-1 Waiting 
+ Container medqa_b-ollama-init-1 Exited 
+ Container medqa_b-bootstrap-1 Starting 
+ Container medqa_b-bootstrap-1 Started 
+ Container medqa_b-bootstrap-1 Waiting 
+ Container medqa_b-backup-1 not started: condition "service_completed_successfully" of service "bootstrap" not met 
+ Container medqa_b-api-1 not started: condition "service_completed_successfully" of service "bootstrap" not met 
+request returned 500 Internal Server Error for API route and version http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v
+1.56/containers/6094028f9db78611734c9870c37e897d22fb59ea4ddba5b482a294f33e83bd39/json, check if the server supports the
+ requested API version

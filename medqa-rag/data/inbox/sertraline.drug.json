@@ -1,0 +1,17 @@
+{
+  "drug_name": "舍曲林",
+  "generic_name": "舍曲林",
+  "brand_name": "左洛复（Zoloft）",
+  "display_name": "左洛复（舍曲林）",
+  "manufacturer": "辉瑞制药（Pfizer）",
+  "inventor": "辉瑞研发团队（Kenneth Koe、Willard Welch 等）",
+  "copyright_holder": "辉瑞（Pfizer）",
+  "approval_date": "1991 年美国获批上市",
+  "launch_date": "1991 年美国获批上市",
+  "indications": "抑郁症、强迫症、惊恐障碍及创伤后应激障碍等。",
+  "authoritative_source": "美国食品药品监督管理局（FDA）",
+  "evidence_url": "https://www.fda.gov/drugs",
+  "source_urls": [
+    "https://www.fda.gov/drugs"
+  ]
+}

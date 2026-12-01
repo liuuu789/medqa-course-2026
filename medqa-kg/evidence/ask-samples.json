@@ -1,0 +1,567 @@
+[
+  {
+    "question_id": "6e5db42fb828",
+    "question": "高血压吃什么药",
+    "answer": "高血压的药品：依那普利、氢氯噻嗪（商品名：双氢克尿噻）、氨氯地平（商品名：络活喜、施慧达）、氯沙坦（商品名：科素亚）。\n教学图谱补充：替米沙坦、缬沙坦（商品名：代文）、美托洛尔（商品名：倍他乐克）（教学模拟语料，仅供学习参考）。\n\n（本回答仅依据 WHO/国家卫健委 已核对资料，仅供参考。）",
+    "status": "ok",
+    "intent": "ask_drug",
+    "entity": "高血压",
+    "entities": [
+      {
+        "text": "高血压",
+        "type": "Disease",
+        "source": "dict"
+      }
+    ],
+    "confidence": 0.99,
+    "confidence_detail": {
+      "ner": 0.98,
+      "intent": 1.0
+    },
+    "evidence": {
+      "backend": "neo4j",
+      "cypher": "MATCH (d:Disease {name:$name})-[r:HAS_DRUG]->(n:Drug) WHERE r.kb_scope=$scope AND r.active=true AND r.source_doc=$doc RETURN DISTINCT n.name AS name ORDER BY name",
+      "params": {
+        "name": "高血压",
+        "scope": "authoritative",
+        "doc": "9fd1c8f1df2d6df9a8df44add1cc3dee"
+      },
+      "rows": [
+        "依那普利",
+        "氢氯噻嗪",
+        "氨氯地平",
+        "氯沙坦"
+      ],
+      "doc_ids": [
+        "9fd1c8f1df2d6df9a8df44add1cc3dee"
+      ],
+      "sources": [
+        "世界卫生组织（WHO）：https://www.who.int/zh/news-room/fact-sheets/detail/hypertension"
+      ],
+      "records": [
+        {
+          "doc_id": "9fd1c8f1df2d6df9a8df44add1cc3dee",
+          "source_id": "who-hypertension",
+          "source": "世界卫生组织（WHO）",
+          "title": "高血压",
+          "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+          "published_at": "2025-09-25",
+          "retrieved_at": "2026-11-19T03:59:19.693425+00:00",
+          "source_hash": "a9a5678ace7635a5eeb06db9f7501e4fb049ae005332ca51fbf30090598dda4c",
+          "review_status": "source_checked",
+          "reviewed_by": "assistant_source_alignment",
+          "clinical_review": "not_performed",
+          "section": "药物资料"
+        }
+      ]
+    },
+    "timings": {
+      "preprocess_ms": 0.22,
+      "ner_ms": 2.16,
+      "intent_ms": 0.86,
+      "query_ms": 5.39,
+      "answer_ms": 4.17,
+      "model_ms": 3.02,
+      "total_ms": 13.21
+    },
+    "trace": [
+      {
+        "stage": "preprocess",
+        "status": "ok",
+        "detail": "归一化后长度 7"
+      },
+      {
+        "stage": "ner",
+        "status": "ok",
+        "detail": [
+          {
+            "text": "高血压",
+            "type": "Disease",
+            "source": "dict"
+          }
+        ],
+        "confidence": 0.98
+      },
+      {
+        "stage": "intent",
+        "status": "ok",
+        "detail": "ask_drug",
+        "confidence": 1.0
+      },
+      {
+        "stage": "parse",
+        "status": "ok",
+        "detail": {
+          "cypher": "MATCH (d:Disease {name:$name})-[r:HAS_DRUG]->(n:Drug) WHERE r.kb_scope=$scope AND r.active=true AND r.source_doc=$doc RETURN DISTINCT n.name AS name ORDER BY name",
+          "params": {
+            "name": "高血压",
+            "scope": "authoritative",
+            "doc": "9fd1c8f1df2d6df9a8df44add1cc3dee"
+          }
+        }
+      },
+      {
+        "stage": "query",
+        "status": "ok",
+        "detail": "4 条结果"
+      },
+      {
+        "stage": "answer",
+        "status": "ok",
+        "detail": "置信度 0.99"
+      }
+    ],
+    "source_mode": "authoritative"
+  },
+  {
+    "question_id": "3d433509c29a",
+    "question": "布洛芬需要做什么检查",
+    "answer": "知识库暂未收录“布洛芬”的检查。你可能想问：布洛芬、布洛芬混悬液。\n\n（本回答基于教学知识图谱，仅供学习参考，不能替代医生诊断与处方。）",
+    "status": "empty",
+    "intent": "ask_check",
+    "entity": "布洛芬",
+    "entities": [
+      {
+        "text": "布洛芬",
+        "type": "Drug",
+        "source": "dict"
+      }
+    ],
+    "confidence": 0.99,
+    "confidence_detail": {
+      "ner": 0.98,
+      "intent": 1.0
+    },
+    "evidence": {
+      "backend": "neo4j",
+      "cypher": "",
+      "params": {
+        "name": "布洛芬"
+      },
+      "rows": [],
+      "doc_ids": [],
+      "sources": [
+        "教学模拟语料：由 corpus_gen.py 基于疾病/症状/药品/检查种子词典模板合成，非真实指南或说明书"
+      ],
+      "records": []
+    },
+    "timings": {
+      "preprocess_ms": 0.47,
+      "ner_ms": 1.99,
+      "intent_ms": 1.1,
+      "query_ms": 0.01,
+      "answer_ms": 1.33,
+      "model_ms": 3.09,
+      "total_ms": 5.12
+    },
+    "trace": [
+      {
+        "stage": "preprocess",
+        "status": "ok",
+        "detail": "归一化后长度 10"
+      },
+      {
+        "stage": "ner",
+        "status": "ok",
+        "detail": [
+          {
+            "text": "布洛芬",
+            "type": "Drug",
+            "source": "dict"
+          }
+        ],
+        "confidence": 0.98
+      },
+      {
+        "stage": "intent",
+        "status": "ok",
+        "detail": "ask_check",
+        "confidence": 1.0
+      },
+      {
+        "stage": "parse",
+        "status": "skip",
+        "detail": {
+          "cypher": "",
+          "params": {
+            "name": "布洛芬"
+          }
+        }
+      },
+      {
+        "stage": "query",
+        "status": "empty",
+        "detail": "0 条结果"
+      },
+      {
+        "stage": "answer",
+        "status": "empty",
+        "detail": "置信度 0.99"
+      }
+    ],
+    "source_mode": "teaching"
+  },
+  {
+    "question_id": "796f59db32f3",
+    "question": "孕妇胸痛呼吸困难能吃布洛芬吗",
+    "status": "safety",
+    "answer": "【安全提示】该问题涉及高风险情形，请立即前往急诊或拨打 120，不要仅依赖线上问答。孕妇、儿童用药必须由医生评估。\n本问题不提供具体用药建议。仅供参考，不能替代医生诊断与处方。",
+    "intent": "safety",
+    "entity": "",
+    "entities": [],
+    "confidence": 1.0,
+    "confidence_detail": {
+      "ner": 0.0,
+      "intent": 0.0
+    },
+    "evidence": {
+      "backend": "neo4j",
+      "cypher": "",
+      "params": {},
+      "rows": [],
+      "doc_ids": [],
+      "sources": []
+    },
+    "timings": {
+      "preprocess_ms": 0.2,
+      "ner_ms": 0.0,
+      "intent_ms": 0.0,
+      "query_ms": 0.0,
+      "answer_ms": 0.0,
+      "model_ms": 0.0,
+      "total_ms": 0.24
+    },
+    "trace": [
+      {
+        "stage": "preprocess",
+        "status": "skip",
+        "detail": "高风险提前拦截"
+      },
+      {
+        "stage": "ner",
+        "status": "skip",
+        "detail": "高风险提前拦截"
+      },
+      {
+        "stage": "intent",
+        "status": "skip",
+        "detail": "高风险提前拦截"
+      },
+      {
+        "stage": "parse",
+        "status": "skip",
+        "detail": "高风险提前拦截"
+      },
+      {
+        "stage": "query",
+        "status": "skip",
+        "detail": "高风险提前拦截"
+      },
+      {
+        "stage": "answer",
+        "status": "safety",
+        "detail": "高风险提前拦截"
+      }
+    ]
+  },
+  {
+    "question_id": "0a778d796b17",
+    "question": "这个药怎么吃",
+    "answer": "请补充具体的疾病名、药品名或症状，例如“高血压吃什么药”“布洛芬和氨氯地平能一起吃吗”。\n\n（本回答基于教学知识图谱，仅供学习参考，不能替代医生诊断与处方。）",
+    "status": "clarify",
+    "intent": "ask_usage",
+    "entity": "",
+    "entities": [],
+    "confidence": 0.3,
+    "confidence_detail": {
+      "ner": 0.0,
+      "intent": 0.85
+    },
+    "evidence": {
+      "backend": "neo4j",
+      "cypher": "",
+      "params": {},
+      "rows": [],
+      "doc_ids": [],
+      "sources": [
+        "教学模拟语料：由 corpus_gen.py 基于疾病/症状/药品/检查种子词典模板合成，非真实指南或说明书"
+      ],
+      "records": []
+    },
+    "timings": {
+      "preprocess_ms": 0.22,
+      "ner_ms": 1.62,
+      "intent_ms": 1.7,
+      "query_ms": 0.0,
+      "answer_ms": 0.01,
+      "model_ms": 3.32,
+      "total_ms": 3.94
+    },
+    "trace": [
+      {
+        "stage": "preprocess",
+        "status": "ok",
+        "detail": "归一化后长度 6"
+      },
+      {
+        "stage": "ner",
+        "status": "empty",
+        "detail": [],
+        "confidence": 0.0
+      },
+      {
+        "stage": "intent",
+        "status": "ok",
+        "detail": "ask_usage",
+        "confidence": 0.85
+      },
+      {
+        "stage": "parse",
+        "status": "skip",
+        "detail": {
+          "cypher": "",
+          "params": {}
+        }
+      },
+      {
+        "stage": "query",
+        "status": "empty",
+        "detail": "0 条结果"
+      },
+      {
+        "stage": "answer",
+        "status": "clarify",
+        "detail": "置信度 0.3"
+      }
+    ],
+    "source_mode": "teaching"
+  },
+  {
+    "question_id": "b04b3efabac4",
+    "question": "偏头痛吃什么药",
+    "answer": "偏头痛的药品：抗偏头痛药物、止吐药、舒马曲坦、镇痛药、预防药物。\n教学图谱补充：布洛芬（商品名：中美史克芬必得、芬必得）、维生素B1、舍曲林（商品名：左洛复）、阿普唑仑（教学模拟语料，仅供学习参考）。\n\n（本回答仅依据 WHO/国家卫健委 已核对资料，仅供参考。）",
+    "status": "ok",
+    "intent": "ask_drug",
+    "entity": "偏头痛",
+    "entities": [
+      {
+        "text": "偏头痛",
+        "type": "Disease",
+        "source": "dict"
+      }
+    ],
+    "confidence": 0.99,
+    "confidence_detail": {
+      "ner": 0.98,
+      "intent": 1.0
+    },
+    "evidence": {
+      "backend": "neo4j",
+      "cypher": "MATCH (d:Disease {name:$name})-[r:HAS_DRUG]->(n:Drug) WHERE r.kb_scope=$scope AND r.active=true AND r.source_doc=$doc RETURN DISTINCT n.name AS name ORDER BY name",
+      "params": {
+        "name": "偏头痛",
+        "scope": "authoritative",
+        "doc": "bec51cdca41dcdbe913fe5321301a756"
+      },
+      "rows": [
+        "抗偏头痛药物",
+        "止吐药",
+        "舒马曲坦",
+        "镇痛药",
+        "预防药物"
+      ],
+      "doc_ids": [
+        "bec51cdca41dcdbe913fe5321301a756"
+      ],
+      "sources": [
+        "世界卫生组织（WHO）：https://www.who.int/zh/news-room/fact-sheets/detail/headache-disorders"
+      ],
+      "records": [
+        {
+          "doc_id": "bec51cdca41dcdbe913fe5321301a756",
+          "source_id": "who-migraine",
+          "source": "世界卫生组织（WHO）",
+          "title": "偏头痛和其他头痛疾病",
+          "url": "https://www.who.int/zh/news-room/fact-sheets/detail/headache-disorders",
+          "published_at": "2025-10-24",
+          "retrieved_at": "2026-11-19T10:33:48.220069+00:00",
+          "source_hash": "d182ebadb7fa5318aaa6226de2fe70754746599992cd75caa0f4be202642ae77",
+          "review_status": "source_checked",
+          "reviewed_by": "assistant_source_alignment",
+          "clinical_review": "not_performed",
+          "section": "药物资料"
+        }
+      ]
+    },
+    "timings": {
+      "preprocess_ms": 0.18,
+      "ner_ms": 1.49,
+      "intent_ms": 1.1,
+      "query_ms": 5.44,
+      "answer_ms": 4.0,
+      "model_ms": 2.59,
+      "total_ms": 12.48
+    },
+    "trace": [
+      {
+        "stage": "preprocess",
+        "status": "ok",
+        "detail": "归一化后长度 7"
+      },
+      {
+        "stage": "ner",
+        "status": "ok",
+        "detail": [
+          {
+            "text": "偏头痛",
+            "type": "Disease",
+            "source": "dict"
+          }
+        ],
+        "confidence": 0.98
+      },
+      {
+        "stage": "intent",
+        "status": "ok",
+        "detail": "ask_drug",
+        "confidence": 1.0
+      },
+      {
+        "stage": "parse",
+        "status": "ok",
+        "detail": {
+          "cypher": "MATCH (d:Disease {name:$name})-[r:HAS_DRUG]->(n:Drug) WHERE r.kb_scope=$scope AND r.active=true AND r.source_doc=$doc RETURN DISTINCT n.name AS name ORDER BY name",
+          "params": {
+            "name": "偏头痛",
+            "scope": "authoritative",
+            "doc": "bec51cdca41dcdbe913fe5321301a756"
+          }
+        }
+      },
+      {
+        "stage": "query",
+        "status": "ok",
+        "detail": "5 条结果"
+      },
+      {
+        "stage": "answer",
+        "status": "ok",
+        "detail": "置信度 0.99"
+      }
+    ],
+    "source_mode": "authoritative"
+  },
+  {
+    "question_id": "adfc8e7be358",
+    "question": "癫痫有哪些症状",
+    "answer": "癫痫的症状：尿便失禁、意识丧失、抽搐。\n\n（本回答仅依据 WHO/国家卫健委 已核对资料，仅供参考。）",
+    "status": "ok",
+    "intent": "ask_symptom",
+    "entity": "癫痫",
+    "entities": [
+      {
+        "text": "癫痫",
+        "type": "Disease",
+        "source": "dict"
+      }
+    ],
+    "confidence": 0.99,
+    "confidence_detail": {
+      "ner": 0.98,
+      "intent": 1.0
+    },
+    "evidence": {
+      "backend": "neo4j",
+      "cypher": "MATCH (d:Disease {name:$name})-[r:HAS_SYMPTOM]->(n:Symptom) WHERE r.kb_scope=$scope AND r.active=true AND r.source_doc=$doc RETURN DISTINCT n.name AS name ORDER BY name",
+      "params": {
+        "name": "癫痫",
+        "scope": "authoritative",
+        "doc": "72223d681672c9e770f1af31d96bb170"
+      },
+      "rows": [
+        "尿便失禁",
+        "意识丧失",
+        "抽搐"
+      ],
+      "doc_ids": [
+        "72223d681672c9e770f1af31d96bb170"
+      ],
+      "sources": [
+        "世界卫生组织（WHO）：https://www.who.int/zh/news-room/fact-sheets/detail/epilepsy"
+      ],
+      "records": [
+        {
+          "doc_id": "72223d681672c9e770f1af31d96bb170",
+          "source_id": "who-epilepsy",
+          "source": "世界卫生组织（WHO）",
+          "title": "癫痫",
+          "url": "https://www.who.int/zh/news-room/fact-sheets/detail/epilepsy",
+          "published_at": "2024-02-07",
+          "retrieved_at": "2026-11-19T10:47:28.279547+00:00",
+          "source_hash": "4712f2327760af56f85d4a4f2d74c6ff680bcf9a7535e13c7319e0ff6897071c",
+          "review_status": "source_checked",
+          "reviewed_by": "assistant_source_alignment",
+          "clinical_review": "not_performed",
+          "section": "症状"
+        }
+      ]
+    },
+    "timings": {
+      "preprocess_ms": 0.17,
+      "ner_ms": 1.5,
+      "intent_ms": 1.01,
+      "query_ms": 6.07,
+      "answer_ms": 0.02,
+      "model_ms": 2.51,
+      "total_ms": 9.04
+    },
+    "trace": [
+      {
+        "stage": "preprocess",
+        "status": "ok",
+        "detail": "归一化后长度 7"
+      },
+      {
+        "stage": "ner",
+        "status": "ok",
+        "detail": [
+          {
+            "text": "癫痫",
+            "type": "Disease",
+            "source": "dict"
+          }
+        ],
+        "confidence": 0.98
+      },
+      {
+        "stage": "intent",
+        "status": "ok",
+        "detail": "ask_symptom",
+        "confidence": 1.0
+      },
+      {
+        "stage": "parse",
+        "status": "ok",
+        "detail": {
+          "cypher": "MATCH (d:Disease {name:$name})-[r:HAS_SYMPTOM]->(n:Symptom) WHERE r.kb_scope=$scope AND r.active=true AND r.source_doc=$doc RETURN DISTINCT n.name AS name ORDER BY name",
+          "params": {
+            "name": "癫痫",
+            "scope": "authoritative",
+            "doc": "72223d681672c9e770f1af31d96bb170"
+          }
+        }
+      },
+      {
+        "stage": "query",
+        "status": "ok",
+        "detail": "3 条结果"
+      },
+      {
+        "stage": "answer",
+        "status": "ok",
+        "detail": "置信度 0.99"
+      }
+    ],
+    "source_mode": "authoritative"
+  }
+]

@@ -1,0 +1,123 @@
+﻿bash.exe :  Image medqa_b-api Building 
+所在位置 行:15 字符: 1759
++ ... 挖掘的医药问答系统"; & $bash -lc "cd '$root/medqa-rag' && ./up.sh" 2>&1 | Tee- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Image medqa_b-api Building :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Image medqa_b-backup Building 
+ Image medqa_b-bootstrap Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.73kB 0.0s done
+#1 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile
+#2 DONE 0.0s
+
+#2 [bootstrap internal] load build definition from Dockerfile
+#2 transferring dockerfile: 425B done
+#2 DONE 0.0s
+
+#3 [api internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 0.0s
+
+#4 [backup internal] load .dockerignore
+#4 transferring context: 161B done
+#4 DONE 0.0s
+
+#5 [backup 1/6] FROM docker.io/library/python:3.11-slim
+#5 DONE 0.0s
+
+#6 [backup internal] load build context
+#6 transferring context: 38.62kB 0.0s done
+#6 DONE 0.0s
+
+#7 [api 4/6] COPY requirements.txt .
+#7 CACHED
+
+#8 [api 2/6] RUN apt-get update && apt-get install -y --no-install-recommends git openssh-client     && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [api 5/6] RUN pip install -r requirements.txt
+#9 CACHED
+
+#10 [api 3/6] WORKDIR /app
+#10 CACHED
+
+#11 [api 6/6] COPY . .
+#11 CACHED
+
+#12 [api] exporting to image
+#12 exporting layers done
+#12 writing image sha256:b05c2747393b21cc94ec7fd5cddacafb9782cc0cd85f85ada03725b03b6df529 done
+#12 naming to docker.io/library/medqa_b-api
+#12 naming to docker.io/library/medqa_b-api 0.0s done
+#12 DONE 0.1s
+
+#13 [backup] exporting to image
+#13 exporting layers done
+#13 writing image sha256:93f32372ad5d5bad091e51666453d36c6c3c3fb042164bf6ca0ad9a60382fba1 done
+#13 naming to docker.io/library/medqa_b-backup 0.0s done
+#13 DONE 0.1s
+
+#14 [bootstrap] exporting to image
+#14 exporting layers done
+#14 writing image sha256:4df6049739674243a6306e2b7d2443f59fbb54e4d3f8364d0a9f89d2de074648 0.0s done
+#14 naming to docker.io/library/medqa_b-bootstrap 0.0s done
+#14 DONE 0.1s
+
+#15 [backup] resolving provenance for metadata file
+#15 DONE 0.0s
+
+#16 [api] resolving provenance for metadata file
+#16 DONE 0.0s
+
+#17 [bootstrap] resolving provenance for metadata file
+#17 DONE 0.0s
+ Image medqa_b-bootstrap Built 
+ Image medqa_b-api Built 
+ Image medqa_b-backup Built 
+time="2026-11-25T22:15:30+08:00" level=warning msg="volume \"medqa_b_rag_qdrant_data\" already exists but was not creat
+ed by Docker Compose. Use `external: true` to use an existing volume"
+time="2026-11-25T22:15:30+08:00" level=warning msg="volume \"medqa_b_rag_ollama_data\" already exists but was not creat
+ed by Docker Compose. Use `external: true` to use an existing volume"
+ Container medqa_b-qdrant-1 Running 
+ Container medqa_b-ollama-1 Running 
+ Container medqa_b-api-1 Running 
+ Container medqa_b-mongo-1 Running 
+ Container medqa_b-backup-1 Recreate 
+ Container medqa_b-bootstrap-1 Recreate 
+ Container medqa_b-bootstrap-1 Recreated 
+ Container medqa_b-backup-1 Recreated 
+ Container medqa_b-mongo-1 Waiting 
+ Container medqa_b-qdrant-1 Waiting 
+ Container medqa_b-ollama-1 Waiting 
+ Container medqa_b-qdrant-1 Healthy 
+ Container medqa_b-mongo-1 Healthy 
+ Container medqa_b-ollama-1 Healthy 
+ Container medqa_b-ollama-init-1 Starting 
+ Container medqa_b-ollama-init-1 Started 
+ Container medqa_b-ollama-init-1 Waiting 
+ Container medqa_b-ollama-init-1 Exited 
+ Container medqa_b-bootstrap-1 Starting 
+ Container medqa_b-bootstrap-1 Started 
+ Container medqa_b-bootstrap-1 Waiting 
+ Container medqa_b-bootstrap-1 Exited 
+ Container medqa_b-api-1 Waiting 
+ Container medqa_b-api-1 Healthy 
+ Container medqa_b-backup-1 Starting 
+ Container medqa_b-backup-1 Started 
+ Container medqa_b-qdrant-1 Waiting 
+ Container medqa_b-ollama-1 Waiting 
+ Container medqa_b-ollama-init-1 Waiting 
+ Container medqa_b-bootstrap-1 Waiting 
+ Container medqa_b-api-1 Waiting 
+ Container medqa_b-backup-1 Waiting 
+ Container medqa_b-mongo-1 Waiting 
+ Container medqa_b-ollama-init-1 Exited 
+ Container medqa_b-bootstrap-1 Exited 
+ Container medqa_b-mongo-1 Healthy 
+ Container medqa_b-api-1 Healthy 
+ Container medqa_b-ollama-1 Healthy 
+ Container medqa_b-qdrant-1 Healthy 
+ Container medqa_b-backup-1 Healthy 

@@ -1,0 +1,691 @@
+{
+  "source": "D:\\QQ\\方案AB_项目验收标准与100分打分表_2026-11-13.md",
+  "sha256": "bd4586c7649fe51357a9f7f9eb85a11ed9e322192819d9f33a46c93e5ebff716",
+  "basis": "3.11原子项；3.12正文门槛",
+  "items": [
+    {
+      "id": "D1-1",
+      "title": "目录名为 `<编号>_<姓名>_<方案类型>`（A 或 B）",
+      "max": 1.0,
+      "dimension": "D1",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "目录清单"
+    },
+    {
+      "id": "D1-2",
+      "title": "目录树与 1.4 节结构一致",
+      "max": 1.0,
+      "dimension": "D1",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "目录清单"
+    },
+    {
+      "id": "D1-3",
+      "title": "`submission.json` 含 id/name/scheme",
+      "max": 1.0,
+      "dimension": "D1",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "JSON"
+    },
+    {
+      "id": "D1-4",
+      "title": "`submission.json` 含 submitted_at/repo_url/notes",
+      "max": 1.0,
+      "dimension": "D1",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "JSON"
+    },
+    {
+      "id": "D1-5",
+      "title": "必交 1–4 项（元数据/方案/源码/compose）",
+      "max": 2.0,
+      "dimension": "D1",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "文件清单"
+    },
+    {
+      "id": "D1-6",
+      "title": "必交 5–8 项（.env.example/双脚本/演示证据/NOTES）",
+      "max": 2.0,
+      "dimension": "D1",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "文件清单"
+    },
+    {
+      "id": "D1-7",
+      "title": "无 `.env` 与真实密钥",
+      "max": 1.0,
+      "dimension": "D1",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "扫描报告"
+    },
+    {
+      "id": "D1-8",
+      "title": "无模型权重/数据库卷/患者数据",
+      "max": 1.0,
+      "dimension": "D1",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "扫描报告"
+    },
+    {
+      "id": "D2-1",
+      "title": "`up.sh` 一次成功",
+      "max": 1.0,
+      "dimension": "D2",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "终端日志"
+    },
+    {
+      "id": "D2-2",
+      "title": "`up.ps1` 一次成功",
+      "max": 1.0,
+      "dimension": "D2",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "终端日志"
+    },
+    {
+      "id": "D2-3",
+      "title": "无手工补步骤（拉模型/建库/导数据）",
+      "max": 2.0,
+      "dimension": "D2",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "终端日志"
+    },
+    {
+      "id": "D2-4",
+      "title": "macOS 平台 `up` 成功",
+      "max": 1.5,
+      "dimension": "D2",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "日志"
+    },
+    {
+      "id": "D2-5",
+      "title": "Windows 平台 `up` 成功",
+      "max": 1.5,
+      "dimension": "D2",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "日志"
+    },
+    {
+      "id": "D2-6",
+      "title": "V1–V8 全 PASS",
+      "max": 4.0,
+      "dimension": "D2",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "verify 日志"
+    },
+    {
+      "id": "D2-7",
+      "title": "静态检查 S1–S4 全 PASS（B 必查，A 参照）",
+      "max": 1.0,
+      "dimension": "D2",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "verify 日志"
+    },
+    {
+      "id": "D2-8",
+      "title": "`down` → `up` 后数据与服务直接恢复",
+      "max": 3.0,
+      "dimension": "D2",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "前后截图"
+    },
+    {
+      "id": "A1-1",
+      "title": "请求带 UA / 超时 / 编码 / 异常处理",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "A",
+      "judge": "auto",
+      "evidence": "源码 + 单测"
+    },
+    {
+      "id": "A1-2",
+      "title": "六字段解析正确",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "A",
+      "judge": "auto",
+      "evidence": "解析输出"
+    },
+    {
+      "id": "A1-3",
+      "title": "`clean_text` + `normalize_list` 生效",
+      "max": 1.0,
+      "dimension": "D3",
+      "scheme": "A",
+      "judge": "auto",
+      "evidence": "脏数据样例"
+    },
+    {
+      "id": "A1-4",
+      "title": "否定 / 时间 / 禁忌 / 剂量无损",
+      "max": 1.0,
+      "dimension": "D3",
+      "scheme": "A",
+      "judge": "manual",
+      "evidence": "抽样 20 条"
+    },
+    {
+      "id": "A2-1",
+      "title": "前向 + 后向最大匹配均实现",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "A",
+      "judge": "auto",
+      "evidence": "分词输出"
+    },
+    {
+      "id": "A2-2",
+      "title": "启发式（词数少 → 单字少 → 专词完整）正确",
+      "max": 1.0,
+      "dimension": "D3",
+      "scheme": "A",
+      "judge": "auto",
+      "evidence": "「感冒药物治疗」"
+    },
+    {
+      "id": "A2-3",
+      "title": "四类资产（词典/实体表/关系候选表/训练集）齐全",
+      "max": 1.0,
+      "dimension": "D3",
+      "scheme": "A",
+      "judge": "auto",
+      "evidence": "文件清单"
+    },
+    {
+      "id": "A3-1",
+      "title": "五类 Label 唯一约束已建",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "A",
+      "judge": "auto",
+      "evidence": "Cypher 结果"
+    },
+    {
+      "id": "A3-2",
+      "title": "`MERGE` 按 Label+name 去重，无裸 CREATE",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "A",
+      "judge": "manual",
+      "evidence": "源码"
+    },
+    {
+      "id": "A3-3",
+      "title": "方向统一 `Disease → 目标`，属性齐全",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "A",
+      "judge": "auto",
+      "evidence": "图谱可视化"
+    },
+    {
+      "id": "A3-4",
+      "title": "统计日志 + 验收四指标通过",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "A",
+      "judge": "auto",
+      "evidence": "build 日志"
+    },
+    {
+      "id": "A4-1",
+      "title": "BIO 标注规范",
+      "max": 1.0,
+      "dimension": "D3",
+      "scheme": "A",
+      "judge": "manual",
+      "evidence": "训练数据"
+    },
+    {
+      "id": "A4-2",
+      "title": "BiLSTM NER + TextCNN 意图均实现",
+      "max": 3.0,
+      "dimension": "D3",
+      "scheme": "A",
+      "judge": "manual",
+      "evidence": "源码"
+    },
+    {
+      "id": "A4-3",
+      "title": "仅 F1 创新高保存模型 + 曲线可查",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "A",
+      "judge": "auto",
+      "evidence": "训练日志"
+    },
+    {
+      "id": "A5-1",
+      "title": "六步控制流中间产物可逐层输出",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "A",
+      "judge": "auto",
+      "evidence": "调试输出"
+    },
+    {
+      "id": "A5-2",
+      "title": "Cypher 参数化 + intent 路由 + 兜底",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "A",
+      "judge": "manual",
+      "evidence": "源码"
+    },
+    {
+      "id": "A5-3",
+      "title": "4 级安全分支全通过 + 安全提示",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "A",
+      "judge": "auto",
+      "evidence": "用例响应"
+    },
+    {
+      "id": "B1-1",
+      "title": "`ollama list` 只有 0.6B，无生成模型",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "B",
+      "judge": "auto",
+      "evidence": "命令输出"
+    },
+    {
+      "id": "B1-2",
+      "title": "批量编码（`EMBED_BATCH`）+ 并发生效",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "B",
+      "judge": "manual",
+      "evidence": "源码 + 耗时"
+    },
+    {
+      "id": "B1-3",
+      "title": "首次入库点数与切块数一致",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "B",
+      "judge": "auto",
+      "evidence": "Qdrant 计数"
+    },
+    {
+      "id": "B1-4",
+      "title": "增量 / 内容哈希去重 / 可重索引",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "B",
+      "judge": "auto",
+      "evidence": "两次导入"
+    },
+    {
+      "id": "B2-1",
+      "title": "collection = 1024 / COSINE",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "B",
+      "judge": "auto",
+      "evidence": "集合信息"
+    },
+    {
+      "id": "B2-2",
+      "title": "query 带 `Instruct:`、doc 不带",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "B",
+      "judge": "manual",
+      "evidence": "源码"
+    },
+    {
+      "id": "B2-3",
+      "title": "实体过滤 + 空结果自动降级",
+      "max": 3.0,
+      "dimension": "D3",
+      "scheme": "B",
+      "judge": "auto",
+      "evidence": "两组问句"
+    },
+    {
+      "id": "B3-1",
+      "title": "OpenAI 兼容配置且密钥只在 `.env`",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "B",
+      "judge": "auto",
+      "evidence": "配置扫描"
+    },
+    {
+      "id": "B3-2",
+      "title": "系统提示 + 有效 `[n]` 引用",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "B",
+      "judge": "auto",
+      "evidence": "答案样本"
+    },
+    {
+      "id": "B3-3",
+      "title": "引用覆盖校验生效",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "B",
+      "judge": "manual",
+      "evidence": "源码"
+    },
+    {
+      "id": "B3-4",
+      "title": "五状态兜底（含 `api_error`）齐全",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "B",
+      "judge": "auto",
+      "evidence": "用例响应"
+    },
+    {
+      "id": "B4-1",
+      "title": "`redact()` 过滤手机号/证件号",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "B",
+      "judge": "auto",
+      "evidence": "构造问句"
+    },
+    {
+      "id": "B4-2",
+      "title": "日志不记原文问句与密钥",
+      "max": 1.0,
+      "dimension": "D3",
+      "scheme": "B",
+      "judge": "auto",
+      "evidence": "日志扫描"
+    },
+    {
+      "id": "B5-1",
+      "title": "`embed + search < 150 ms`",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "B",
+      "judge": "auto",
+      "evidence": "timings"
+    },
+    {
+      "id": "B5-2",
+      "title": "`timings` 五段齐全且可视化",
+      "max": 2.0,
+      "dimension": "D3",
+      "scheme": "B",
+      "judge": "auto",
+      "evidence": "演示页"
+    },
+    {
+      "id": "D4-1",
+      "title": "目录监听触发",
+      "max": 1.0,
+      "dimension": "D4",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "inbox 测试"
+    },
+    {
+      "id": "D4-2",
+      "title": "`POST /admin/kb/sync` 触发",
+      "max": 1.0,
+      "dimension": "D4",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "接口响应"
+    },
+    {
+      "id": "D4-3",
+      "title": "定时同步触发",
+      "max": 1.0,
+      "dimension": "D4",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "调度日志"
+    },
+    {
+      "id": "D4-4",
+      "title": "重复同步 A 节点/题库不增、B chunk 不增",
+      "max": 3.0,
+      "dimension": "D4",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "前后计数"
+    },
+    {
+      "id": "D4-5",
+      "title": "只处理新增或变更块",
+      "max": 1.0,
+      "dimension": "D4",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "stats"
+    },
+    {
+      "id": "D4-6",
+      "title": "`/admin/kb/stats` 四项数值正确",
+      "max": 1.0,
+      "dimension": "D4",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "接口响应"
+    },
+    {
+      "id": "D4-7",
+      "title": "`KB_REQUIRE_REVIEW` 审核开关可用",
+      "max": 1.0,
+      "dimension": "D4",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "pending 集合"
+    },
+    {
+      "id": "D4-8",
+      "title": "同步日志含扫描/新增/跳过/耗时",
+      "max": 1.0,
+      "dimension": "D4",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "kb-sync.log"
+    },
+    {
+      "id": "D5-1",
+      "title": "定时配置存在且按 `BACKUP_CRON_HOUR` 执行",
+      "max": 2.0,
+      "dimension": "D5",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "scheduler 日志"
+    },
+    {
+      "id": "D5-2",
+      "title": "打包含配置与代码",
+      "max": 0.5,
+      "dimension": "D5",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "包清单"
+    },
+    {
+      "id": "D5-3",
+      "title": "打包含词典与语料",
+      "max": 0.5,
+      "dimension": "D5",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "包清单"
+    },
+    {
+      "id": "D5-4",
+      "title": "打包含题库/集合导出与脱敏日志摘要",
+      "max": 1.0,
+      "dimension": "D5",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "包清单"
+    },
+    {
+      "id": "D5-5",
+      "title": "排除 `.env` / 密钥 / 私钥",
+      "max": 1.0,
+      "dimension": "D5",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "包清单"
+    },
+    {
+      "id": "D5-6",
+      "title": "排除模型卷 / 数据库卷 / 原文日志",
+      "max": 1.0,
+      "dimension": "D5",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "包清单"
+    },
+    {
+      "id": "D5-7",
+      "title": "敏感扫描命中即拦截并告警",
+      "max": 2.0,
+      "dimension": "D5",
+      "scheme": null,
+      "judge": "auto",
+      "evidence": "扫描报告"
+    },
+    {
+      "id": "D5-8",
+      "title": "Deploy Key 经环境变量注入，默认 `DRY_RUN=true`",
+      "max": 2.0,
+      "dimension": "D5",
+      "scheme": null,
+      "judge": "manual",
+      "evidence": "配置 + 仓库记录"
+    },
+    {
+      "id": "D6-1",
+      "title": "状态灯 / 答案与 status 两区块",
+      "max": 1.3,
+      "dimension": "D6",
+      "scheme": null,
+      "judge": "manual",
+      "evidence": "网页截图"
+    },
+    {
+      "id": "D6-2",
+      "title": "证据或路径 / 耗时两区块",
+      "max": 1.3,
+      "dimension": "D6",
+      "scheme": null,
+      "judge": "manual",
+      "evidence": "网页截图"
+    },
+    {
+      "id": "D6-3",
+      "title": "知识库统计 / 备份状态两区块",
+      "max": 1.4,
+      "dimension": "D6",
+      "scheme": null,
+      "judge": "manual",
+      "evidence": "网页截图"
+    },
+    {
+      "id": "D6-4",
+      "title": "PWA 可添加到主屏并全屏启动",
+      "max": 2.0,
+      "dimension": "D6",
+      "scheme": null,
+      "judge": "manual",
+      "evidence": "手机截图"
+    },
+    {
+      "id": "D6-5",
+      "title": "移动端 APP 三接口调用正确",
+      "max": 3.0,
+      "dimension": "D6",
+      "scheme": null,
+      "judge": "manual",
+      "evidence": "APP 截图"
+    },
+    {
+      "id": "D6-6",
+      "title": "必演用例逐条符合预期",
+      "max": 3.0,
+      "dimension": "D6",
+      "scheme": null,
+      "judge": "manual",
+      "evidence": "演示记录"
+    },
+    {
+      "id": "D6-7",
+      "title": "Trae 全程操作 + 证据留痕",
+      "max": 3.0,
+      "dimension": "D6",
+      "scheme": null,
+      "judge": "manual",
+      "evidence": "日志 + 截图"
+    },
+    {
+      "id": "D7-1",
+      "title": "模块边界清晰、常量集中定义",
+      "max": 3.0,
+      "dimension": "D7",
+      "scheme": null,
+      "judge": "manual",
+      "evidence": "源码"
+    },
+    {
+      "id": "D7-2",
+      "title": "配置与密钥隔离，无硬编码",
+      "max": 2.0,
+      "dimension": "D7",
+      "scheme": null,
+      "judge": "manual",
+      "evidence": "源码扫描"
+    },
+    {
+      "id": "D7-3",
+      "title": "方案文档四部分齐全 + NOTES 可独立复现",
+      "max": 2.0,
+      "dimension": "D7",
+      "scheme": null,
+      "judge": "manual",
+      "evidence": "文档"
+    },
+    {
+      "id": "D7-4",
+      "title": "关键路径日志 + 外部调用超时/重试/兜底",
+      "max": 2.0,
+      "dimension": "D7",
+      "scheme": null,
+      "judge": "manual",
+      "evidence": "源码"
+    },
+    {
+      "id": "D7-5",
+      "title": "无死代码、必要注释",
+      "max": 1.0,
+      "dimension": "D7",
+      "scheme": null,
+      "judge": "manual",
+      "evidence": "源码"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+﻿BEFORE {"neo4j":true,"graph_backend":"neo4j","dict_entities":840,"aliases":92,"interaction_rules":14,"ner_model":true,"intent_model":true,"threshold":0.75,"intent_targ
+ Network medqa_a_default Removing 
+ Network medqa_a_default Removed 
+ Image medqa_a-backup Building 
+ Image medqa_a-bootstrap Building 
+ Image medqa_a-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.72kB 0.0s done
+#1 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 603B 0.0s done
+#2 DONE 0.1s
+
+#3 [backup internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 0.0s
+
+#4 [backup internal] load .dockerignore
+#4 transferring context: 32B
+#4 transferring context: 161B 0.0s done
+#4 DONE 0.0s
+
+#5 [api 1/6] FROM docker.io/library/python:3.11-slim
+#5 DONE 0.0s
+
+#6 [api internal] load build context
+#6 transferring context: 56.44MB 4.3s done
+#6 DONE 4.3s
+
+#7 [api 2/6] RUN apt-get update && apt-get install -y --no-install-recommends git openssh-client     && rm -rf /var/lib
+/apt/lists/*
+#7 CACHED
+
+#8 [api 3/6] WORKDIR /app
+#8 CACHED
+
+#9 [api 4/6] COPY requirements.txt .
+#9 CACHED
+
+#10 [api 5/6] RUN pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu     && pip install -r requi
+rements.txt
+#10 CACHED
+
+#11 [bootstrap 6/6] COPY . .
+#11 CACHED
+
+#12 [bootstrap] exporting to image
+#12 exporting layers done
+#12 writing image sha256:0ada2d36d8849547b036e3218d4eb64f9c4bca0818876e1fd4b123cf21015eba done
+#12 naming to docker.io/library/medqa_a-bootstrap done
+#12 DONE 0.0s
+
+#13 [api] exporting to image
+#13 exporting layers done
+#13 writing image sha256:7c387192c433c45b16049ba099e5c5ce09a6ec0430368eb6f834d19e2195b36d done
+#13 naming to docker.io/library/medqa_a-api 0.0s done
+#13 DONE 0.0s
+
+#14 [backup] exporting to image
+#14 exporting layers done
+#14 writing image sha256:45f89531dcdb9cd76bc266795ee1821f36d418cb94ed25247d86c85576b97123 0.0s done
+#14 naming to docker.io/library/medqa_a-backup done
+#14 DONE 0.0s
+
+#15 [api] resolving provenance for metadata file
+#15 DONE 0.0s
+
+#16 [bootstrap] resolving provenance for metadata file
+#16 DONE 0.0s
+
+#17 [backup] resolving provenance for metadata file
+#17 DONE 0.0s
+ Image medqa_a-backup Built 
+ Image medqa_a-bootstrap Built 
+ Image medqa_a-api Built 
+ Network medqa_a_default Creating 
+ Network medqa_a_default Creating 
+ Network medqa_a_default Created 
+ Network medqa_a_default Created 
+ Container medqa_a-neo4j-1 Creating 
+ Container medqa_a-mongo-1 Creating 
+ Container medqa_a-neo4j-1 Created 
+ Container medqa_a-mongo-1 Created 
+ Container medqa_a-bootstrap-1 Creating 
+ Container medqa_a-bootstrap-1 Created 
+ Container medqa_a-api-1 Creating 
+ Container medqa_a-api-1 Created 
+ Container medqa_a-backup-1 Creating 
+ Container medqa_a-backup-1 Created 
+ Container medqa_a-mongo-1 Starting 
+ Container medqa_a-neo4j-1 Starting 
+ Container medqa_a-mongo-1 Started 
+ Container medqa_a-mongo-1 Waiting 
+ Container medqa_a-neo4j-1 Started 
+ Container medqa_a-neo4j-1 Waiting 
+ Container medqa_a-mongo-1 Healthy 
+ Container medqa_a-neo4j-1 Healthy 
+ Container medqa_a-bootstrap-1 Starting 
+ Container medqa_a-bootstrap-1 Started 
+ Container medqa_a-bootstrap-1 Waiting 
+ Container medqa_a-bootstrap-1 Exited 
+ Container medqa_a-api-1 Starting 
+ Container medqa_a-api-1 Started 
+ Container medqa_a-backup-1 Starting 
+ Container medqa_a-backup-1 Started 
+ Container medqa_a-api-1 Waiting 
+ Container medqa_a-backup-1 Waiting 
+ Container medqa_a-mongo-1 Waiting 
+ Container medqa_a-neo4j-1 Waiting 
+ Container medqa_a-bootstrap-1 Waiting 
+ Container medqa_a-bootstrap-1 Exited 
+ Container medqa_a-neo4j-1 Healthy 
+ Container medqa_a-mongo-1 Healthy 
+ Container medqa_a-backup-1 Healthy 
+ Container medqa_a-api-1 Healthy 
+ps1_ok=True elapsed_s=310.6
+AFTER {"neo4j":true,"graph_backend":"neo4j","dict_entities":840,"aliases":92,"interaction_rules":14,"ner_model":true,"intent_model":true,"threshold":0.75,"intent_targ

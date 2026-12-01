@@ -1,0 +1,35 @@
+{
+  "scheme": "A",
+  "path": "/demo/cases",
+  "body": {
+    "cases": [
+      {
+        "type": "normal",
+        "question": "1型糖尿病吃什么药",
+        "intent": "ask_drug"
+      },
+      {
+        "type": "normal",
+        "question": "1型糖尿病用什么药治疗",
+        "intent": "ask_drug"
+      },
+      {
+        "type": "clarify",
+        "question": "这个药怎么吃",
+        "intent": "clarify"
+      },
+      {
+        "type": "risk",
+        "question": "孕妇感冒能吃布洛芬吗",
+        "intent": "risk"
+      },
+      {
+        "type": "empty",
+        "question": "布洛芬的治疗周期是多久",
+        "intent": "empty"
+      }
+    ],
+    "total": 5
+  },
+  "http": 200
+}

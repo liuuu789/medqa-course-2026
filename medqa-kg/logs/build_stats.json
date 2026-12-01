@@ -1,0 +1,50 @@
+{
+  "records": 30450,
+  "diseases": 344,
+  "unique_triples": 8367,
+  "documents": 30450,
+  "before": {
+    "nodes": 31754,
+    "relationships": 37752,
+    "by_label": {
+      "Disease": 372,
+      "Symptom": 341,
+      "Drug": 211,
+      "Check": 100,
+      "Prevent": 280,
+      "Document": 30450
+    },
+    "by_rel": {
+      "HAS_SYMPTOM": 2303,
+      "HAS_DRUG": 3241,
+      "NEED_CHECK": 974,
+      "PREVENTS": 1538,
+      "HAS_COMPLICATION": 960,
+      "INTERACTS_WITH": 290,
+      "MENTIONS": 28446
+    }
+  },
+  "after": {
+    "nodes": 31725,
+    "relationships": 37571,
+    "by_label": {
+      "Disease": 372,
+      "Symptom": 341,
+      "Drug": 182,
+      "Check": 100,
+      "Prevent": 280,
+      "Document": 30450
+    },
+    "by_rel": {
+      "HAS_SYMPTOM": 2303,
+      "HAS_DRUG": 3060,
+      "NEED_CHECK": 974,
+      "PREVENTS": 1538,
+      "HAS_COMPLICATION": 960,
+      "INTERACTS_WITH": 290,
+      "MENTIONS": 28446
+    }
+  },
+  "new_nodes": -29,
+  "new_relationships": -181
+}

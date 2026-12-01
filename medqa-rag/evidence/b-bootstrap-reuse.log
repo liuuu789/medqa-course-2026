@@ -1,0 +1,30 @@
+﻿docker : time="2026-11-20T15:42:02+08:00" level=warning msg="volume \"medqa_b_rag_qdrant_data\" already exists but was 
+not created by Docker Compose. Use `external: true` to use an existing volume"
+所在位置 行:15 字符: 1788
++ ... StartNew(); docker compose -p medqa_b run --rm -T bootstrap *> "evide ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (time="2026-11-2...xisting volume":String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+time="2026-11-20T15:42:03+08:00" level=warning msg="volume \"medqa_b_rag_ollama_data\" already exists but was not creat
+ed by Docker Compose. Use `external: true` to use an existing volume"
+ Container medqa_b-ollama-1 Running 
+ Container medqa_b-mongo-1 Running 
+ Container medqa_b-qdrant-1 Running 
+ Container medqa_b-ollama-1 Waiting 
+ Container medqa_b-ollama-1 Healthy 
+ Container medqa_b-ollama-init-1 Starting 
+ Container medqa_b-ollama-init-1 Started 
+ Container medqa_b-ollama-init-1 Waiting 
+ Container medqa_b-mongo-1 Waiting 
+ Container medqa_b-qdrant-1 Waiting 
+ Container medqa_b-mongo-1 Healthy 
+ Container medqa_b-qdrant-1 Healthy 
+ Container medqa_b-ollama-init-1 Exited 
+ Container medqa_b-bootstrap-run-044e2bda049e Creating 
+ Container medqa_b-bootstrap-run-044e2bda049e Created 
+[bootstrap] mongodb ready
+[bootstrap] qdrant ready
+[bootstrap] ollama/qwen3-embedding:0.6b ready
+
+run_exit=137 elapsed_s=180.7

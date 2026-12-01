@@ -1,0 +1,22 @@
+PASS	MongoDB 来源及清洗历史 > 10000	{"local": {"clean": {"versions": 11235, "documents": 11235}, "raw": {"versions": 11235, "documents": 11235}}, "mongo": {"raw": {"documents": 11235, "versions": 11235}, "clean": {"documents": 11235, "versions": 11235}, "paired_documents": 11235, "clean_without_raw": 0, "source_missing": 0}, "passed": true}
+PASS	原始语料 >= 10000 且永久保留	11235 条
+PASS	清洗语料 >= 10000 且永久保留	11235 条
+PASS	切块 >= 10000	11235 条
+PASS	实体词典存在	
+PASS	题库存在	
+PASS	PWA manifest/图标	
+PASS	Docker Compose 存在	
+PASS	GET /health	{"mongo": true, "qdrant": true, "points": 11235, "raw_docs": 11235, "clean_docs": 11235, "ollama": true, "status": "up", "embed_model": "qwen3-embedding:0.6b", "llm_model": "", "ll
+PASS	Qdrant 向量点 >= 10000	11235
+PASS	Ollama 在线	True
+PASS	歧义 clarfy	clarify
+PASS	高风险 safety	safety
+PASS	知识缺失 empty	empty
+PASS	正常问答 status=ok（无 LLM Key 时允许 api_error）	api_error
+PASS	五段耗时齐全	
+PASS	检索证据带来源与分数	
+PASS	无 Key 时标注 api_error 并保留证据	LLM_API_KEY 未配置
+PASS	KB 统计接口	
+PASS	入库状态接口	
+
+20/20 PASS

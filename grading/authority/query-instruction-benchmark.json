@@ -1,0 +1,85 @@
+{
+  "scope": "真实编码与检索，未使用应用查询缓存；4个不同问题，全部记录",
+  "samples": [
+    {
+      "variant": "current",
+      "question": "高血压有哪些症状",
+      "embed_ms": 216.78,
+      "search_ms": 57.37,
+      "local_ms": 274.15,
+      "expected_section": "症状",
+      "top_section": "症状",
+      "relevance_pass": true
+    },
+    {
+      "variant": "compact",
+      "question": "高血压有哪些症状",
+      "embed_ms": 170.76,
+      "search_ms": 57.88,
+      "local_ms": 228.64,
+      "expected_section": "症状",
+      "top_section": "症状",
+      "relevance_pass": true
+    },
+    {
+      "variant": "current",
+      "question": "高血压吃什么药",
+      "embed_ms": 248.13,
+      "search_ms": 46.18,
+      "local_ms": 294.31,
+      "expected_section": "药物资料",
+      "top_section": "药物资料",
+      "relevance_pass": true
+    },
+    {
+      "variant": "compact",
+      "question": "高血压吃什么药",
+      "embed_ms": 153.11,
+      "search_ms": 12.85,
+      "local_ms": 165.96,
+      "expected_section": "药物资料",
+      "top_section": "药物资料",
+      "relevance_pass": true
+    },
+    {
+      "variant": "current",
+      "question": "2型糖尿病如何预防",
+      "embed_ms": 202.59,
+      "search_ms": 86.18,
+      "local_ms": 288.77,
+      "expected_section": "预防",
+      "top_section": "预防",
+      "relevance_pass": true
+    },
+    {
+      "variant": "compact",
+      "question": "2型糖尿病如何预防",
+      "embed_ms": 143.1,
+      "search_ms": 12.78,
+      "local_ms": 155.88,
+      "expected_section": "预防",
+      "top_section": "预防",
+      "relevance_pass": true
+    },
+    {
+      "variant": "current",
+      "question": "哮喘有哪些症状",
+      "embed_ms": 149.57,
+      "search_ms": 26.04,
+      "local_ms": 175.61,
+      "expected_section": "症状",
+      "top_section": "症状",
+      "relevance_pass": true
+    },
+    {
+      "variant": "compact",
+      "question": "哮喘有哪些症状",
+      "embed_ms": 273.41,
+      "search_ms": 27.31,
+      "local_ms": 300.72,
+      "expected_section": "症状",
+      "top_section": "症状",
+      "relevance_pass": true
+    }
+  ]
+}

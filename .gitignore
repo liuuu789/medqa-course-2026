@@ -1,0 +1,29 @@
+# 依赖与构建产物
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.vscode/
+.idea/
+
+# 本地密钥与配置（仅提交 .env.example）
+.env
+.env.local
+
+# 运行时数据库与备份（可用脚本重建）
+*.sqlite3
+*.sqlite3-*
+**/qdrant_local/
+**/backup/
+**/backup_repo/
+.screenshots/
+
+# 大体积语料与中间产物（按文档脚本重建）
+**/data/corpus/
+**/resource/dict/relation_candidates.jsonl
+grading/submissions/**/data/
+
+# 运行日志（evidence 内的验收日志保留）
+**/logs/*.log
+grading/runtime/*.log

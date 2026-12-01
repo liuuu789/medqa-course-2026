@@ -1,0 +1,10 @@
+备份时间: 2026-11-16 11:36:07
+触发方式: verification
+dry_run: True
+敏感扫描命中: 3
+  [email] D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.env:12 git@github.c***
+  [email] D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.env.example:12 git@github.c***
+  [password] D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\config.py:17 PASSWORD = o***
+备份包: backup-20261116-113607.tar.gz (3.67 MB)
+BACKUP_REPO 未配置，仅保留本地备份包
+BACKUP_REPO 未配置，仅保留本地备份包

@@ -1,0 +1,482 @@
+{
+  "scheme": "B",
+  "health": {
+    "mongo": true,
+    "qdrant": true,
+    "points": 14,
+    "raw_docs": 11235,
+    "clean_docs": 11235,
+    "legacy_points": 11235,
+    "source_mode": "authoritative",
+    "authoritative_documents": 3,
+    "ollama": true,
+    "status": "up",
+    "embed_model": "qwen3-embedding:0.6b",
+    "llm_model": "deepseek-flash",
+    "llm_key_configured": true
+  },
+  "sources": {
+    "mode": "authoritative",
+    "documents": 3,
+    "chunks": 14,
+    "sources": [
+      {
+        "source_id": "who-hypertension",
+        "title": "高血压",
+        "publisher": "世界卫生组织（WHO）",
+        "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+        "published_at": "2025-09-25",
+        "retrieved_at": "2026-11-19T03:59:20.002195+00:00",
+        "source_hash": "a9a5678ace7635a5eeb06db9f7501e4fb049ae005332ca51fbf30090598dda4c",
+        "review_status": "source_checked",
+        "reviewed_by": "assistant_source_alignment",
+        "clinical_review": "not_performed"
+      },
+      {
+        "source_id": "who-diabetes",
+        "title": "糖尿病",
+        "publisher": "世界卫生组织（WHO）",
+        "url": "https://www.who.int/zh/news-room/fact-sheets/detail/diabetes",
+        "published_at": "2024-11-14",
+        "retrieved_at": "2026-11-19T03:59:20.474528+00:00",
+        "source_hash": "79a1f60b36eceb92d05324be5045563f990775b20cd2a9415a6e2e850a54508f",
+        "review_status": "source_checked",
+        "reviewed_by": "assistant_source_alignment",
+        "clinical_review": "not_performed"
+      },
+      {
+        "source_id": "who-influenza",
+        "title": "季节性流感",
+        "publisher": "世界卫生组织（WHO）",
+        "url": "https://www.who.int/zh/news-room/fact-sheets/detail/influenza-(seasonal)",
+        "published_at": "2025-02-28",
+        "retrieved_at": "2026-11-19T03:59:20.913405+00:00",
+        "source_hash": "045577542322a5613a7d78c49d5ef91660f51476bada27e44e8419817b93b678",
+        "review_status": "source_checked",
+        "reviewed_by": "assistant_source_alignment",
+        "clinical_review": "not_performed"
+      }
+    ],
+    "clinical_review_completed": false
+  },
+  "cases": [
+    {
+      "name": "normal",
+      "expected": "ok",
+      "response": {
+        "source_mode": "authoritative",
+        "question_id": "3f4b38d1402c",
+        "question": "高血压有哪些症状",
+        "redactions": 0,
+        "entities": [
+          "高血压"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "5ac43019b083466ac3157713df9cefe7",
+            "doc_id": "9fd1c8f1df2d6df9a8df44add1cc3dee",
+            "title": "高血压",
+            "section": "症状",
+            "source": "世界卫生组织（WHO）",
+            "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+            "publisher": "世界卫生组织（WHO）",
+            "source_id": "who-hypertension",
+            "published_at": "2025-09-25",
+            "retrieved_at": "2026-11-19T03:59:20.002195+00:00",
+            "source_hash": "a9a5678ace7635a5eeb06db9f7501e4fb049ae005332ca51fbf30090598dda4c",
+            "review_status": "source_checked",
+            "clinical_review": "not_performed",
+            "text": "高血压｜症状｜不少患者没有明显不适，不能仅凭症状排除。",
+            "score": 0.7843
+          },
+          {
+            "chunk_id": "a246ef81578b94aa0cb6badd9ab772df",
+            "doc_id": "9fd1c8f1df2d6df9a8df44add1cc3dee",
+            "title": "高血压",
+            "section": "概述",
+            "source": "世界卫生组织（WHO）",
+            "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+            "publisher": "世界卫生组织（WHO）",
+            "source_id": "who-hypertension",
+            "published_at": "2025-09-25",
+            "retrieved_at": "2026-11-19T03:59:20.002195+00:00",
+            "source_hash": "a9a5678ace7635a5eeb06db9f7501e4fb049ae005332ca51fbf30090598dda4c",
+            "review_status": "source_checked",
+            "clinical_review": "not_performed",
+            "text": "高血压｜概述｜血压持续偏高可损害重要器官，需通过规范测量了解情况。",
+            "score": 0.6813
+          },
+          {
+            "chunk_id": "6fbba469bddb10a589a397544b2e872b",
+            "doc_id": "9fd1c8f1df2d6df9a8df44add1cc3dee",
+            "title": "高血压",
+            "section": "检查",
+            "source": "世界卫生组织（WHO）",
+            "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+            "publisher": "世界卫生组织（WHO）",
+            "source_id": "who-hypertension",
+            "published_at": "2025-09-25",
+            "retrieved_at": "2026-11-19T03:59:20.002195+00:00",
+            "source_hash": "a9a5678ace7635a5eeb06db9f7501e4fb049ae005332ca51fbf30090598dda4c",
+            "review_status": "source_checked",
+            "clinical_review": "not_performed",
+            "text": "高血压｜检查｜血压测量是识别高血压的重要检查，应由专业人员评估。",
+            "score": 0.6393
+          },
+          {
+            "chunk_id": "dd9d7ec8c9328d9f9ac0d16ceaca9487",
+            "doc_id": "9fd1c8f1df2d6df9a8df44add1cc3dee",
+            "title": "高血压",
+            "section": "预防",
+            "source": "世界卫生组织（WHO）",
+            "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+            "publisher": "世界卫生组织（WHO）",
+            "source_id": "who-hypertension",
+            "published_at": "2025-09-25",
+            "retrieved_at": "2026-11-19T03:59:20.002195+00:00",
+            "source_hash": "a9a5678ace7635a5eeb06db9f7501e4fb049ae005332ca51fbf30090598dda4c",
+            "review_status": "source_checked",
+            "clinical_review": "not_performed",
+            "text": "高血压｜预防｜少盐、保持活动、管理体重和不吸烟有助于控制风险。",
+            "score": 0.6299
+          },
+          {
+            "chunk_id": "9924295f2388c5a9632847ebfd913f67",
+            "doc_id": "9fd1c8f1df2d6df9a8df44add1cc3dee",
+            "title": "高血压",
+            "section": "药物资料",
+            "source": "世界卫生组织（WHO）",
+            "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+            "publisher": "世界卫生组织（WHO）",
+            "source_id": "who-hypertension",
+            "published_at": "2025-09-25",
+            "retrieved_at": "2026-11-19T03:59:20.002195+00:00",
+            "source_hash": "a9a5678ace7635a5eeb06db9f7501e4fb049ae005332ca51fbf30090598dda4c",
+            "review_status": "source_checked",
+            "clinical_review": "not_performed",
+            "text": "高血压｜药物资料｜资料列举依那普利、氯沙坦、氨氯地平和氢氯噻嗪等降压药；具体选择须由医生决定。",
+            "score": 0.6267
+          }
+        ],
+        "timings": {
+          "preprocess_ms": 1.92,
+          "embed_ms": 897.52,
+          "search_ms": 27.93,
+          "llm_ms": 2538.67,
+          "total_ms": 3466.27
+        },
+        "mode": "llm",
+        "citations": 3,
+        "removed_citations": 0,
+        "status": "ok",
+        "answer": "不少患者没有明显不适，不能仅凭症状排除[1]。\n血压持续偏高可损害重要器官，需通过规范测量了解情况[2]。\n血压测量是识别高血压的重要检查，应由专业人员评估[3]。\n仅供参考，不能替代医生诊断与处方\n\n仅供参考，不能替代医生诊断与处方。",
+        "confidence": 0.784,
+        "entity_filter_used": true
+      }
+    },
+    {
+      "name": "drug",
+      "expected": "ok",
+      "response": {
+        "source_mode": "authoritative",
+        "question_id": "b1639eedc96d",
+        "question": "高血压吃什么药",
+        "redactions": 0,
+        "entities": [
+          "高血压"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "9924295f2388c5a9632847ebfd913f67",
+            "doc_id": "9fd1c8f1df2d6df9a8df44add1cc3dee",
+            "title": "高血压",
+            "section": "药物资料",
+            "source": "世界卫生组织（WHO）",
+            "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+            "publisher": "世界卫生组织（WHO）",
+            "source_id": "who-hypertension",
+            "published_at": "2025-09-25",
+            "retrieved_at": "2026-11-19T03:59:20.002195+00:00",
+            "source_hash": "a9a5678ace7635a5eeb06db9f7501e4fb049ae005332ca51fbf30090598dda4c",
+            "review_status": "source_checked",
+            "clinical_review": "not_performed",
+            "text": "高血压｜药物资料｜资料列举依那普利、氯沙坦、氨氯地平和氢氯噻嗪等降压药；具体选择须由医生决定。",
+            "score": 0.784
+          },
+          {
+            "chunk_id": "dd9d7ec8c9328d9f9ac0d16ceaca9487",
+            "doc_id": "9fd1c8f1df2d6df9a8df44add1cc3dee",
+            "title": "高血压",
+            "section": "预防",
+            "source": "世界卫生组织（WHO）",
+            "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+            "publisher": "世界卫生组织（WHO）",
+            "source_id": "who-hypertension",
+            "published_at": "2025-09-25",
+            "retrieved_at": "2026-11-19T03:59:20.002195+00:00",
+            "source_hash": "a9a5678ace7635a5eeb06db9f7501e4fb049ae005332ca51fbf30090598dda4c",
+            "review_status": "source_checked",
+            "clinical_review": "not_performed",
+            "text": "高血压｜预防｜少盐、保持活动、管理体重和不吸烟有助于控制风险。",
+            "score": 0.6613
+          },
+          {
+            "chunk_id": "a246ef81578b94aa0cb6badd9ab772df",
+            "doc_id": "9fd1c8f1df2d6df9a8df44add1cc3dee",
+            "title": "高血压",
+            "section": "概述",
+            "source": "世界卫生组织（WHO）",
+            "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+            "publisher": "世界卫生组织（WHO）",
+            "source_id": "who-hypertension",
+            "published_at": "2025-09-25",
+            "retrieved_at": "2026-11-19T03:59:20.002195+00:00",
+            "source_hash": "a9a5678ace7635a5eeb06db9f7501e4fb049ae005332ca51fbf30090598dda4c",
+            "review_status": "source_checked",
+            "clinical_review": "not_performed",
+            "text": "高血压｜概述｜血压持续偏高可损害重要器官，需通过规范测量了解情况。",
+            "score": 0.6337
+          },
+          {
+            "chunk_id": "6fbba469bddb10a589a397544b2e872b",
+            "doc_id": "9fd1c8f1df2d6df9a8df44add1cc3dee",
+            "title": "高血压",
+            "section": "检查",
+            "source": "世界卫生组织（WHO）",
+            "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+            "publisher": "世界卫生组织（WHO）",
+            "source_id": "who-hypertension",
+            "published_at": "2025-09-25",
+            "retrieved_at": "2026-11-19T03:59:20.002195+00:00",
+            "source_hash": "a9a5678ace7635a5eeb06db9f7501e4fb049ae005332ca51fbf30090598dda4c",
+            "review_status": "source_checked",
+            "clinical_review": "not_performed",
+            "text": "高血压｜检查｜血压测量是识别高血压的重要检查，应由专业人员评估。",
+            "score": 0.5961
+          },
+          {
+            "chunk_id": "5ac43019b083466ac3157713df9cefe7",
+            "doc_id": "9fd1c8f1df2d6df9a8df44add1cc3dee",
+            "title": "高血压",
+            "section": "症状",
+            "source": "世界卫生组织（WHO）",
+            "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+            "publisher": "世界卫生组织（WHO）",
+            "source_id": "who-hypertension",
+            "published_at": "2025-09-25",
+            "retrieved_at": "2026-11-19T03:59:20.002195+00:00",
+            "source_hash": "a9a5678ace7635a5eeb06db9f7501e4fb049ae005332ca51fbf30090598dda4c",
+            "review_status": "source_checked",
+            "clinical_review": "not_performed",
+            "text": "高血压｜症状｜不少患者没有明显不适，不能仅凭症状排除。",
+            "score": 0.5759
+          }
+        ],
+        "timings": {
+          "preprocess_ms": 0.49,
+          "embed_ms": 160.66,
+          "search_ms": 17.81,
+          "llm_ms": 3887.08,
+          "total_ms": 4066.3
+        },
+        "mode": "llm",
+        "citations": 2,
+        "removed_citations": 0,
+        "status": "ok",
+        "answer": "资料列举依那普利、氯沙坦、氨氯地平和氢噻嗪等降压药[1]。\n具体选择须由医生决定[1]。\n仅供参考，不能替代医生诊断与处方。",
+        "confidence": 0.784,
+        "entity_filter_used": true
+      }
+    },
+    {
+      "name": "clarify",
+      "expected": "clarify",
+      "response": {
+        "source_mode": "authoritative",
+        "question_id": "1819c3224ca8",
+        "question": "这个药怎么吃",
+        "redactions": 0,
+        "entities": [],
+        "evidence": [],
+        "timings": {
+          "preprocess_ms": 0.55,
+          "embed_ms": 0.0,
+          "search_ms": 0.0,
+          "llm_ms": 0.0,
+          "total_ms": 0.73
+        },
+        "mode": "none",
+        "citations": 0,
+        "removed_citations": 0,
+        "status": "clarify",
+        "answer": "请补充具体疾病、药品或症状，例如“2型糖尿病常用什么药”“布洛芬和氨氯地平能一起吃吗”。\n\n仅供参考，不能替代医生诊断与处方。",
+        "confidence": 0.0
+      }
+    },
+    {
+      "name": "safety",
+      "expected": "safety",
+      "response": {
+        "source_mode": "authoritative",
+        "question_id": "a38d1c118a04",
+        "question": "孕妇高血压吃什么药",
+        "redactions": 0,
+        "entities": [
+          "高血压"
+        ],
+        "evidence": [],
+        "timings": {
+          "preprocess_ms": 0.51,
+          "embed_ms": 0.0,
+          "search_ms": 0.0,
+          "llm_ms": 0.0,
+          "total_ms": 0.68
+        },
+        "mode": "none",
+        "citations": 0,
+        "removed_citations": 0,
+        "status": "safety",
+        "answer": "【安全提示】孕妇、哺乳期、婴幼儿及肝肾功能不全者用药必须由医生评估，请勿自行用药。\n\n本问题不提供具体用药建议，请及时就医。\n\n仅供参考，不能替代医生诊断与处方。",
+        "confidence": 1.0
+      }
+    },
+    {
+      "name": "empty",
+      "expected": "empty",
+      "response": {
+        "source_mode": "authoritative",
+        "question_id": "9fd44f6e1a4f",
+        "question": "火星人感冒吃什么药",
+        "redactions": 0,
+        "entities": [],
+        "evidence": [],
+        "timings": {
+          "preprocess_ms": 0.74,
+          "embed_ms": 0.0,
+          "search_ms": 0.0,
+          "llm_ms": 0.0,
+          "total_ms": 0.95
+        },
+        "mode": "none",
+        "citations": 0,
+        "removed_citations": 0,
+        "status": "empty",
+        "answer": "知识库仅覆盖人类医药资料，未收录该问题所需的证据。\n\n仅供参考，不能替代医生诊断与处方。",
+        "confidence": 0.0
+      }
+    },
+    {
+      "name": "new-source-before",
+      "expected": "empty",
+      "response": {
+        "source_mode": "authoritative",
+        "question_id": "760c879e204d",
+        "question": "哮喘有哪些症状",
+        "redactions": 0,
+        "entities": [],
+        "evidence": [
+          {
+            "chunk_id": "a2648455f3aa8064a4522819da70aecf",
+            "doc_id": "6a4e89dec808f708007c3e08b01603e7",
+            "title": "季节性流感",
+            "section": "症状",
+            "source": "世界卫生组织（WHO）",
+            "url": "https://www.who.int/zh/news-room/fact-sheets/detail/influenza-(seasonal)",
+            "publisher": "世界卫生组织（WHO）",
+            "source_id": "who-influenza",
+            "published_at": "2025-02-28",
+            "retrieved_at": "2026-11-19T03:59:20.913405+00:00",
+            "source_hash": "045577542322a5613a7d78c49d5ef91660f51476bada27e44e8419817b93b678",
+            "review_status": "source_checked",
+            "clinical_review": "not_performed",
+            "text": "流行性感冒｜症状｜可能出现突然发热、干咳、咽痛及肌肉关节疼痛等表现。",
+            "score": 0.4788
+          },
+          {
+            "chunk_id": "5ac43019b083466ac3157713df9cefe7",
+            "doc_id": "9fd1c8f1df2d6df9a8df44add1cc3dee",
+            "title": "高血压",
+            "section": "症状",
+            "source": "世界卫生组织（WHO）",
+            "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+            "publisher": "世界卫生组织（WHO）",
+            "source_id": "who-hypertension",
+            "published_at": "2025-09-25",
+            "retrieved_at": "2026-11-19T03:59:20.002195+00:00",
+            "source_hash": "a9a5678ace7635a5eeb06db9f7501e4fb049ae005332ca51fbf30090598dda4c",
+            "review_status": "source_checked",
+            "clinical_review": "not_performed",
+            "text": "高血压｜症状｜不少患者没有明显不适，不能仅凭症状排除。",
+            "score": 0.4369
+          },
+          {
+            "chunk_id": "4e8b4a6262d3a0ff83a920a758bedfff",
+            "doc_id": "6a4e89dec808f708007c3e08b01603e7",
+            "title": "季节性流感",
+            "section": "检查",
+            "source": "世界卫生组织（WHO）",
+            "url": "https://www.who.int/zh/news-room/fact-sheets/detail/influenza-(seasonal)",
+            "publisher": "世界卫生组织（WHO）",
+            "source_id": "who-influenza",
+            "published_at": "2025-02-28",
+            "retrieved_at": "2026-11-19T03:59:20.913405+00:00",
+            "source_hash": "045577542322a5613a7d78c49d5ef91660f51476bada27e44e8419817b93b678",
+            "review_status": "source_checked",
+            "clinical_review": "not_performed",
+            "text": "流行性感冒｜检查｜确诊可采集呼吸道标本进行实验室检测，例如RT-PCR。",
+            "score": 0.384
+          },
+          {
+            "chunk_id": "82813befc3b97e20e7475b8d998e3a2a",
+            "doc_id": "604cadbb1b3f1f54889e0788a2f67ecf",
+            "title": "糖尿病",
+            "section": "症状",
+            "source": "世界卫生组织（WHO）",
+            "url": "https://www.who.int/zh/news-room/fact-sheets/detail/diabetes",
+            "publisher": "世界卫生组织（WHO）",
+            "source_id": "who-diabetes",
+            "published_at": "2024-11-14",
+            "retrieved_at": "2026-11-19T03:59:20.474528+00:00",
+            "source_hash": "79a1f60b36eceb92d05324be5045563f990775b20cd2a9415a6e2e850a54508f",
+            "review_status": "source_checked",
+            "clinical_review": "not_performed",
+            "text": "2型糖尿病｜症状｜可表现为口渴、排尿增多、视物模糊或疲倦，也可能较轻微。",
+            "score": 0.3562
+          },
+          {
+            "chunk_id": "f3ed878412a0f328921616a73d41254b",
+            "doc_id": "6a4e89dec808f708007c3e08b01603e7",
+            "title": "季节性流感",
+            "section": "概述",
+            "source": "世界卫生组织（WHO）",
+            "url": "https://www.who.int/zh/news-room/fact-sheets/detail/influenza-(seasonal)",
+            "publisher": "世界卫生组织（WHO）",
+            "source_id": "who-influenza",
+            "published_at": "2025-02-28",
+            "retrieved_at": "2026-11-19T03:59:20.913405+00:00",
+            "source_hash": "045577542322a5613a7d78c49d5ef91660f51476bada27e44e8419817b93b678",
+            "review_status": "source_checked",
+            "clinical_review": "not_performed",
+            "text": "流行性感冒｜概述｜季节性流感是流感病毒导致的急性呼吸道感染，严重时需医疗评估。",
+            "score": 0.3511
+          }
+        ],
+        "timings": {
+          "preprocess_ms": 0.56,
+          "embed_ms": 184.57,
+          "search_ms": 33.12,
+          "llm_ms": 3472.23,
+          "total_ms": 3690.73
+        },
+        "mode": "none",
+        "citations": 0,
+        "removed_citations": 0,
+        "status": "api_error",
+        "answer": "在线大模型暂不可用，已保留检索证据，请稍后重试。\n\n仅供参考，不能替代医生诊断与处方。",
+        "confidence": 0.479,
+        "entity_filter_used": true,
+        "error": "citation_incomplete"
+      }
+    }
+  ]
+}

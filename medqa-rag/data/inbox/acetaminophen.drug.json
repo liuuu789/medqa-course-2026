@@ -1,0 +1,17 @@
+{
+  "drug_name": "对乙酰氨基酚",
+  "generic_name": "对乙酰氨基酚",
+  "brand_name": "泰诺林（Tylenol）",
+  "display_name": "泰诺林（对乙酰氨基酚）",
+  "manufacturer": "上海强生制药有限公司",
+  "inventor": "哈蒙·诺斯罗普·莫尔斯（Harmon Northrop Morse，1878 年合成）；伯纳德·布罗迪与朱利叶斯·阿克塞尔罗德推动临床应用",
+  "copyright_holder": "强生（Johnson & Johnson）",
+  "approval_date": "1878 年合成，1955 年泰诺上市",
+  "launch_date": "1878 年合成，1955 年泰诺上市",
+  "indications": "普通感冒或流行性感冒引起的发热；缓解轻至中度疼痛，如头痛、偏头痛、牙痛、关节痛等。",
+  "authoritative_source": "PubMed / NIH",
+  "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/?term=acetaminophen+migraine",
+  "source_urls": [
+    "https://pubmed.ncbi.nlm.nih.gov/?term=acetaminophen+migraine"
+  ]
+}

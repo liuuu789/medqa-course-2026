@@ -1,0 +1,9 @@
+{
+  "documents": 3,
+  "chunks": 14,
+  "relations_before": 0,
+  "relations_after": 31,
+  "relation_delta": 31,
+  "elapsed_ms": 5545.57
+}
+Received notification from DBMS server: <GqlStatusObject gql_status='01N52', status_description='warn: property key does not exist. The property `kb_scope` does not exist. Verify that the spelling is correct.', position=<SummaryInputPosition line=1, column=26, offset=25>, raw_classification='UNRECOGNIZED', classification=<NotificationClassification.UNRECOGNIZED: 'UNRECOGNIZED'>, raw_severity='WARNING', severity=<NotificationSeverity.WARNING: 'WARNING'>, diagnostic_record={'_classification': 'UNRECOGNIZED', '_severity': 'WARNING', '_position': {'offset': 25, 'line': 1, 'column': 26}, 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: 'MATCH ()-[r]->() WHERE r.kb_scope=$scope RETURN count(r) AS c'

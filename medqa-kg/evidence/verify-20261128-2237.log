@@ -1,0 +1,40 @@
+﻿PASS MongoDB 来源及清洗历史 > 10000 :: {"local": {"clean": {"versions": 11335, "documents": 11335}, "raw": {"versions": 13971, "documents": 13871}}, "mongo": {"raw": {"documents": 30450, "versions": 44421}, "clean": {"documents": 30450, "versions": 41785}, "paired_documents": 30450, "clean_without_raw": 0, "source_missing": 0}, "passed": true}
+PASS 原始语料 >= 10000 且永久保留 :: 11335 条
+PASS 清洗语料 >= 10000 且永久保留 :: 11615 条
+PASS 三元组快照存在
+PASS 问句题库存在
+PASS 模型文件存在
+PASS 训练曲线与指标存在
+PASS PWA manifest/图标存在
+PASS Docker Compose 存在
+PASS GET /health :: {"neo4j": true, "graph_backend": "neo4j", "raw_docs": 30450, "clean_docs": 30450, "triples": 206875, "graph_nodes": 31725, "graph_edges": 37580, "dict_entities"
+PASS 四类演示用例 >= 4 :: 5 条
+PASS 正常问答 status=ok :: 高血压的药品：依那普利、氢氯噻嗪（商品名：双氢克尿噻）、氨氯地平（商品名：络活喜、施慧达）、氯沙坦（商品名：科素亚）。
+
+PASS 五段耗时齐全
+PASS 六步 trace 齐全 :: 6
+PASS 证据包含 Cypher 与来源
+PASS 置信度在 [0,1]
+PASS 原因子图有命中
+PASS 歧义降级 clarify :: clarify
+PASS 高风险降级 safety :: safety
+PASS 缺失降级 empty :: empty
+PASS 知识库统计接口 :: {"runs": 236, "added": 179, "skipped": 45, "failed": 0, "pending": 2, "last_trigger": "api", "last_run": "2026-11-28T14:
+PASS 图谱体检接口
+PASS 模型指标接口
+PASS 重复同步幂等（第二次新增为 0） :: 第一次新增 0，第二次新增 0
+PASS 同步日志含扫描/跳过/耗时 :: {'trigger': 'api', 'scanned': 2, 'registered': 0, 'skipped': 0, 'added': 0, 'added_chunks': 0, 'pending': 2, 'failed': 0
+PASS 备份接口可触发且默认 DRY_RUN :: ok
+PASS 备份状态可查
+PASS 核心模块全部可编译（S1）
+PASS 关键文件存在 web/index.html
+PASS 关键文件存在 web/manifest.json
+PASS 关键文件存在 web/sw.js
+PASS 关键文件存在 mobile/index.html
+PASS 关键文件存在 Dockerfile
+PASS 关键文件存在 up.ps1
+PASS 关键文件存在 up.sh
+PASS 演示前端六区块齐全（D6）
+PASS PWA 已注册（manifest + serviceWorker）
+
+37/37 PASS

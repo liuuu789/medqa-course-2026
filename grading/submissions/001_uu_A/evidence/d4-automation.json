@@ -1,0 +1,105 @@
+{
+  "plan": "medqa-kg",
+  "port": "8000",
+  "watcher_hit_within_ms": 3065.49,
+  "review_doc_id": "53a4b0ecc7a3b6e8a22862836e00ae664657eb50450933ce473de7b4d4455eb6",
+  "pre": {
+    "documents": 5,
+    "chunks": 22,
+    "points": null,
+    "stats": {
+      "runs": 30,
+      "added": 25,
+      "skipped": 25,
+      "failed": 0,
+      "pending": 0,
+      "last_trigger": "watcher",
+      "last_run": "2026-11-19T10:45:47.870518+00:00",
+      "documents": 5,
+      "chunks": 22,
+      "mode": "authoritative",
+      "registered_documents": 5,
+      "inbox_files": 1,
+      "unregistered_html": 0
+    }
+  },
+  "pending": {
+    "pending": 1,
+    "last_trigger": "watcher"
+  },
+  "review_response": {
+    "status": "approved",
+    "sync": {
+      "trigger": "review",
+      "scanned": 2,
+      "registered": 1,
+      "skipped": 1,
+      "added": 0,
+      "added_chunks": 0,
+      "pending": 0,
+      "elapsed_ms": 3545.56
+    }
+  },
+  "after_review": {
+    "documents": 5,
+    "chunks": 22,
+    "points": null,
+    "stats": {
+      "runs": 32,
+      "added": 25,
+      "skipped": 27,
+      "failed": 0,
+      "pending": 0,
+      "last_trigger": "review",
+      "last_run": "2026-11-19T10:46:00.279547+00:00",
+      "documents": 5,
+      "chunks": 22,
+      "mode": "authoritative",
+      "registered_documents": 5,
+      "inbox_files": 2,
+      "unregistered_html": 0
+    }
+  },
+  "sync1": {
+    "trigger": "api",
+    "scanned": 2,
+    "added": 0,
+    "skipped": 2,
+    "failed": 0,
+    "pending": 0,
+    "added_chunks": 0
+  },
+  "sync2": {
+    "trigger": "api",
+    "scanned": 2,
+    "added": 0,
+    "skipped": 2,
+    "failed": 0,
+    "pending": 0,
+    "added_chunks": 0
+  },
+  "final": {
+    "documents": 5,
+    "chunks": 22,
+    "stats": {
+      "runs": 34,
+      "added": 25,
+      "skipped": 31,
+      "failed": 0,
+      "pending": 0,
+      "last_trigger": "api",
+      "last_run": "2026-11-19T10:46:05.125024+00:00",
+      "documents": 5,
+      "chunks": 22,
+      "mode": "authoritative",
+      "registered_documents": 5,
+      "inbox_files": 2,
+      "unregistered_html": 0
+    }
+  },
+  "after_removal": {
+    "inbox_files": 1,
+    "unregistered_html": 0,
+    "last_trigger": "api"
+  }
+}

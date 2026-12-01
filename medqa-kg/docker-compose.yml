@@ -1,0 +1,102 @@
+services:
+  mongo:
+    image: mongo:7.0
+    ports: ["27017:27017"]
+    environment:
+      # 账号密码只从 .env 读取，缺失时 compose 直接报错，不在编排文件留明文
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:?请在 .env 设置 MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?请在 .env 设置 MONGO_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGO_DB:-medical}
+    volumes: [mongo_data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+  neo4j:
+    image: neo4j:5.26-community
+    ports: ["7474:7474", "7687:7687"]
+    environment:
+      NEO4J_AUTH: "neo4j/${NEO4J_PASSWORD:?请在 .env 设置 NEO4J_PASSWORD}"
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 1G
+      NEO4J_server_memory_pagecache_size: 512m
+    volumes: [neo4j_data:/data, neo4j_logs:/logs]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:7474 || exit 1"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+  bootstrap:
+    build: .
+    command: ["python", "bootstrap.py"]
+    env_file: .env
+    environment:
+      MONGO_URI: "mongodb://${MONGO_ROOT_USER:?missing}:${MONGO_ROOT_PASSWORD:?missing}@mongo:27017/${MONGO_DB:-medical}?authSource=admin"
+      NEO4J_URI: bolt://neo4j:7687
+    volumes:
+      - ./data:/app/data
+      - ./resource:/app/resource
+      - ./models:/app/models
+      - ./logs:/app/logs
+      - ./evidence:/app/evidence
+    depends_on:
+      mongo: {condition: service_healthy}
+      neo4j: {condition: service_healthy}
+
+  api:
+    build: .
+    command: ["uvicorn", "GUI:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports: ["8000:8000"]
+    env_file: .env
+    environment:
+      BACKUP_IN_API: "false"
+      MONGO_URI: "mongodb://${MONGO_ROOT_USER:?missing}:${MONGO_ROOT_PASSWORD:?missing}@mongo:27017/${MONGO_DB:-medical}?authSource=admin"
+      NEO4J_URI: bolt://neo4j:7687
+    volumes:
+      - ./data:/app/data
+      - ./resource:/app/resource
+      - ./models:/app/models
+      - ./logs:/app/logs
+      - ./web:/app/web
+      - ./mobile:/app/mobile
+      - ./evidence:/app/evidence
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+  backup:
+    build: .
+    command: ["python", "-m", "backup.scheduler"]
+    env_file: .env
+    environment:
+      MONGO_URI: "mongodb://${MONGO_ROOT_USER:?missing}:${MONGO_ROOT_PASSWORD:?missing}@mongo:27017/${MONGO_DB:-medical}?authSource=admin"
+      NEO4J_URI: bolt://neo4j:7687
+    volumes:
+      - ./data:/app/data
+      - ./resource:/app/resource
+      - ./models:/app/models
+      - ./logs:/app/logs
+      - ./evidence:/app/evidence
+      - ./backup:/app/backup
+    healthcheck:
+      test: ["CMD", "python", "-m", "backup.healthcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    depends_on:
+      api: {condition: service_healthy}
+      mongo: {condition: service_healthy}
+      neo4j: {condition: service_healthy}
+
+volumes:
+  mongo_data:
+  neo4j_data:
+  neo4j_logs:

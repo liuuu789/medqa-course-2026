@@ -1,0 +1,14 @@
+[
+  {
+    "scheme": "A",
+    "exit": 0,
+    "output": "{\n  \"documents\": 3,\n  \"chunks\": 14,\n  \"relations_before\": 0,\n  \"relations_after\": 31,\n  \"relation_delta\": 31,\n  \"elapsed_ms\": 5545.57\n}\n",
+    "error_tail": ""
+  },
+  {
+    "scheme": "B",
+    "exit": 0,
+    "output": "{\n  \"documents\": 3,\n  \"chunks\": 14,\n  \"embedded\": 14,\n  \"reused\": 0,\n  \"points\": 14,\n  \"elapsed_ms\": 9060.28\n}\n",
+    "error_tail": ""
+  }
+]

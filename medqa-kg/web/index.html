@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>医药知识图谱问答 · 方案A</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0f766e">
+<style>
+:root{--bg:#f3f7f6;--card:#fff;--ink:#12312e;--muted:#5d7a76;--line:#dce9e6;--brand:#0f766e;--brand2:#14b8a6;--warn:#b45309;--err:#b91c1c;--ok:#15803d;--shadow:0 10px 30px rgba(15,118,110,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#d9f2ec 0,var(--bg) 55%);color:var(--ink);font:15px/1.6 "Microsoft YaHei",system-ui,-apple-system,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;gap:14px;padding:18px 26px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.75);backdrop-filter:blur(8px);position:sticky;top:0;z-index:10}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-weight:700}
+h1{font-size:17px;margin:0;letter-spacing:.5px}
+.sub{font-size:12px;color:var(--muted)}
+.badge{margin-left:auto;padding:5px 11px;border-radius:999px;font-size:12px;background:#e8f5f1;color:var(--ok);border:1px solid #c9e9df}
+.badge.bad{background:#fef2f2;color:var(--err);border-color:#fecaca}
+main{max-width:1240px;margin:22px auto 60px;padding:0 20px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+main>section{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px;min-width:0}
+.card h2{font-size:14px;margin:0 0 12px;color:var(--brand);letter-spacing:.4px;display:flex;align-items:center;gap:8px}
+.card h2 small{color:var(--muted);font-weight:400}
+.qbox{display:flex;gap:10px;min-width:0}
+input{flex:1 1 0;min-width:0;width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;font-size:15px;outline:none;background:#fbfdfc}
+.qbox button{flex:none;white-space:nowrap}
+input:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(20,184,166,.15)}
+button{padding:12px 20px;border:0;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-size:14px;cursor:pointer;font-weight:600}
+button.ghost{background:#eef7f4;color:var(--brand);border:1px solid var(--line);font-weight:500;padding:8px 12px;font-size:12px}
+button:disabled{opacity:.55;cursor:wait}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 4px}
+.chip{padding:5px 10px;border-radius:999px;background:#eef7f4;color:#0d6b62;font-size:12px;cursor:pointer;border:1px solid #d7ece7}
+.chip:hover{background:#dff2ec}
+.answer{margin-top:16px;padding:16px;border-radius:12px;background:#f7fcfa;border:1px solid var(--line);white-space:pre-wrap;min-height:74px;font-size:15px;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:12px;font-size:12px;color:var(--muted);align-items:center;min-width:0}
+.pill{padding:3px 9px;border-radius:999px;background:#eef7f4;color:#0d6b62}
+.pill.ok{background:#ecfdf3;color:var(--ok)}.pill.warn{background:#fff7ed;color:var(--warn)}.pill.bad{background:#fef2f2;color:var(--err)}
+.bar{height:7px;border-radius:99px;background:#e6efec;overflow:hidden;flex:1;min-width:90px;max-width:180px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,var(--brand2));width:0;transition:width .45s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kv{background:#f8fbfa;border:1px solid var(--line);border-radius:10px;padding:10px}
+.kv b{display:block;font-size:20px;color:var(--brand);font-weight:700}
+.kv span{font-size:12px;color:var(--muted)}
+pre{background:#0d2421;color:#c9f5ea;padding:12px;border-radius:10px;overflow:auto;font-size:12px;line-height:1.5;max-height:220px;margin:0}
+.timeline{display:grid;gap:7px;font-size:12px}
+.step{display:flex;gap:8px;align-items:flex-start;min-width:0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--brand2);margin-top:6px;flex:none}
+.step b{flex:none;max-width:40%}
+.step span{color:var(--muted);min-width:0;overflow-wrap:anywhere;word-break:break-word}
+svg#graph{width:100%;height:250px;background:#f8fbfa;border-radius:12px;border:1px solid var(--line)}
+.line{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:12px;color:var(--muted)}
+.line b{color:var(--ink);font-weight:600}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 30px}
+@media(max-width:900px){main{grid-template-columns:1fr}header{padding:14px 16px}main{padding:0 12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">KG</div>
+  <div><h1>医药知识图谱问答系统</h1><div class="sub">方案A · MongoDB + Neo4j + BiLSTM/TextCNN · <span id="corpusSub">知识图谱问答</span></div></div>
+  <div class="badge" id="health">检查服务中…</div>
+</header>
+<main>
+  <section style="display:grid;gap:18px;align-content:start">
+    <div class="card">
+      <h2>问答交互 <small>输入疾病 / 药品 / 症状</small></h2>
+      <div class="qbox"><input id="q" placeholder="例如：高血压吃什么药？" autocomplete="off"><button id="send">提问</button></div>
+      <div class="chips" id="chips"></div>
+      <div class="answer" id="answer">等待提问…</div>
+      <div class="meta" id="fbBar" style="margin-top:8px"><span class="sub">本次回答对你有帮助吗？（反馈将回流用于语料复核）</span></div>
+      <div class="meta" id="meta"></div>
+    </div>
+    <div class="card">
+      <h2>知识图谱可视化 <small>疾病 → 关系 → 实体</small></h2>
+      <svg id="graph" viewBox="0 0 520 250" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div class="card">
+      <h2>证据与溯源 <small>Cypher / 参数 / 来源文档</small></h2>
+      <pre id="cypher">—</pre>
+      <div class="meta" id="docs"></div>
+    </div>
+  </section>
+  <section style="display:grid;gap:18px;align-content:start">
+    <div class="card">
+      <h2>识别与置信度</h2>
+      <div class="grid2">
+        <div class="kv"><b id="mNer">—</b><span>NER 置信度</span></div>
+        <div class="kv"><b id="mIntent">—</b><span>意图置信度</span></div>
+        <div class="kv"><b id="mTotal">—</b><span>总耗时 ms</span></div>
+        <div class="kv"><b id="mRows">—</b><span>命中关系数</span></div>
+      </div>
+      <div class="meta" style="margin-top:12px"><span>综合置信度</span><div class="bar"><i id="confBar"></i></div><span id="confTxt">—</span></div>
+      <div class="timeline" id="steps" style="margin-top:14px"></div>
+    </div>
+    <div class="card">
+      <h2>六步 trace <small>可视化执行路径</small></h2>
+      <div class="timeline" id="trace"><span class="sub">提问后展示</span></div>
+    </div>
+    <div class="card">
+      <h2>系统与运维</h2>
+      <div class="line"><span>原始语料（永久）</span><b id="sRaw">—</b></div>
+      <div class="line"><span>清洗语料（永久）</span><b id="sClean">—</b></div>
+      <div class="line"><span>清洗记录（clean_logs）</span><b id="sCleanLogs">—</b></div>
+      <div class="line"><span>图谱三元组</span><b id="sTriples">—</b></div>
+      <div class="line"><span>图节点 / 关系</span><b id="sGraph">—</b></div>
+      <div class="line"><span>问句题库</span><b id="sBank">—</b></div>
+      <div class="line"><span>知识库增量</span><b id="sKb">—</b></div>
+      <div class="line"><span>最近备份</span><b id="sBackup">—</b></div>
+      <div class="meta" style="margin-top:12px;flex-wrap:wrap">
+        <button class="ghost" onclick="syncKb()">同步知识库</button>
+        <button class="ghost" onclick="runBackup()">执行备份</button>
+        <button class="ghost" onclick="auditGraph()">图谱体检</button>
+        <button class="ghost" onclick="regression()">题库回归</button>
+      </div>
+      <pre id="ops" style="margin-top:12px">—</pre>
+    </div>
+  </section>
+<section class="card" style="grid-column:1/-1" aria-label="权威来源登记">
+<h2>权威资料与版本</h2><p class="sub">原文链接、发布日期及哈希可追溯。已完成来源文字核对，未经过临床专家审查；仅用于课程学习。</p>
+<div id="authorityRegistry">加载来源中…</div></section>
+</main>
+<footer>教学演示 · 回答仅供学习参考，不能替代医生诊断与处方</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function j(url,opt){const r=await fetch(url,opt);return r.json()}
+async function health(){try{const h=await j('/health');$('health').textContent=(h.status==='up'?'服务正常 · Neo4j 已连接':'降级运行 · 图数据库未连接');$('health').className='badge'+(h.status==='up'?'':' bad')}catch(e){$('health').textContent='服务不可用';$('health').className='badge bad'}}
+async function cases(){try{const d=await j('/demo/cases');$('chips').replaceChildren();for(const c of d.cases){const el=document.createElement('span');el.className='chip';el.textContent=c.question;el.onclick=()=>ask(c.question);$('chips').appendChild(el)}}catch(e){}}
+async function stats(){try{const [h,k]=await Promise.all([j('/health'),j('/admin/kb/stats')]);const n=v=>(v||0).toLocaleString();$('sRaw').textContent=n(h.raw_docs)+' 篇';$('sClean').textContent=n(h.clean_docs)+' 篇';$('sCleanLogs').textContent=n(h.clean_logs)+' 条';$('sTriples').textContent=n(h.triples)+' 条';$('sGraph').textContent=n(h.graph_nodes)+' / '+n(h.graph_edges);$('corpusSub').textContent=`${n(h.raw_docs)} 篇语料 · ${n(h.triples)} 条三元组 · ${n(h.graph_edges)} 条图关系`;$('sBank').textContent=(k.question_bank||0).toLocaleString()+' 条';$('sKb').textContent=`新增 ${k.added||0} / 跳过 ${k.skipped||0} / 失败 ${k.failed||0}`;const b=await j('/admin/backup/status');$('sBackup').textContent=b.last_file?`${b.last_file}（${b.status}）`:'尚未执行'}catch(e){}}
+let last=null;
+async function ask(text){if(!text){text=$('q').value.trim()}if(!text)return;$('q').value=text;$('answer').textContent='思考中…';$('send').disabled=true;try{const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text})});const d=await r.json();last=d;render(d)}catch(e){$('answer').textContent='请求失败：'+e.message}finally{$('send').disabled=false}}
+async function sendFeedback(rating){const d=window._lastResult||{};const msg=$('fbMsg');
+ try{const r=await fetch('/feedback',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({rating,question:d.question||$('q').value,answer:(d.answer||'').slice(0,2000),status:d.status||'',mode:d.intent||''})});
+  const res=await r.json();if(res.ok){msg.textContent='已收到反馈，谢谢！';const bars=[...$('fbBar').querySelectorAll('button')];bars.forEach(b=>b.disabled=true)}
+  else{msg.textContent='反馈提交失败'}}
+ catch(e){msg.textContent='反馈提交失败：'+e.message}}
+function render(d){$('answer').textContent=d.answer;
+ // 用户反馈按钮（闭环第7环节）：点赞/点踩落 Mongo，差评进入 /admin/feedback/stats 回流清单
+ $('fbBar').innerHTML=`<span class="sub">这次回答有帮助吗？</span><button class="ghost" onclick="sendFeedback('up')">👍 有帮助</button><button class="ghost" onclick="sendFeedback('down')">👎 不准确</button><span id="fbMsg" class="sub"></span>`;
+ window._lastResult=d;const st={ok:['ok','已命中'],clarify:['warn','需澄清'],safety:['bad','高风险'],empty:['warn','知识缺失']}[d.status]||['warn',d.status];$('meta').innerHTML=`<span class="pill ${st[0]}">${st[1]}</span><span class="pill ${d.source_mode==='teaching'?'warn':'ok'}">${d.source_mode==='teaching'?'教学图谱':'权威资料'}</span><span class="pill">意图 ${esc(d.intent)}</span><span class="pill">实体 ${esc(d.entity||'—')}</span><span class="pill">后端 ${esc(d.evidence.backend)}</span><span>${esc(d.confidence_detail?'NER '+d.confidence_detail.ner+' / 意图 '+d.confidence_detail.intent:'')}</span>`;
+ $('mNer').textContent=(d.confidence_detail?.ner??0).toFixed(2);$('mIntent').textContent=(d.confidence_detail?.intent??0).toFixed(2);$('mTotal').textContent=Math.round(d.timings.total_ms);$('mRows').textContent=d.evidence.rows.length;$('confBar').style.width=Math.round(d.confidence*100)+'%';$('confTxt').textContent=Math.round(d.confidence*100)+'%';
+ $('steps').innerHTML=Object.entries(d.timings).filter(([k])=>k.endsWith('_ms')&&k!=='model_ms').map(([k,v])=>`<div class="step"><i class="dot"></i><b>${k.replace('_ms','')}</b><span>${v} ms</span></div>`).join('');
+ $('trace').innerHTML=d.trace.map((t,i)=>`<div class="step"><i class="dot"></i><b>${i+1}. ${esc(t.stage)}</b><span>${esc(typeof t.detail==='object'?JSON.stringify(t.detail):t.detail)} · ${esc(t.status)}</span></div>`).join('');
+ $('cypher').textContent=d.evidence.cypher||'（无需查询）\n'+JSON.stringify(d.evidence.params,null,2);
+ $('docs').replaceChildren();for(const c of d.evidence.records||[]){const row=document.createElement('p');row.textContent=(c.source||'')+' · 发布 '+(c.published_at||'未知')+' · ';if(c.source_id||/^https?:\/\//i.test(c.url||'')){const a=document.createElement('a');a.href=c.source_id?`/source/${encodeURIComponent(c.source_id)}`:c.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=c.title||'权威原文';row.appendChild(a)}$('docs').appendChild(row)}if(!(d.evidence.records||[]).length){const rows=d.evidence.rows||[];if(rows.length){$('docs').innerHTML='<span class="pill ok">✅ 图谱已收录</span> '+rows.map(x=>`<span class="pill">${esc(String(x))}</span>`).join(' ')}else{$('docs').textContent=(d.evidence.sources||[]).join(' / ')||'无可引用证据'}}
+ draw(d)}
+function draw(d){const svg=$('graph');const rows=d.evidence.rows||[];const cx=260,cy=125;if(!rows.length){svg.innerHTML=`<text x="260" y="125" text-anchor="middle" fill="#5d7a76" font-size="13">暂无图谱数据</text>`;return}
+ const colors={'HAS_DRUG':'#0f766e','HAS_SYMPTOM':'#0ea5e9','NEED_CHECK':'#8b5cf6','PREVENTS':'#16a34a','HAS_COMPLICATION':'#f59e0b','INTERACTS_WITH':'#dc2626'};const rel=Object.keys(colors).find(k=>d.evidence.cypher.includes(k))||'HAS_DRUG';const color=colors[rel]||'#0f766e';
+ let s=`<circle cx="${cx}" cy="${cy}" r="34" fill="${color}"/><text x="${cx}" y="${cy+4}" text-anchor="middle" fill="#fff" font-size="11">${esc((d.entity||'?').slice(0,5))}</text>`;
+ rows.slice(0,8).forEach((name,i)=>{const a=-Math.PI/2+i*2*Math.PI/Math.min(rows.length,8);const x=cx+Math.cos(a)*150,y=cy+Math.sin(a)*85;s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${color}" stroke-opacity=".35"/><circle cx="${x}" cy="${y}" r="19" fill="#fff" stroke="${color}"/><text x="${x}" y="${y+3}" text-anchor="middle" font-size="9" fill="#12312e">${esc(String(name).slice(0,4))}</text>`});svg.innerHTML=s}
+async function syncKb(){ops('同步中…');$('ops').textContent=JSON.stringify(await j('/admin/kb/sync',{method:'POST'}),null,2);stats()}
+async function runBackup(){ops('备份中…');$('ops').textContent=JSON.stringify(await j('/admin/backup/run',{method:'POST'}),null,2);stats()}
+async function auditGraph(){ops('体检中…');$('ops').textContent=JSON.stringify(await j('/admin/graph/audit'),null,2)}
+async function regression(){ops('回归中…');$('ops').textContent=JSON.stringify(await j('/admin/question_bank/regression?limit=20'),null,2)}
+function ops(t){$('ops').textContent=t}
+$('send').onclick=()=>ask();$('q').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+health();cases();stats();
+const dq=new URLSearchParams(location.search).get('q');if(dq)ask(dq);
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(()=>{})}
+async function sourceRegistry(){try{const d=await j('/admin/sources');const target=$('authorityRegistry');target.replaceChildren();for(const c of d.sources||[]){const row=document.createElement('p');const a=document.createElement('a');a.href=c.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=c.publisher+' · '+c.title;row.appendChild(a);row.appendChild(document.createTextNode(' | 发布 '+c.published_at+' | 哈希 '+c.source_hash.slice(0,12)));target.appendChild(row)}}catch(e){$('authorityRegistry').textContent='来源登记暂不可用'}}sourceRegistry();
+</script>
+</body>
+</html>

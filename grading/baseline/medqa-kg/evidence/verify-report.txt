@@ -1,0 +1,27 @@
+PASS	MongoDB 来源及清洗历史 > 10000	{"local": {"clean": {"versions": 11235, "documents": 11235}, "raw": {"versions": 11235, "documents": 11235}}, "mongo": {"raw": {"documents": 11235, "versions": 11235}, "clean": {"documents": 11235, "versions": 11235}, "paired_documents": 11235, "clean_without_raw": 0, "source_missing": 0}, "passed": true}
+PASS	原始语料 >= 10000 且永久保留	11235 条
+PASS	清洗语料 >= 10000 且永久保留	11235 条
+PASS	三元组快照存在	
+PASS	问句题库存在	
+PASS	模型文件存在	
+PASS	训练曲线与指标存在	
+PASS	PWA manifest/图标存在	
+PASS	Docker Compose 存在	
+PASS	GET /health	{"neo4j": true, "graph_backend": "neo4j", "dict_entities": 792, "ner_model": true, "intent_model": true, "threshold": 0.75, "intent_target": 0.96, "mongodb": tr
+PASS	四类演示用例 >= 4	5 条
+PASS	正常问答 status=ok	高血压的药品：替米沙坦、缬沙坦、美托洛尔、氨氯地平。
+
+（本回答基于教学知识图谱，仅供学习参考，不能替代医生诊断与处方。
+PASS	五段耗时齐全	
+PASS	六步 trace 齐全	6
+PASS	证据包含 Cypher 与来源	
+PASS	置信度在 [0,1]	
+PASS	原因子图有命中	
+PASS	歧义降级 clarify	clarify
+PASS	高风险降级 safety	safety
+PASS	缺失降级 empty	empty
+PASS	知识库统计接口	{"runs": 14, "added": 0, "skipped": 0, "failed": 5, "pending": 0, "last_run": "2026-11-16 11:12:51", "last_trigger": "sc
+PASS	图谱体检接口	
+PASS	模型指标接口	
+
+23/23 PASS

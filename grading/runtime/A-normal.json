@@ -1,0 +1,101 @@
+{
+  "scheme": "A",
+  "path": "/ask",
+  "body": {
+    "question_id": "c04f615e3ec5",
+    "question": "高血压吃什么药",
+    "answer": "高血压的药品：替米沙坦、缬沙坦、美托洛尔、氨氯地平。\n\n（本回答基于教学知识图谱，仅供学习参考，不能替代医生诊断与处方。）",
+    "status": "ok",
+    "intent": "ask_drug",
+    "entity": "高血压",
+    "entities": [
+      {
+        "text": "高血压",
+        "type": "Disease",
+        "source": "dict"
+      }
+    ],
+    "confidence": 0.99,
+    "confidence_detail": {
+      "ner": 0.98,
+      "intent": 1.0
+    },
+    "evidence": {
+      "backend": "neo4j",
+      "cypher": "MATCH (d:Disease {name: $name})-[:HAS_DRUG]->(n:Drug) RETURN n.name AS name LIMIT 10",
+      "params": {
+        "name": "高血压"
+      },
+      "rows": [
+        "替米沙坦",
+        "缬沙坦",
+        "美托洛尔",
+        "氨氯地平"
+      ],
+      "doc_ids": [
+        "d93d75346afdc37d20c900171fda3593",
+        "97596fbe017d5aa6d85e94a7d2bb3e27",
+        "6dfba8444e7319f4d93d41956031b828"
+      ],
+      "sources": [
+        "临床诊疗指南（教学模拟版）",
+        "药品说明书（教学模拟版）"
+      ]
+    },
+    "timings": {
+      "preprocess_ms": 0.78,
+      "ner_ms": 180.24,
+      "intent_ms": 34.41,
+      "query_ms": 1743.28,
+      "answer_ms": 0.01,
+      "model_ms": 214.65,
+      "total_ms": 1959.0
+    },
+    "trace": [
+      {
+        "stage": "preprocess",
+        "status": "ok",
+        "detail": "归一化后长度 7"
+      },
+      {
+        "stage": "ner",
+        "status": "ok",
+        "detail": [
+          {
+            "text": "高血压",
+            "type": "Disease",
+            "source": "dict"
+          }
+        ],
+        "confidence": 0.98
+      },
+      {
+        "stage": "intent",
+        "status": "ok",
+        "detail": "ask_drug",
+        "confidence": 1.0
+      },
+      {
+        "stage": "parse",
+        "status": "ok",
+        "detail": {
+          "cypher": "MATCH (d:Disease {name: $name})-[:HAS_DRUG]->(n:Drug) RETURN n.name AS name LIMIT 10",
+          "params": {
+            "name": "高血压"
+          }
+        }
+      },
+      {
+        "stage": "query",
+        "status": "ok",
+        "detail": "4 条结果"
+      },
+      {
+        "stage": "answer",
+        "status": "ok",
+        "detail": "置信度 0.99"
+      }
+    ]
+  },
+  "http": 200
+}

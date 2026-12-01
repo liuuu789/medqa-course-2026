@@ -1,0 +1,272 @@
+{
+  "model_path": "D:\\东软面向对象\\python\\第6章_基于数据挖掘的医药问答系统\\medqa-kg\\models\\medical_ner_cls\\best_model.pt",
+  "intent_model_path": "D:\\东软面向对象\\python\\第6章_基于数据挖掘的医药问答系统\\medqa-kg\\models\\medical_ner_cls\\intent_model.pt",
+  "dataset": "D:\\东软面向对象\\python\\第6章_基于数据挖掘的医药问答系统\\medqa-kg\\docs\\model_challenge.jsonl",
+  "samples": 12,
+  "metric": "exact_entity_span_micro_f1",
+  "precision": 0.17647058823529413,
+  "recall": 0.23076923076923078,
+  "ner_f1": 0.20000000000000004,
+  "intent_accuracy": 0.4166666666666667,
+  "note": "小型手写问句与词典预标注挑战集，标签需人工复核；不覆盖临床泛化，禁止覆盖训练metrics",
+  "details": [
+    {
+      "text": "门诊说有高血压，我想了解通常有哪些表现",
+      "gold_spans": [
+        [
+          4,
+          7,
+          "Disease"
+        ]
+      ],
+      "pred_spans": [
+        [
+          0,
+          3,
+          "Disease"
+        ],
+        [
+          4,
+          7,
+          "Disease"
+        ],
+        [
+          8,
+          14,
+          "Disease"
+        ]
+      ],
+      "expected_intent": "ask_symptom",
+      "predicted_intent": "ask_symptom"
+    },
+    {
+      "text": "刚知道是糖尿病，想问应该安排哪些检查",
+      "gold_spans": [
+        [
+          4,
+          7,
+          "Disease"
+        ]
+      ],
+      "pred_spans": [
+        [
+          0,
+          14,
+          "Disease"
+        ]
+      ],
+      "expected_intent": "ask_check",
+      "predicted_intent": "ask_symptom"
+    },
+    {
+      "text": "请介绍预防肺炎的日常办法",
+      "gold_spans": [
+        [
+          5,
+          7,
+          "Disease"
+        ]
+      ],
+      "pred_spans": [
+        [
+          0,
+          3,
+          "Disease"
+        ],
+        [
+          5,
+          7,
+          "Disease"
+        ],
+        [
+          9,
+          12,
+          "Disease"
+        ]
+      ],
+      "expected_intent": "ask_prevent",
+      "predicted_intent": "ask_prevent"
+    },
+    {
+      "text": "关于胃炎，资料里列了哪些药品",
+      "gold_spans": [
+        [
+          2,
+          4,
+          "Disease"
+        ]
+      ],
+      "pred_spans": [
+        [
+          0,
+          9,
+          "Disease"
+        ]
+      ],
+      "expected_intent": "ask_drug",
+      "predicted_intent": "ask_symptom"
+    },
+    {
+      "text": "想了解贫血可能引起的并发问题",
+      "gold_spans": [
+        [
+          3,
+          5,
+          "Disease"
+        ]
+      ],
+      "pred_spans": [
+        [
+          0,
+          6,
+          "Disease"
+        ]
+      ],
+      "expected_intent": "ask_complication",
+      "predicted_intent": "ask_complication"
+    },
+    {
+      "text": "请查询高血压的治疗方案",
+      "gold_spans": [
+        [
+          3,
+          6,
+          "Disease"
+        ]
+      ],
+      "pred_spans": [
+        [
+          0,
+          6,
+          "Disease"
+        ]
+      ],
+      "expected_intent": "ask_plan",
+      "predicted_intent": "ask_plan"
+    },
+    {
+      "text": "请查一下肺炎的治疗周期",
+      "gold_spans": [
+        [
+          4,
+          6,
+          "Disease"
+        ]
+      ],
+      "pred_spans": [
+        [
+          0,
+          6,
+          "Disease"
+        ]
+      ],
+      "expected_intent": "ask_cycle",
+      "predicted_intent": "ask_plan"
+    },
+    {
+      "text": "有咳嗽这种症状可能关联哪些疾病",
+      "gold_spans": [
+        [
+          1,
+          3,
+          "Symptom"
+        ]
+      ],
+      "pred_spans": [
+        [
+          1,
+          6,
+          "Disease"
+        ]
+      ],
+      "expected_intent": "ask_disease",
+      "predicted_intent": "ask_symptom"
+    },
+    {
+      "text": "除了乏力外，糖尿病还有哪些症状",
+      "gold_spans": [
+        [
+          2,
+          4,
+          "Symptom"
+        ],
+        [
+          6,
+          9,
+          "Disease"
+        ]
+      ],
+      "pred_spans": [
+        [
+          0,
+          10,
+          "Disease"
+        ]
+      ],
+      "expected_intent": "ask_symptom",
+      "predicted_intent": "ask_symptom"
+    },
+    {
+      "text": "我想查高血压对应的检查项目",
+      "gold_spans": [
+        [
+          3,
+          6,
+          "Disease"
+        ]
+      ],
+      "pred_spans": [
+        [
+          0,
+          6,
+          "Disease"
+        ]
+      ],
+      "expected_intent": "ask_check",
+      "predicted_intent": "ask_symptom"
+    },
+    {
+      "text": "怎样降低发生贫血的风险",
+      "gold_spans": [
+        [
+          6,
+          8,
+          "Disease"
+        ]
+      ],
+      "pred_spans": [
+        [
+          0,
+          7,
+          "Disease"
+        ]
+      ],
+      "expected_intent": "ask_prevent",
+      "predicted_intent": "ask_complication"
+    },
+    {
+      "text": "胃炎药物有哪些可查资料",
+      "gold_spans": [
+        [
+          0,
+          2,
+          "Disease"
+        ]
+      ],
+      "pred_spans": [
+        [
+          0,
+          2,
+          "Disease"
+        ],
+        [
+          3,
+          4,
+          "Disease"
+        ]
+      ],
+      "expected_intent": "ask_drug",
+      "predicted_intent": "ask_symptom"
+    }
+  ]
+}

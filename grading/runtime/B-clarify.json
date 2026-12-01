@@ -1,0 +1,25 @@
+{
+  "scheme": "B",
+  "path": "/ask",
+  "body": {
+    "question_id": "3b68d0c7722d",
+    "question": "这个药怎么吃",
+    "redactions": 0,
+    "entities": [],
+    "evidence": [],
+    "timings": {
+      "preprocess_ms": 0.61,
+      "embed_ms": 0.0,
+      "search_ms": 0.0,
+      "llm_ms": 0.0,
+      "total_ms": 0.78
+    },
+    "mode": "none",
+    "citations": 0,
+    "removed_citations": 0,
+    "status": "clarify",
+    "answer": "请补充具体疾病、药品或症状，例如“2型糖尿病常用什么药”“布洛芬和氨氯地平能一起吃吗”。\n\n仅供参考，不能替代医生诊断与处方。",
+    "confidence": 0.0
+  },
+  "http": 200
+}

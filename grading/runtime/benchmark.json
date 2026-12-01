@@ -1,0 +1,182 @@
+{
+  "note": "每次均实际调用ask，无应用查询缓存；首条为优化后首次记录，不代表Ollama进程彻底冷启动。5次小样本不是稳定P95。",
+  "schemes": {
+    "A": {
+      "health": {
+        "neo4j": true,
+        "graph_backend": "neo4j",
+        "dict_entities": 792,
+        "ner_model": true,
+        "intent_model": true,
+        "threshold": 0.75,
+        "intent_target": 0.96,
+        "mongodb": true,
+        "status": "up"
+      },
+      "samples": [
+        {
+          "sample": 1,
+          "status": "ok",
+          "timings": {
+            "preprocess_ms": 0.72,
+            "ner_ms": 19.84,
+            "intent_ms": 6.26,
+            "query_ms": 7.61,
+            "answer_ms": 0.01,
+            "model_ms": 26.1,
+            "total_ms": 35.67
+          },
+          "mode": null,
+          "local_ms": 35.67
+        },
+        {
+          "sample": 2,
+          "status": "ok",
+          "timings": {
+            "preprocess_ms": 0.15,
+            "ner_ms": 1.14,
+            "intent_ms": 0.68,
+            "query_ms": 3.99,
+            "answer_ms": 0.01,
+            "model_ms": 1.82,
+            "total_ms": 6.19
+          },
+          "mode": null,
+          "local_ms": 6.19
+        },
+        {
+          "sample": 3,
+          "status": "ok",
+          "timings": {
+            "preprocess_ms": 0.16,
+            "ner_ms": 1.12,
+            "intent_ms": 0.62,
+            "query_ms": 3.49,
+            "answer_ms": 0.01,
+            "model_ms": 1.74,
+            "total_ms": 5.57
+          },
+          "mode": null,
+          "local_ms": 5.57
+        },
+        {
+          "sample": 4,
+          "status": "ok",
+          "timings": {
+            "preprocess_ms": 0.17,
+            "ner_ms": 1.03,
+            "intent_ms": 0.66,
+            "query_ms": 3.3,
+            "answer_ms": 0.01,
+            "model_ms": 1.69,
+            "total_ms": 5.34
+          },
+          "mode": null,
+          "local_ms": 5.34
+        },
+        {
+          "sample": 5,
+          "status": "ok",
+          "timings": {
+            "preprocess_ms": 0.17,
+            "ner_ms": 1.73,
+            "intent_ms": 1.39,
+            "query_ms": 4.76,
+            "answer_ms": 0.01,
+            "model_ms": 3.12,
+            "total_ms": 8.28
+          },
+          "mode": null,
+          "local_ms": 8.28
+        }
+      ]
+    },
+    "B": {
+      "health": {
+        "mongo": true,
+        "qdrant": true,
+        "points": 11235,
+        "raw_docs": 11235,
+        "clean_docs": 11235,
+        "ollama": true,
+        "status": "degraded",
+        "embed_model": "qwen3-embedding:0.6b",
+        "llm_model": "deepseek-flash",
+        "llm_key_configured": false
+      },
+      "samples": [
+        {
+          "sample": 1,
+          "status": "api_error",
+          "timings": {
+            "preprocess_ms": 0.44,
+            "embed_ms": 2670.0,
+            "search_ms": 377.65,
+            "llm_ms": 0.23,
+            "total_ms": 3048.65
+          },
+          "mode": "none",
+          "local_ms": 3047.65
+        },
+        {
+          "sample": 2,
+          "status": "api_error",
+          "timings": {
+            "preprocess_ms": 0.53,
+            "embed_ms": 340.33,
+            "search_ms": 350.49,
+            "llm_ms": 0.13,
+            "total_ms": 691.7
+          },
+          "mode": "none",
+          "local_ms": 690.82
+        },
+        {
+          "sample": 3,
+          "status": "api_error",
+          "timings": {
+            "preprocess_ms": 0.43,
+            "embed_ms": 152.11,
+            "search_ms": 318.48,
+            "llm_ms": 0.12,
+            "total_ms": 471.31
+          },
+          "mode": "none",
+          "local_ms": 470.59
+        },
+        {
+          "sample": 4,
+          "status": "api_error",
+          "timings": {
+            "preprocess_ms": 0.43,
+            "embed_ms": 167.99,
+            "search_ms": 319.44,
+            "llm_ms": 0.14,
+            "total_ms": 488.24
+          },
+          "mode": "none",
+          "local_ms": 487.43
+        },
+        {
+          "sample": 5,
+          "status": "api_error",
+          "timings": {
+            "preprocess_ms": 0.47,
+            "embed_ms": 181.86,
+            "search_ms": 329.55,
+            "llm_ms": 0.11,
+            "total_ms": 512.19
+          },
+          "mode": "none",
+          "local_ms": 511.41
+        }
+      ]
+    }
+  },
+  "ollama_version": {
+    "version": "0.40.16"
+  },
+  "ollama_models": [
+    "qwen3-embedding:0.6b"
+  ]
+}

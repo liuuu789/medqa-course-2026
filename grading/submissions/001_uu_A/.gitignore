@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.pt
+*.tar.gz
+logs/*.log
+backup_repo/
+.vscode/
+
+/data/corpus/retention.sqlite3*

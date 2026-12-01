@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "answer": "高血压的症状：胸痛、出汗、头晕、心悸、水肿。[6]\n\n仅供参考，不能替代医生诊断与处方。",
+  "mode": "extractive",
+  "source_mode": "authoritative",
+  "confidence": 0.779,
+  "citations": 1,
+  "error": "ConnectError",
+  "redactions": 0,
+  "timings": {
+    "preprocess_ms": 3.18,
+    "embed_ms": 2616.44,
+    "search_ms": 22.74,
+    "llm_ms": 4536.17,
+    "total_ms": 7362.52
+  },
+  "evidence_count": 6,
+  "evidence_titles": [
+    "高血压",
+    "高血压",
+    "高血压"
+  ],
+  "injected": {
+    "case": "llm_down",
+    "llm_base_url": "http://127.0.0.1:9",
+    "ollama_url": "http://localhost:11434"
+  }
+}

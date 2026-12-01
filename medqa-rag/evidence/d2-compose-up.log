@@ -1,0 +1,46 @@
+﻿docker : time="2026-11-19T22:16:43+08:00" level=warning msg="volume \"medqa_b_rag_ollama_data\" already exists but was 
+not created by Docker Compose. Use `external: true` to use an existing volume"
+所在位置 行:15 字符: 2135
++ ... tch]::StartNew(); docker compose -p medqa_b up -d --wait 2>&1 | Tee-O ...
++                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (time="2026-11-1...xisting volume":String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+time="2026-11-19T22:16:43+08:00" level=warning msg="volume \"medqa_b_rag_qdrant_data\" already exists but was not creat
+ed by Docker Compose. Use `external: true` to use an existing volume"
+ Container medqa_b-mongo-1 Running 
+ Container medqa_b-qdrant-1 Running 
+ Container medqa_b-ollama-1 Running 
+ Container medqa_b-qdrant-1 Waiting 
+ Container medqa_b-ollama-1 Waiting 
+ Container medqa_b-mongo-1 Waiting 
+ Container medqa_b-ollama-1 Healthy 
+ Container medqa_b-mongo-1 Healthy 
+ Container medqa_b-ollama-init-1 Starting 
+ Container medqa_b-qdrant-1 Healthy 
+ Container medqa_b-ollama-init-1 Started 
+ Container medqa_b-ollama-init-1 Waiting 
+ Container medqa_b-ollama-init-1 Exited 
+ Container medqa_b-bootstrap-1 Starting 
+ Container medqa_b-bootstrap-1 Started 
+ Container medqa_b-bootstrap-1 Waiting 
+ Container medqa_b-bootstrap-1 Exited 
+ Container medqa_b-api-1 Starting 
+ Container medqa_b-api-1 Started 
+ Container medqa_b-backup-1 Starting 
+ Container medqa_b-backup-1 Started 
+ Container medqa_b-ollama-1 Waiting 
+ Container medqa_b-ollama-init-1 Waiting 
+ Container medqa_b-bootstrap-1 Waiting 
+ Container medqa_b-api-1 Waiting 
+ Container medqa_b-backup-1 Waiting 
+ Container medqa_b-mongo-1 Waiting 
+ Container medqa_b-qdrant-1 Waiting 
+ Container medqa_b-ollama-init-1 Exited 
+ Container medqa_b-bootstrap-1 Exited 
+ Container medqa_b-ollama-1 Healthy 
+ Container medqa_b-qdrant-1 Healthy 
+ Container medqa_b-mongo-1 Healthy 
+ Container medqa_b-backup-1 Healthy 
+ Container medqa_b-api-1 Healthy 
+exit=0 elapsed_s=222.2

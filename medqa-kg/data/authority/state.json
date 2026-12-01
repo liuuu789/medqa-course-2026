@@ -1,0 +1,1017 @@
+{
+  "scope": "authoritative",
+  "records": [
+    {
+      "source_id": "who-hypertension",
+      "doc_id": "9fd1c8f1df2d6df9a8df44add1cc3dee",
+      "name": "高血压",
+      "aliases": [],
+      "title": "高血压",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+      "source": "世界卫生组织（WHO）",
+      "publisher": "世界卫生组织（WHO）",
+      "published_at": "2025-09-25",
+      "retrieved_at": "2026-11-19T03:59:19.693425+00:00",
+      "source_hash": "a9a5678ace7635a5eeb06db9f7501e4fb049ae005332ca51fbf30090598dda4c",
+      "content_hash": "d5bfd76be44b357c2af082b09858f7bb1cf2a180a261b54d444ab2003fb09098",
+      "facts": {
+        "desc": {
+          "text": "血压持续偏高可损害重要器官，需通过规范测量了解情况。",
+          "values": [],
+          "anchors": [
+            "高血压",
+            "检查血压"
+          ]
+        },
+        "symptom": {
+          "text": "不少患者没有明显不适，不能仅凭症状排除。",
+          "values": [
+            "常无明显症状"
+          ],
+          "anchors": [
+            "感觉不到任何症状"
+          ]
+        },
+        "drug": {
+          "text": "资料列举依那普利、氯沙坦、氨氯地平和氢氯噻嗪等降压药；具体选择须由医生决定。",
+          "values": [
+            "依那普利",
+            "氯沙坦",
+            "氨氯地平",
+            "氢氯噻嗪"
+          ],
+          "anchors": [
+            "依那普利",
+            "氯沙坦",
+            "氨氯地平",
+            "氢氯噻嗪"
+          ]
+        },
+        "check": {
+          "text": "血压测量是识别高血压的重要检查，应由专业人员评估。",
+          "values": [
+            "血压测量"
+          ],
+          "anchors": [
+            "测量血压"
+          ]
+        },
+        "prevent": {
+          "text": "少盐、保持活动、管理体重和不吸烟有助于控制风险。",
+          "values": [
+            "减少盐摄入",
+            "规律活动",
+            "控制体重",
+            "不吸烟"
+          ],
+          "anchors": [
+            "低盐饮食",
+            "身体活动",
+            "戒烟"
+          ]
+        }
+      },
+      "review_status": "source_checked",
+      "reviewed_by": "assistant_source_alignment",
+      "clinical_review": "not_performed",
+      "license_reference": "https://www.who.int/about/policies/publishing/copyright"
+    },
+    {
+      "source_id": "who-diabetes",
+      "doc_id": "604cadbb1b3f1f54889e0788a2f67ecf",
+      "name": "2型糖尿病",
+      "aliases": [],
+      "title": "糖尿病",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/diabetes",
+      "source": "世界卫生组织（WHO）",
+      "publisher": "世界卫生组织（WHO）",
+      "published_at": "2024-11-14",
+      "retrieved_at": "2026-11-19T03:59:20.155202+00:00",
+      "source_hash": "79a1f60b36eceb92d05324be5045563f990775b20cd2a9415a6e2e850a54508f",
+      "content_hash": "d7bd7573ce3a33c39c0dd08f5db88ed62d1f1afe72fc323dc48f628de87ca3f2",
+      "facts": {
+        "desc": {
+          "text": "2型糖尿病与胰岛素利用异常及血糖升高有关，早期表现可能不明显。",
+          "values": [],
+          "anchors": [
+            "2型糖尿病",
+            "胰岛素"
+          ]
+        },
+        "symptom": {
+          "text": "可表现为口渴、排尿增多、视物模糊或疲倦，也可能较轻微。",
+          "values": [
+            "口渴",
+            "多尿",
+            "视力模糊",
+            "疲倦"
+          ],
+          "anchors": [
+            "感觉很渴",
+            "排尿",
+            "视力模糊",
+            "疲倦"
+          ]
+        },
+        "drug": {
+          "text": "部分患者需药物控制血糖；资料列举二甲双胍、磺酰脲类和SGLT-2抑制剂，不能据此自行选药。",
+          "values": [
+            "二甲双胍",
+            "磺酰脲类",
+            "SGLT-2抑制剂"
+          ],
+          "anchors": [
+            "二甲双胍",
+            "磺酰脲类",
+            "SGLT-2"
+          ]
+        },
+        "check": {
+          "text": "血糖检测可帮助尽早发现糖尿病。",
+          "values": [
+            "血糖检测"
+          ],
+          "anchors": [
+            "血糖测试"
+          ]
+        },
+        "prevent": {
+          "text": "保持健康体重、规律活动、改善饮食和不吸烟有助于预防或延缓2型糖尿病。",
+          "values": [
+            "健康体重",
+            "规律活动",
+            "健康饮食",
+            "不吸烟"
+          ],
+          "anchors": [
+            "健康的体重",
+            "健康饮食",
+            "不抽烟"
+          ]
+        }
+      },
+      "review_status": "source_checked",
+      "reviewed_by": "assistant_source_alignment",
+      "clinical_review": "not_performed",
+      "license_reference": "https://www.who.int/about/policies/publishing/copyright"
+    },
+    {
+      "source_id": "who-influenza",
+      "doc_id": "6a4e89dec808f708007c3e08b01603e7",
+      "name": "流行性感冒",
+      "aliases": [
+        "流感",
+        "季节性流感"
+      ],
+      "title": "季节性流感",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/influenza-(seasonal)",
+      "source": "世界卫生组织（WHO）",
+      "publisher": "世界卫生组织（WHO）",
+      "published_at": "2025-02-28",
+      "retrieved_at": "2026-11-19T03:59:20.551078+00:00",
+      "source_hash": "045577542322a5613a7d78c49d5ef91660f51476bada27e44e8419817b93b678",
+      "content_hash": "efce67deea82514045a08b25eebce22727d259ce3e03028d58bc8c8ee77b6dbf",
+      "facts": {
+        "desc": {
+          "text": "季节性流感是流感病毒导致的急性呼吸道感染，严重时需医疗评估。",
+          "values": [],
+          "anchors": [
+            "流感病毒",
+            "急性呼吸道感染"
+          ]
+        },
+        "symptom": {
+          "text": "可能出现突然发热、干咳、咽痛及肌肉关节疼痛等表现。",
+          "values": [
+            "发热",
+            "干咳",
+            "咽痛",
+            "肌肉关节疼痛"
+          ],
+          "anchors": [
+            "急性发热",
+            "干咳",
+            "咽痛"
+          ]
+        },
+        "check": {
+          "text": "确诊可采集呼吸道标本进行实验室检测，例如RT-PCR。",
+          "values": [
+            "呼吸道标本检测",
+            "RT-PCR"
+          ],
+          "anchors": [
+            "呼吸道标本",
+            "RT-PCR"
+          ]
+        },
+        "prevent": {
+          "text": "接种流感疫苗、勤洗手和咳嗽时遮掩口鼻有助于预防传播。",
+          "values": [
+            "流感疫苗接种",
+            "勤洗手",
+            "遮掩口鼻"
+          ],
+          "anchors": [
+            "接种疫苗",
+            "洗手",
+            "口鼻"
+          ]
+        }
+      },
+      "review_status": "source_checked",
+      "reviewed_by": "assistant_source_alignment",
+      "clinical_review": "not_performed",
+      "license_reference": "https://www.who.int/about/policies/publishing/copyright"
+    },
+    {
+      "source_id": "who-asthma",
+      "doc_id": "c9c4ae118ec147b17644938d037d47bd",
+      "name": "哮喘",
+      "aliases": [],
+      "title": "哮喘",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/asthma",
+      "source": "世界卫生组织（WHO）",
+      "publisher": "世界卫生组织（WHO）",
+      "published_at": "2026-04-28",
+      "retrieved_at": "2026-11-19T06:19:58.337683+00:00",
+      "source_hash": "16d23155432bb552ad65efecde78f68760ad4f380fc650f2d2f1f322e6426ad4",
+      "content_hash": "94ca6c4cf1e031d894c323977c1073e9dcfbfb909f3f5c96f0a57b30a9d05157",
+      "facts": {
+        "desc": {
+          "text": "哮喘是与气道炎症和收紧有关的慢性肺病，可出现反复症状。",
+          "values": [],
+          "anchors": [
+            "慢性肺病",
+            "气道周围炎症"
+          ]
+        },
+        "symptom": {
+          "text": "常见表现包括咳嗽、喘息、呼吸短促和胸闷，症状可时轻时重。",
+          "values": [
+            "咳嗽",
+            "喘息",
+            "呼吸短促",
+            "胸闷"
+          ],
+          "anchors": [
+            "咳嗽",
+            "喘息",
+            "呼吸短促",
+            "胸闷"
+          ]
+        },
+        "drug": {
+          "text": "资料列举沙丁胺醇、倍氯米松等吸入药物；具体治疗由专业人员评估。",
+          "values": [
+            "沙丁胺醇",
+            "倍氯米松"
+          ],
+          "anchors": [
+            "沙丁胺醇",
+            "倍氯米松",
+            "吸入剂"
+          ]
+        },
+        "prevent": {
+          "text": "减少烟草烟雾及空气污染暴露、避免诱发因素有助于管理风险。",
+          "values": [
+            "减少烟草烟雾",
+            "减少空气污染",
+            "避免诱发因素"
+          ],
+          "anchors": [
+            "烟草烟雾",
+            "空气污染",
+            "诱发因素"
+          ]
+        }
+      },
+      "review_status": "source_checked",
+      "reviewed_by": "assistant_source_alignment",
+      "clinical_review": "not_performed",
+      "license_reference": "https://www.who.int/about/policies/publishing/copyright"
+    },
+    {
+      "source_id": "who-migraine",
+      "doc_id": "bec51cdca41dcdbe913fe5321301a756",
+      "name": "偏头痛",
+      "aliases": [],
+      "title": "偏头痛和其他头痛疾病",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/headache-disorders",
+      "source": "世界卫生组织（WHO）",
+      "publisher": "世界卫生组织（WHO）",
+      "published_at": "2025-10-24",
+      "retrieved_at": "2026-11-19T10:33:48.220069+00:00",
+      "source_hash": "d182ebadb7fa5318aaa6226de2fe70754746599992cd75caa0f4be202642ae77",
+      "content_hash": "18a3a712f98a87cd2b27ee60774e980336ea2a2dc680fc957c694cd1cfa4590f",
+      "facts": {
+        "desc": {
+          "text": "偏头痛是一种原发性头痛疾病，典型表现为反复发作、通常持续4-72小时的中重度头痛，常伴恶心、呕吐和/或畏光、恐声；确切原因尚不清楚，酒精、睡眠中断和某些食物可能诱发。",
+          "values": [],
+          "anchors": [
+            "原发性头痛疾病",
+            "确切原因目前尚不清楚"
+          ]
+        },
+        "symptom": {
+          "text": "典型症状为中度或重度头痛，多集中在一侧或眼后，活动后加重，常伴恶心、呕吐、畏光和恐声。",
+          "values": [
+            "中重度头痛",
+            "恶心",
+            "呕吐",
+            "畏光",
+            "恐声"
+          ],
+          "anchors": [
+            "恶心，呕吐和/或畏光和恐声",
+            "中度或重度疼痛",
+            "对光和声音敏感"
+          ]
+        },
+        "drug": {
+          "text": "资料列出镇痛药、止吐药、特定抗偏头痛药物和预防药物等类别，并提到舒马曲坦等治疗偏头痛的药物；具体用药须由医生评估。",
+          "values": [
+            "镇痛药",
+            "止吐药",
+            "抗偏头痛药物",
+            "预防药物",
+            "舒马曲坦"
+          ],
+          "anchors": [
+            "镇痛药",
+            "止吐药",
+            "特定抗偏头痛药物",
+            "预防药物",
+            "舒马曲坦"
+          ]
+        },
+        "prevent": {
+          "text": "限制或消除饮酒、规律睡眠和锻炼、健康饮食、保持水分，并用头痛日历记录触发因素，有助于减少发作。",
+          "values": [
+            "限制饮酒",
+            "规律睡眠",
+            "规律锻炼",
+            "健康饮食",
+            "保持水分",
+            "头痛日历"
+          ],
+          "anchors": [
+            "限制或消除饮酒",
+            "规律睡眠和锻炼",
+            "保持水分",
+            "头痛日历"
+          ]
+        }
+      },
+      "review_status": "source_checked",
+      "reviewed_by": "assistant_source_alignment",
+      "clinical_review": "not_performed",
+      "license_reference": "https://www.who.int/about/policies/publishing/copyright"
+    },
+    {
+      "source_id": "who-epilepsy",
+      "doc_id": "72223d681672c9e770f1af31d96bb170",
+      "name": "癫痫",
+      "aliases": [
+        "癫痫症"
+      ],
+      "title": "癫痫",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/epilepsy",
+      "source": "世界卫生组织（WHO）",
+      "publisher": "世界卫生组织（WHO）",
+      "published_at": "2024-02-07",
+      "retrieved_at": "2026-11-19T10:47:28.279547+00:00",
+      "source_hash": "4712f2327760af56f85d4a4f2d74c6ff680bcf9a7535e13c7319e0ff6897071c",
+      "content_hash": "425898a965cbb3150d640c8f2a8b9dbc186e599dc3e9a223cfe7db25a0c71399",
+      "facts": {
+        "desc": {
+          "text": "癫痫是影响所有年龄人群的脑部慢性非传染性疾病，特点是反复发作。",
+          "values": [],
+          "anchors": [
+            "脑部慢性非传染性疾病",
+            "反复发作"
+          ]
+        },
+        "symptom": {
+          "text": "发作表现取决于脑内异常放电部位，可出现短暂意识或知觉丧失，以及运动、感觉、情绪或认知功能紊乱，有时伴尿便失禁。",
+          "values": [
+            "意识丧失",
+            "抽搐",
+            "尿便失禁"
+          ],
+          "anchors": [
+            "意识或知觉丧失",
+            "运动",
+            "认知功能",
+            "尿便失禁"
+          ]
+        },
+        "drug": {
+          "text": "高达70%的癫痫患者可通过恰当使用抗癫痫药物实现零发作；对药物反应欠佳者可考虑手术。具体用药须由医生评估。",
+          "values": [
+            "抗癫痫药物"
+          ],
+          "anchors": [
+            "抗癫痫药物",
+            "手术"
+          ]
+        },
+        "prevent": {
+          "text": "约25%的癫痫病例可能得到预防：防止头部受伤、做好围产期保健、对发热患儿降温、降低心血管风险因素等。",
+          "values": [
+            "防止头部受伤",
+            "围产期保健",
+            "控制发热",
+            "降低心血管风险"
+          ],
+          "anchors": [
+            "防止头部受伤",
+            "围产期保健",
+            "发热",
+            "心血管风险因素"
+          ]
+        }
+      },
+      "review_status": "source_checked",
+      "reviewed_by": "assistant_source_alignment",
+      "clinical_review": "not_performed",
+      "license_reference": "https://www.who.int/about/policies/publishing/copyright"
+    },
+    {
+      "source_id": "who-diarrhoea",
+      "doc_id": "6dd1be9210e1e76eb708fdf6eb365cbe",
+      "name": "腹泻病",
+      "aliases": [
+        "腹泻",
+        "急性腹泻"
+      ],
+      "title": "腹泻病",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/diarrhoeal-disease",
+      "source": "世界卫生组织（WHO）",
+      "publisher": "世界卫生组织（WHO）",
+      "published_at": "2024-03-07",
+      "retrieved_at": "2026-11-20T06:26:21.181490+00:00",
+      "source_hash": "47b74b399a8ec533b9120eebf78b3096bed09a007255efe4ba684bc8ecd90016",
+      "content_hash": "388687b6ba936cabd85db27caaf284f2431474e6d531f9709c2c8860985d6a4e",
+      "facts": {
+        "desc": {
+          "text": "腹泻病是全球儿童发病和死亡的主要原因之一，多由被污染的食物和水源造成，可导致脱水和电解质流失。",
+          "values": [],
+          "anchors": [
+            "腹泻病是全球儿童发病和死亡的一个主要原因",
+            "脱水和缺盐"
+          ]
+        },
+        "symptom": {
+          "text": "指每天排泻3次以上稀便或水样大便，或排便频率高于个人正常频率；严重时可出现脱水。",
+          "values": [
+            "水样大便",
+            "排便频率增加",
+            "脱水"
+          ],
+          "anchors": [
+            "每天排泻3次以上稀便或水样大便",
+            "排便频率高于个人正常频率",
+            "脱水"
+          ]
+        },
+        "drug": {
+          "text": "治疗以口服补液盐补液为主，补锌可将腹泻持续时间减少25%，严重脱水时需静脉输液。",
+          "values": [
+            "口服补液盐",
+            "锌片"
+          ],
+          "anchors": [
+            "口服补液盐",
+            "锌片",
+            "补锌"
+          ]
+        },
+        "prevent": {
+          "text": "获得安全饮水、使用改良卫生设施、用肥皂洗手和接种轮状病毒疫苗可降低患病风险。",
+          "values": [
+            "安全饮水",
+            "改良卫生设施",
+            "用肥皂洗手",
+            "轮状病毒疫苗"
+          ],
+          "anchors": [
+            "获得安全饮水",
+            "使用经过改良的卫生设施",
+            "用肥皂洗手",
+            "接种轮状病毒疫苗"
+          ]
+        }
+      },
+      "review_status": "source_checked",
+      "reviewed_by": "assistant_source_alignment",
+      "clinical_review": "not_performed",
+      "license_reference": "https://www.who.int/about/policies/publishing/copyright"
+    },
+    {
+      "source_id": "who-tuberculosis",
+      "doc_id": "05f8a78abaf3cfa29ad7956736e280ad",
+      "name": "结核病",
+      "aliases": [
+        "肺结核",
+        "结核"
+      ],
+      "title": "结核病",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/tuberculosis",
+      "source": "世界卫生组织（WHO）",
+      "publisher": "世界卫生组织（WHO）",
+      "published_at": "2026-03-24",
+      "retrieved_at": "2026-11-20T06:26:22.139035+00:00",
+      "source_hash": "4aef3f28f8d2c850a0f59339d9ccefbc3aff97fbb9601370809c05b4e76f3dac",
+      "content_hash": "50c4c4cb9e29e4fde373ac990c3ae9c98b2e50d86332823dcc23b671fff4f6eb",
+      "facts": {
+        "desc": {
+          "text": "结核病是由细菌引起的传染病，大多影响肺部，可通过患者咳嗽、打喷嚏或吐痰时的空气传播，可防可治。",
+          "values": [],
+          "anchors": [
+            "由细菌引起的传染病",
+            "通过空气传播",
+            "可以预防和治愈"
+          ]
+        },
+        "symptom": {
+          "text": "常见症状有长期咳嗽（有时带血）、胸痛、虚弱无力、疲劳、体重减轻、发热和盗汗。",
+          "values": [
+            "长期咳嗽",
+            "胸痛",
+            "虚弱无力",
+            "体重减轻",
+            "发热",
+            "盗汗"
+          ],
+          "anchors": [
+            "长期咳嗽（有时带血）",
+            "胸痛",
+            "虚弱无力",
+            "体重减轻",
+            "盗汗"
+          ]
+        },
+        "drug": {
+          "text": "最常用的一线抗结核抗生素为利福平、异烟肼、吡嗪酰胺和乙胺丁醇，需连续服药4-6个月。",
+          "values": [
+            "利福平",
+            "异烟肼",
+            "吡嗪酰胺",
+            "乙胺丁醇"
+          ],
+          "anchors": [
+            "利福平",
+            "异烟肼",
+            "吡嗪酰胺",
+            "乙胺丁醇"
+          ]
+        },
+        "check": {
+          "text": "世卫组织建议以快速诊断检测作为初始检测，包括生物标志物检测和分子检测。",
+          "values": [
+            "快速诊断检测",
+            "分子检测"
+          ],
+          "anchors": [
+            "快速诊断检测工具",
+            "分子检测"
+          ]
+        },
+        "prevent": {
+          "text": "为婴幼儿接种卡介苗，咳嗽时佩戴口罩并遮住口鼻，保持良好通风，可减少传播。",
+          "values": [
+            "卡介苗",
+            "佩戴口罩",
+            "遮住口鼻",
+            "良好通风"
+          ],
+          "anchors": [
+            "卡介苗",
+            "佩戴口罩",
+            "遮住口鼻",
+            "良好通风"
+          ]
+        }
+      },
+      "review_status": "source_checked",
+      "reviewed_by": "assistant_source_alignment",
+      "clinical_review": "not_performed",
+      "license_reference": "https://www.who.int/about/policies/publishing/copyright"
+    },
+    {
+      "source_id": "who-hepatitis-b",
+      "doc_id": "a31f40381022353662950af784c2c52f",
+      "name": "乙型肝炎",
+      "aliases": [
+        "乙肝",
+        "慢性乙型肝炎"
+      ],
+      "title": "乙型肝炎",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hepatitis-b",
+      "source": "世界卫生组织（WHO）",
+      "publisher": "世界卫生组织（WHO）",
+      "published_at": "2026-07-28",
+      "retrieved_at": "2026-11-20T06:26:25.304291+00:00",
+      "source_hash": "6d1ea65344a5e7b825a82aca3706f5a16aca4eafba9e4c783c51e4a9e51e069b",
+      "content_hash": "35d931f8fd1db580d5410af9328d6926e18eafe525297c6c6624899fd2b4029b",
+      "facts": {
+        "desc": {
+          "text": "乙肝由乙肝病毒导致的肝脏感染，可为急性或慢性；慢性感染显著增加肝硬化和肝癌风险。",
+          "values": [],
+          "anchors": [
+            "乙肝是由乙肝病毒导致的肝脏感染",
+            "感染可以是急性（短期且严重）或慢性（长期）",
+            "肝硬化和肝癌"
+          ]
+        },
+        "symptom": {
+          "text": "多数新感染者没有症状；出现急性症状时可表现为皮肤和眼睛发黄（黄疸）、尿色深、非常疲倦、恶心、呕吐和腹痛。",
+          "values": [
+            "黄疸",
+            "尿色深",
+            "疲倦",
+            "恶心",
+            "呕吐",
+            "腹痛"
+          ],
+          "anchors": [
+            "皮肤和眼睛发黄（黄疸）",
+            "尿色深",
+            "感到非常疲倦",
+            "恶心",
+            "呕吐",
+            "腹痛"
+          ]
+        },
+        "drug": {
+          "text": "慢性乙肝可口服替诺福韦或恩替卡韦等抗病毒药物治疗，多数需长期服药。",
+          "values": [
+            "替诺福韦",
+            "恩替卡韦"
+          ],
+          "anchors": [
+            "替诺福韦",
+            "恩替卡韦"
+          ]
+        },
+        "check": {
+          "text": "必须通过实验室血液检测确诊，并可用超声和弹性成像评估肝脏纤维化程度。",
+          "values": [
+            "血液检测",
+            "超声",
+            "弹性成像"
+          ],
+          "anchors": [
+            "血液检测方法",
+            "超声",
+            "弹性成像"
+          ]
+        },
+        "prevent": {
+          "text": "接种乙肝疫苗是最主要的预防手段；安全性行为、不共用针具和彻底洗手可降低传播风险。",
+          "values": [
+            "乙肝疫苗",
+            "安全性行为",
+            "不共用针具",
+            "彻底洗手"
+          ],
+          "anchors": [
+            "乙肝可以通过疫苗预防",
+            "使用避孕套进行安全性行为",
+            "避免共用针头",
+            "用肥皂和水彻底洗手"
+          ]
+        }
+      },
+      "review_status": "source_checked",
+      "reviewed_by": "assistant_source_alignment",
+      "clinical_review": "not_performed",
+      "license_reference": "https://www.who.int/about/policies/publishing/copyright"
+    },
+    {
+      "source_id": "who-copd",
+      "doc_id": "2cc42fb78803b49c9f65f2c4752f9838",
+      "name": "慢性阻塞性肺病",
+      "aliases": [
+        "慢阻肺",
+        "COPD"
+      ],
+      "title": "慢性阻塞性肺病",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+      "source": "世界卫生组织（WHO）",
+      "publisher": "世界卫生组织（WHO）",
+      "published_at": "2026-06-10",
+      "retrieved_at": "2026-11-20T06:26:26.606912+00:00",
+      "source_hash": "f5d188a7e51ce276af181c1a943282604b15689523161fcd479f2187c7867982",
+      "content_hash": "6087cc9782914195e5b5aa742bb89c1a6d2246140af9edd101ddd25a43164b4c",
+      "facts": {
+        "desc": {
+          "text": "慢性阻塞性肺病是常见肺部疾病，会导致气流受限和呼吸问题，吸烟和空气污染是最常见原因。",
+          "values": [],
+          "anchors": [
+            "会导致气流受限和呼吸问题",
+            "吸烟和空气污染"
+          ]
+        },
+        "symptom": {
+          "text": "最常见症状是呼吸困难、慢性咳嗽（有时伴有痰）和感到疲倦，症状可急性加重。",
+          "values": [
+            "呼吸困难",
+            "慢性咳嗽",
+            "咳痰",
+            "疲倦",
+            "喘息"
+          ],
+          "anchors": [
+            "最常见的症状是呼吸困难",
+            "慢性咳嗽（有时伴有痰）",
+            "感到疲倦",
+            "喘息"
+          ]
+        },
+        "drug": {
+          "text": "吸入性支气管扩张剂是最重要的治疗药物，沙丁胺醇等短效制剂用于发作期，必要时联合吸入性皮质激素。",
+          "values": [
+            "支气管扩张剂",
+            "沙丁胺醇",
+            "吸入性皮质激素"
+          ],
+          "anchors": [
+            "吸入性支气管扩张剂",
+            "沙丁胺醇吸入剂",
+            "吸入性皮质激素"
+          ]
+        },
+        "check": {
+          "text": "有典型症状者应通过肺活量测定法证实诊断。",
+          "values": [
+            "肺活量测定法"
+          ],
+          "anchors": [
+            "肺活量测定法"
+          ]
+        },
+        "prevent": {
+          "text": "戒烟、避免二手烟和空气污染、每年接种流感疫苗和肺炎疫苗可减少急性加重。",
+          "values": [
+            "戒烟",
+            "避免空气污染",
+            "接种流感疫苗",
+            "接种肺炎疫苗"
+          ],
+          "anchors": [
+            "戒除吸烟或电子烟",
+            "避免二手烟雾",
+            "每年接种流感疫苗",
+            "接种肺炎疫苗"
+          ]
+        }
+      },
+      "review_status": "source_checked",
+      "reviewed_by": "assistant_source_alignment",
+      "clinical_review": "not_performed",
+      "license_reference": "https://www.who.int/about/policies/publishing/copyright"
+    },
+    {
+      "source_id": "who-depression",
+      "doc_id": "99106f0375b453f931efe858bac06826",
+      "name": "抑郁症",
+      "aliases": [
+        "抑郁障碍",
+        "抑郁"
+      ],
+      "title": "抑郁障碍（抑郁症）",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/depression",
+      "source": "世界卫生组织（WHO）",
+      "publisher": "世界卫生组织（WHO）",
+      "published_at": "2026-09-11",
+      "retrieved_at": "2026-11-20T06:26:27.887543+00:00",
+      "source_hash": "b927ce76d84f2d6cf58be2c69311cbfad79e9cbe176b027f330dfc7c9673b740",
+      "content_hash": "cb643fd8481d33b9ca2f9d6fc62860c3b4ae0714aee8c99ecfbedf021f0f23f5",
+      "facts": {
+        "desc": {
+          "text": "抑郁症是常见的精神障碍，涉及长时间情绪低落或失去快乐或对活动的兴趣，可影响生活的方方面面。",
+          "values": [],
+          "anchors": [
+            "常见的精神障碍",
+            "长时间情绪低落或失去快乐或对活动的兴趣"
+          ]
+        },
+        "symptom": {
+          "text": "核心表现为情绪低落和兴趣减退，还可出现注意力不集中、睡眠紊乱、食欲或体重变化、疲倦及自杀想法，持续至少两周。",
+          "values": [
+            "情绪低落",
+            "兴趣减退",
+            "注意力不集中",
+            "睡眠紊乱",
+            "食欲改变",
+            "自杀想法"
+          ],
+          "anchors": [
+            "感到悲伤、烦躁、空虚",
+            "失去乐趣或对活动的兴趣",
+            "注意力不集中",
+            "睡眠紊乱",
+            "食欲或体重变化",
+            "有死亡或自杀的想法"
+          ]
+        },
+        "drug": {
+          "text": "心理治疗是首选；中重度抑郁可与抗抑郁药物联合，SSRI 类如氟西汀为常用药物。",
+          "values": [
+            "氟西汀",
+            "抗抑郁药物"
+          ],
+          "anchors": [
+            "选择性5-羟色胺再摄取抑制剂（SSRI），如氟西汀",
+            "抗抑郁药物"
+          ]
+        },
+        "prevent": {
+          "text": "学校预防规划、对行为问题儿童父母的干预以及老年人体育运动规划可减少抑郁发生。",
+          "values": [
+            "学校预防规划",
+            "父母干预",
+            "体育运动"
+          ],
+          "anchors": [
+            "在学校开展规划",
+            "针对有行为问题儿童的父母采取干预措施",
+            "开展老年人体育运动规划"
+          ]
+        }
+      },
+      "review_status": "source_checked",
+      "reviewed_by": "assistant_source_alignment",
+      "clinical_review": "not_performed",
+      "license_reference": "https://www.who.int/about/policies/publishing/copyright"
+    },
+    {
+      "source_id": "who-malaria",
+      "doc_id": "0786c451c870aa9374be29045fe7528f",
+      "name": "疟疾",
+      "aliases": [],
+      "title": "疟疾",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/malaria",
+      "source": "世界卫生组织（WHO）",
+      "publisher": "世界卫生组织（WHO）",
+      "published_at": "2025-12-04",
+      "retrieved_at": "2026-11-20T06:26:28.795031+00:00",
+      "source_hash": "2c9b34e3e03f82b1da75e4104cfbeafa6d1a5dd64af47e6b558dbfd52b7504f0",
+      "content_hash": "263dcc2d25409a546ca13ab80cd0eb741a9db0421fb7594db19c787aceae1be5",
+      "facts": {
+        "desc": {
+          "text": "疟疾通过受感染的雌性按蚊叮咬传播，可危及生命，可防可治。",
+          "values": [],
+          "anchors": [
+            "通过某些类型的蚊子传播给人类的疾病",
+            "疟疾可防可治"
+          ]
+        },
+        "symptom": {
+          "text": "早期最常见症状为发热、头痛和寒战；重症可出现意识障碍、多次抽搐、呼吸困难和黄疸。",
+          "values": [
+            "发热",
+            "头痛",
+            "寒战",
+            "意识障碍",
+            "抽搐",
+            "呼吸困难"
+          ],
+          "anchors": [
+            "最常见的早期症状是发热、头痛和寒战",
+            "意识障碍",
+            "多次抽搐",
+            "呼吸困难"
+          ]
+        },
+        "drug": {
+          "text": "青蒿素为基础的联合治疗是恶性疟最有效的方法；氯喹用于敏感的间日疟，伯氨喹用于防止复发。",
+          "values": [
+            "青蒿素",
+            "氯喹",
+            "伯氨喹"
+          ],
+          "anchors": [
+            "青蒿素为基础的联合治疗药物",
+            "氯喹",
+            "伯氨喹"
+          ]
+        },
+        "check": {
+          "text": "世卫组织建议通过显微镜或快速诊断检测确认所有疑似疟疾病例。",
+          "values": [
+            "显微镜检查",
+            "快速诊断检测"
+          ],
+          "anchors": [
+            "通过显微镜或快速诊断检测"
+          ]
+        },
+        "prevent": {
+          "text": "使用药浸蚊帐、室内滞留喷洒、驱蚊剂和接种疟疾疫苗可减少感染。",
+          "values": [
+            "药浸蚊帐",
+            "室内滞留喷洒",
+            "驱蚊剂",
+            "疟疾疫苗"
+          ],
+          "anchors": [
+            "药浸蚊帐",
+            "室内滞留喷洒",
+            "驱蚊剂(含避蚊胺、驱蚊酯或埃卡瑞丁)",
+            "RTS,S/AS01疟疾疫苗"
+          ]
+        }
+      },
+      "review_status": "source_checked",
+      "reviewed_by": "assistant_source_alignment",
+      "clinical_review": "not_performed",
+      "license_reference": "https://www.who.int/about/policies/publishing/copyright"
+    },
+    {
+      "source_id": "cdc-tuberculosis",
+      "doc_id": "5babb2507905c56ca5572adeba9b82b1",
+      "name": "结核病",
+      "aliases": [
+        "肺结核",
+        "痨病"
+      ],
+      "title": "结核病防治核心信息及知识要点",
+      "url": "https://www.chinacdc.cn/jkkp/crb/ycr/202409/t20240925_300847.html",
+      "source": "中国疾病预防控制中心（中国疾控中心）",
+      "publisher": "中国疾病预防控制中心（中国疾控中心）",
+      "published_at": "2024-09-25",
+      "retrieved_at": "2026-11-20T06:52:34.290207+00:00",
+      "source_hash": "f752c706fb21c59b1dce81f4bb16488bd861de6e1d7f1f96240a6b5d3441c9b6",
+      "content_hash": "6251ef3c3fb4499bd72e8101a9ec5c9b4dec895390fa42bdaca21d8c093c3d5c",
+      "facts": {
+        "desc": {
+          "text": "结核病又叫“痨病”，由结核杆菌引起，主要侵害人体肺部，发生肺结核，是长期严重危害公众健康的慢性传染病。",
+          "values": [],
+          "anchors": [
+            "结核病又叫“痨病”",
+            "由结核杆菌引起，主要侵害人体肺部"
+          ]
+        },
+        "symptom": {
+          "text": "肺结核常见症状为咳嗽、咳痰持续两周以上，可伴痰中带血、低烧、夜间出汗、午后发热、胸痛、疲乏无力、体重减轻和呼吸困难。",
+          "values": [
+            "咳嗽",
+            "咳痰",
+            "痰中带血",
+            "低烧",
+            "夜间出汗",
+            "午后发热",
+            "胸痛",
+            "疲乏无力",
+            "体重减轻",
+            "呼吸困难"
+          ],
+          "anchors": [
+            "肺结核的常见症状是咳嗽、咳痰",
+            "痰中带血",
+            "低烧",
+            "夜间出汗",
+            "午后发热",
+            "胸痛",
+            "疲乏无力",
+            "体重减轻",
+            "呼吸困难"
+          ]
+        },
+        "prevent": {
+          "text": "不随地吐痰，咳嗽、打喷嚏时遮掩口鼻并佩戴口罩，居家治疗者尽量分室居住、保持居室通风，可减少结核病传播。",
+          "values": [
+            "不随地吐痰",
+            "遮掩口鼻",
+            "佩戴口罩",
+            "分室居住",
+            "居室通风"
+          ],
+          "anchors": [
+            "不随地吐痰，咳嗽、打喷嚏时掩口鼻，戴口罩可以减少肺结核的传播",
+            "遮掩口鼻",
+            "佩戴口罩",
+            "分室居住",
+            "保持居室通风"
+          ]
+        }
+      },
+      "review_status": "source_checked",
+      "reviewed_by": "assistant_source_alignment",
+      "clinical_review": "not_performed",
+      "license_reference": "https://www.chinacdc.cn/jkkp/crb/ycr/202409/t20240925_300847.html"
+    }
+  ],
+  "last_sync": {
+    "documents": 13,
+    "chunks": 57,
+    "relations_before": 238,
+    "relations_after": 238,
+    "relation_delta": 0,
+    "elapsed_ms": 655.12
+  }
+}

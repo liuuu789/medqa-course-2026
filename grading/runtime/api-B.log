@@ -1,0 +1,358 @@
+INFO:     Started server process [5408]
+INFO:     Waiting for application startup.
+2026-11-19 11:09:39,959 INFO apscheduler.scheduler Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-11-19 11:09:39,960 INFO apscheduler.scheduler Added job "lifespan.<locals>.<lambda>" to job store "default"
+2026-11-19 11:09:39,960 INFO apscheduler.scheduler Scheduler started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:45608 - "GET /admin/kb/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45609 - "GET /demo/cases HTTP/1.1" 200 OK
+2026-11-19 11:10:03,040 INFO rag_pipeline question_length=10 entity_count=1 redactions=0
+2026-11-19 11:10:04,173 INFO httpx HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:45604 - "GET /health HTTP/1.1" 200 OK
+2026-11-19 11:10:04,197 INFO rag_pipeline question_length=9 entity_count=1 redactions=0
+INFO:     127.0.0.1:54169 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 11:10:04,201 INFO rag_pipeline question_length=6 entity_count=0 redactions=0
+INFO:     127.0.0.1:54170 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 11:10:04,228 INFO rag_pipeline question_length=9 entity_count=0 redactions=0
+INFO:     127.0.0.1:54171 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 11:10:06,518 INFO httpx HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-11-19 11:10:06,982 WARNING rag_generate llm failed: RuntimeError
+2026-11-19 11:10:06,983 INFO rag_pipeline status=api_error mode=extractive best=0.842
+INFO:     127.0.0.1:54157 - "POST /ask HTTP/1.1" 200 OK
+INFO:     Started server process [47800]
+INFO:     Waiting for application startup.
+2026-11-19 11:16:15,618 INFO apscheduler.scheduler Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-11-19 11:16:15,619 INFO apscheduler.scheduler Added job "lifespan.<locals>.<lambda>" to job store "default"
+2026-11-19 11:16:15,619 INFO apscheduler.scheduler Scheduler started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     Started server process [16572]
+INFO:     Waiting for application startup.
+2026-11-19 11:28:20,872 INFO apscheduler.scheduler Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-11-19 11:28:20,873 INFO apscheduler.scheduler Added job "lifespan.<locals>.<lambda>" to job store "default"
+2026-11-19 11:28:20,874 INFO apscheduler.scheduler Scheduler started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+2026-11-19 11:35:02,463 INFO httpx HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:14455 - "GET /health HTTP/1.1" 200 OK
+2026-11-19 11:35:02,491 INFO rag_pipeline question_length=10 entity_count=1 redactions=0
+2026-11-19 11:35:05,161 INFO httpx HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-11-19 11:35:05,539 WARNING rag_generate llm failed: RuntimeError
+2026-11-19 11:35:05,539 INFO rag_pipeline status=api_error mode=none best=0.842
+INFO:     127.0.0.1:55945 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 11:35:05,567 INFO rag_pipeline question_length=10 entity_count=1 redactions=0
+2026-11-19 11:35:05,907 INFO httpx HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-11-19 11:35:06,259 WARNING rag_generate llm failed: RuntimeError
+2026-11-19 11:35:06,259 INFO rag_pipeline status=api_error mode=none best=0.842
+INFO:     127.0.0.1:13985 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 11:35:06,277 INFO rag_pipeline question_length=10 entity_count=1 redactions=0
+2026-11-19 11:35:06,430 INFO httpx HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-11-19 11:35:06,749 WARNING rag_generate llm failed: RuntimeError
+2026-11-19 11:35:06,749 INFO rag_pipeline status=api_error mode=none best=0.842
+INFO:     127.0.0.1:32097 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 11:35:06,761 INFO rag_pipeline question_length=10 entity_count=1 redactions=0
+2026-11-19 11:35:06,929 INFO httpx HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-11-19 11:35:07,249 WARNING rag_generate llm failed: RuntimeError
+2026-11-19 11:35:07,249 INFO rag_pipeline status=api_error mode=none best=0.842
+INFO:     127.0.0.1:32104 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 11:35:07,276 INFO rag_pipeline question_length=10 entity_count=1 redactions=0
+2026-11-19 11:35:07,458 INFO httpx HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-11-19 11:35:07,788 WARNING rag_generate llm failed: RuntimeError
+2026-11-19 11:35:07,788 INFO rag_pipeline status=api_error mode=none best=0.842
+INFO:     127.0.0.1:32111 - "POST /ask HTTP/1.1" 200 OK
+D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-rag\rag\store.py:42: UserWarning: Payload indexes have no effect in the local Qdrant, except text indexes with `scoring`, which enable text queries. Please use server Qdrant if you need payload indexes.
+  client.create_payload_index(COLLECTION, "entities", qm.PayloadSchemaType.KEYWORD)
+INFO:     127.0.0.1:32118 - "POST /admin/init HTTP/1.1" 200 OK
+INFO:     Started server process [31840]
+INFO:     Waiting for application startup.
+2026-11-19 14:11:37,432 INFO apscheduler.scheduler Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-11-19 14:11:37,459 INFO apscheduler.scheduler Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-11-19 14:11:37,477 INFO apscheduler.scheduler Added job "lifespan.<locals>.<lambda>" to job store "default"
+2026-11-19 14:11:37,477 INFO apscheduler.scheduler Added job "lifespan.<locals>.<lambda>" to job store "default"
+2026-11-19 14:11:37,477 INFO apscheduler.scheduler Scheduler started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+2026-11-19 14:11:37,766 INFO httpx HTTP Request: GET http://127.0.0.1:6333/collections/med_authority_v1/exists "HTTP/1.1 200 OK"
+2026-11-19 14:11:37,798 INFO httpx HTTP Request: GET http://127.0.0.1:6333/collections/med_authority_v1 "HTTP/1.1 200 OK"
+2026-11-19 14:11:37,836 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points "HTTP/1.1 200 OK"
+2026-11-19 14:11:37,861 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:11:37,893 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:11:37,935 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:11:37,948 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:11:37,986 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:11:38,015 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:11:38,031 INFO httpx HTTP Request: GET http://127.0.0.1:6333 "HTTP/1.1 200 OK"
+2026-11-19 14:11:38,048 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:11:38,059 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:11:38,071 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:11:38,083 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:11:38,098 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:11:38,111 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:11:38,125 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:11:38,140 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:11:38,151 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:11:38,186 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:11:38,201 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:11:38,240 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:11:38,263 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:11:38,280 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:11:38,301 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:11:38,318 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/count "HTTP/1.1 200 OK"
+2026-11-19 14:11:38,332 INFO kb_sync sync scanned=0 added=0 skipped=0 failed=0 elapsed_ms=852.29
+2026-11-19 14:12:31,147 INFO httpx HTTP Request: GET http://127.0.0.1:6333/collections/med_authority_v1/exists "HTTP/1.1 200 OK"
+2026-11-19 14:12:31,161 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/count "HTTP/1.1 200 OK"
+2026-11-19 14:12:31,197 INFO httpx HTTP Request: GET http://127.0.0.1:6333/collections/med_docs/exists "HTTP/1.1 200 OK"
+2026-11-19 14:12:31,234 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_docs/points/count "HTTP/1.1 200 OK"
+2026-11-19 14:12:31,916 INFO httpx HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:51641 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51663 - "GET /admin/sources HTTP/1.1" 200 OK
+2026-11-19 14:12:31,961 INFO rag_pipeline question_length=8 entity_count=1 redactions=0
+2026-11-19 14:12:32,859 INFO httpx HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-11-19 14:12:32,885 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/query "HTTP/1.1 200 OK"
+2026-11-19 14:12:34,320 INFO httpx HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-19 14:12:35,426 INFO rag_pipeline status=ok mode=llm best=0.784
+INFO:     127.0.0.1:51664 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:12:35,430 INFO rag_pipeline question_length=7 entity_count=1 redactions=0
+2026-11-19 14:12:35,590 INFO httpx HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-11-19 14:12:35,608 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/query "HTTP/1.1 200 OK"
+2026-11-19 14:12:36,974 INFO httpx HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-19 14:12:38,158 WARNING rag_generate llm attempt 1 failed: citation_incomplete
+2026-11-19 14:12:38,934 INFO httpx HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-19 14:12:39,495 INFO rag_pipeline status=ok mode=llm best=0.784
+INFO:     127.0.0.1:20714 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:12:39,524 INFO rag_pipeline question_length=6 entity_count=0 redactions=0
+INFO:     127.0.0.1:7343 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:12:39,539 INFO rag_pipeline question_length=9 entity_count=1 redactions=0
+INFO:     127.0.0.1:7344 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:12:39,556 INFO rag_pipeline question_length=9 entity_count=0 redactions=0
+INFO:     127.0.0.1:7345 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:12:39,570 INFO rag_pipeline question_length=7 entity_count=0 redactions=0
+2026-11-19 14:12:39,754 INFO httpx HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-11-19 14:12:39,783 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/query "HTTP/1.1 200 OK"
+2026-11-19 14:12:41,471 INFO httpx HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-19 14:12:41,667 WARNING rag_generate llm attempt 1 failed: citation_incomplete
+2026-11-19 14:12:42,656 INFO httpx HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-19 14:12:43,260 WARNING rag_generate llm attempt 2 failed: citation_incomplete
+2026-11-19 14:12:43,260 INFO rag_pipeline status=api_error mode=none best=0.479
+INFO:     127.0.0.1:7346 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:13:28,398 INFO rag_pipeline question_length=11 entity_count=1 redactions=0
+INFO:     127.0.0.1:15012 - "POST /ask HTTP/1.1" 200 OK
+INFO:     Started server process [37908]
+INFO:     Waiting for application startup.
+2026-11-19 14:18:50,875 INFO apscheduler.scheduler Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-11-19 14:18:50,877 INFO apscheduler.scheduler Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-11-19 14:18:50,878 INFO apscheduler.scheduler Added job "lifespan.<locals>.<lambda>" to job store "default"
+2026-11-19 14:18:50,878 INFO apscheduler.scheduler Added job "lifespan.<locals>.<lambda>" to job store "default"
+2026-11-19 14:18:50,878 INFO apscheduler.scheduler Scheduler started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+2026-11-19 14:18:51,029 INFO httpx HTTP Request: GET http://127.0.0.1:6333/collections/med_authority_v1/exists "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,060 INFO httpx HTTP Request: GET http://127.0.0.1:6333/collections/med_authority_v1 "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,075 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,090 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,103 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,142 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,171 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,183 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,196 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,230 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,242 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,251 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,264 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,278 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,308 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,320 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,355 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,383 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,413 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,444 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,483 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,502 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,545 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,564 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,576 INFO httpx HTTP Request: GET http://127.0.0.1:6333 "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,600 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/count "HTTP/1.1 200 OK"
+2026-11-19 14:18:51,616 INFO kb_sync sync scanned=0 added=0 skipped=0 failed=0 elapsed_ms=737.46
+2026-11-19 14:20:05,751 INFO rag_pipeline question_length=7 entity_count=0 redactions=0
+INFO:     127.0.0.1:54397 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54398 - "GET /admin/sources HTTP/1.1" 200 OK
+2026-11-19 14:20:05,812 INFO httpx HTTP Request: GET http://127.0.0.1:6333/collections/med_authority_v1/exists "HTTP/1.1 200 OK"
+2026-11-19 14:20:05,829 INFO httpx HTTP Request: GET http://127.0.0.1:6333/collections/med_authority_v1 "HTTP/1.1 200 OK"
+2026-11-19 14:20:05,858 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points "HTTP/1.1 200 OK"
+2026-11-19 14:20:05,878 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:05,902 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:05,918 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:05,935 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:05,954 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:05,974 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:05,991 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:06,009 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:06,028 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:06,055 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:06,081 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:06,107 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:06,129 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:06,149 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:06,182 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:06,204 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:06,226 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:06,254 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:06,282 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:06,365 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:06,406 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:06,438 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/count "HTTP/1.1 200 OK"
+2026-11-19 14:20:06,504 INFO kb_sync sync scanned=1 added=0 skipped=0 failed=0 elapsed_ms=725.87
+INFO:     127.0.0.1:54399 - "POST /admin/kb/sync HTTP/1.1" 200 OK
+2026-11-19 14:20:06,519 INFO rag_pipeline question_length=7 entity_count=0 redactions=0
+INFO:     127.0.0.1:54462 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:20:09,125 INFO httpx HTTP Request: GET http://127.0.0.1:6333/collections/med_authority_v1/exists "HTTP/1.1 200 OK"
+2026-11-19 14:20:09,157 INFO httpx HTTP Request: GET http://127.0.0.1:6333/collections/med_authority_v1 "HTTP/1.1 200 OK"
+2026-11-19 14:20:09,170 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,405 INFO httpx HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,582 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/points?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,595 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,619 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,631 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,642 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,678 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,693 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,705 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,717 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,729 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,744 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,755 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,785 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,800 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,814 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,828 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,842 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,879 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,894 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,915 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,935 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,959 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,981 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:11,996 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/count "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,024 INFO kb_sync sync scanned=1 added=4 skipped=0 failed=0 elapsed_ms=5447.84
+INFO:     127.0.0.1:54463 - "POST /admin/kb/review/71bb3d8fe84bb9c63ae671dee6be2a42c13e643a15a146a0c15c8df5364d7b73 HTTP/1.1" 200 OK
+2026-11-19 14:20:12,032 INFO rag_pipeline question_length=7 entity_count=1 redactions=0
+2026-11-19 14:20:12,047 INFO httpx HTTP Request: GET http://127.0.0.1:6333/collections/med_authority_v1/exists "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,058 INFO httpx HTTP Request: GET http://127.0.0.1:6333/collections/med_authority_v1 "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,071 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,088 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,104 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,119 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,135 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,157 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,173 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,186 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,200 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,213 INFO httpx HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,215 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,227 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,228 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/query "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,240 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,252 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,264 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,276 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,289 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,312 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,325 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,337 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,348 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,361 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,398 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,411 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,427 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,441 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,458 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,476 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,488 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/count "HTTP/1.1 200 OK"
+2026-11-19 14:20:12,506 INFO kb_sync sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=5651.69
+2026-11-19 14:20:14,793 INFO httpx HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,546 INFO httpx HTTP Request: GET http://127.0.0.1:6333/collections/med_authority_v1/exists "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,557 INFO httpx HTTP Request: GET http://127.0.0.1:6333/collections/med_authority_v1 "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,581 INFO rag_pipeline status=ok mode=llm best=0.776
+INFO:     127.0.0.1:27432 - "POST /ask HTTP/1.1" 200 OK
+2026-11-19 14:20:15,583 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,612 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,627 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,656 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,670 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,685 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,698 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,734 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,751 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,765 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,778 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,812 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,824 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,837 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,874 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,887 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,899 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,934 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,946 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,957 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:15,995 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,027 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,057 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,094 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,113 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,132 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,152 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,164 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/count "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,192 INFO kb_sync sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=681.6
+2026-11-19 14:20:16,222 INFO httpx HTTP Request: GET http://127.0.0.1:6333/collections/med_authority_v1/exists "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,233 INFO httpx HTTP Request: GET http://127.0.0.1:6333/collections/med_authority_v1 "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,245 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,271 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,299 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,332 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,347 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,361 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,375 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,390 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,423 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,435 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,447 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,459 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,470 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,482 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,493 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,520 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,540 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,588 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,601 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,617 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,632 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,643 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,657 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/payload?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,692 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,707 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,726 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,763 INFO httpx HTTP Request: PUT http://127.0.0.1:6333/collections/med_authority_v1/index?wait=true "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,775 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/count "HTTP/1.1 200 OK"
+2026-11-19 14:20:16,797 INFO kb_sync sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=1209.79
+INFO:     127.0.0.1:27641 - "POST /admin/kb/sync HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27778 - "GET /admin/sources HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2469 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2469 - "GET /demo/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26018 - "GET /admin/sources HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26018 - "GET /sw.js HTTP/1.1" 200 OK
+2026-11-19 14:20:28,542 INFO httpx HTTP Request: GET http://127.0.0.1:6333/collections/med_authority_v1/exists "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:26018 - "GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__d2d075b6_2d42_4bb5_8185_803d1942e38f__0 HTTP/1.1" 404 Not Found
+2026-11-19 14:20:28,558 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/count "HTTP/1.1 200 OK"
+2026-11-19 14:20:28,569 INFO httpx HTTP Request: GET http://127.0.0.1:6333/collections/med_docs/exists "HTTP/1.1 200 OK"
+2026-11-19 14:20:28,583 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_docs/points/count "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:26018 - "GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__8c0666b5_01c9_48a6_aca4_25dcad8beb2b__1 HTTP/1.1" 404 Not Found
+2026-11-19 14:20:30,484 INFO httpx HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:23946 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23946 - "GET /admin/backup/status HTTP/1.1" 200 OK
+2026-11-19 14:23:30,024 INFO rag_pipeline question_length=8 entity_count=1 redactions=0
+2026-11-19 14:23:30,543 INFO httpx HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-11-19 14:23:30,581 INFO httpx HTTP Request: POST http://127.0.0.1:6333/collections/med_authority_v1/points/query "HTTP/1.1 200 OK"
+2026-11-19 14:23:32,382 INFO httpx HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-19 14:23:33,119 INFO rag_pipeline status=ok mode=llm best=0.784
+INFO:     127.0.0.1:18373 - "POST /ask HTTP/1.1" 200 OK

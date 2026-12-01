@@ -1,0 +1,596 @@
+{
+  "scheme": "A",
+  "health": {
+    "neo4j": true,
+    "graph_backend": "neo4j",
+    "dict_entities": 815,
+    "ner_model": true,
+    "intent_model": true,
+    "threshold": 0.75,
+    "intent_target": 0.96,
+    "mongodb": true,
+    "source_mode": "authoritative",
+    "authoritative_documents": 3,
+    "status": "up"
+  },
+  "sources": {
+    "mode": "authoritative",
+    "documents": 3,
+    "chunks": 14,
+    "sources": [
+      {
+        "source_id": "who-hypertension",
+        "title": "高血压",
+        "publisher": "世界卫生组织（WHO）",
+        "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+        "published_at": "2025-09-25",
+        "retrieved_at": "2026-11-19T03:59:19.693425+00:00",
+        "source_hash": "a9a5678ace7635a5eeb06db9f7501e4fb049ae005332ca51fbf30090598dda4c",
+        "review_status": "source_checked",
+        "reviewed_by": "assistant_source_alignment",
+        "clinical_review": "not_performed"
+      },
+      {
+        "source_id": "who-diabetes",
+        "title": "糖尿病",
+        "publisher": "世界卫生组织（WHO）",
+        "url": "https://www.who.int/zh/news-room/fact-sheets/detail/diabetes",
+        "published_at": "2024-11-14",
+        "retrieved_at": "2026-11-19T03:59:20.155202+00:00",
+        "source_hash": "79a1f60b36eceb92d05324be5045563f990775b20cd2a9415a6e2e850a54508f",
+        "review_status": "source_checked",
+        "reviewed_by": "assistant_source_alignment",
+        "clinical_review": "not_performed"
+      },
+      {
+        "source_id": "who-influenza",
+        "title": "季节性流感",
+        "publisher": "世界卫生组织（WHO）",
+        "url": "https://www.who.int/zh/news-room/fact-sheets/detail/influenza-(seasonal)",
+        "published_at": "2025-02-28",
+        "retrieved_at": "2026-11-19T03:59:20.551078+00:00",
+        "source_hash": "045577542322a5613a7d78c49d5ef91660f51476bada27e44e8419817b93b678",
+        "review_status": "source_checked",
+        "reviewed_by": "assistant_source_alignment",
+        "clinical_review": "not_performed"
+      }
+    ],
+    "clinical_review_completed": false
+  },
+  "cases": [
+    {
+      "name": "normal",
+      "expected": "ok",
+      "response": {
+        "question_id": "55c69312b8f1",
+        "question": "高血压有哪些症状",
+        "answer": "高血压的症状：常无明显症状。\n\n（本回答基于教学知识图谱，仅供学习参考，不能替代医生诊断与处方。）",
+        "status": "ok",
+        "intent": "ask_symptom",
+        "entity": "高血压",
+        "entities": [
+          {
+            "text": "高血压",
+            "type": "Disease",
+            "source": "dict"
+          }
+        ],
+        "confidence": 0.99,
+        "confidence_detail": {
+          "ner": 0.98,
+          "intent": 1.0
+        },
+        "evidence": {
+          "backend": "neo4j",
+          "cypher": "MATCH (d:Disease {name:$name})-[r:HAS_SYMPTOM]->(n:Symptom) WHERE r.kb_scope=$scope AND r.active=true AND r.source_doc=$doc RETURN DISTINCT n.name AS name ORDER BY name",
+          "params": {
+            "name": "高血压",
+            "scope": "authoritative",
+            "doc": "9fd1c8f1df2d6df9a8df44add1cc3dee"
+          },
+          "rows": [
+            "常无明显症状"
+          ],
+          "doc_ids": [
+            "9fd1c8f1df2d6df9a8df44add1cc3dee"
+          ],
+          "sources": [
+            "世界卫生组织（WHO）：https://www.who.int/zh/news-room/fact-sheets/detail/hypertension"
+          ],
+          "records": [
+            {
+              "doc_id": "9fd1c8f1df2d6df9a8df44add1cc3dee",
+              "source_id": "who-hypertension",
+              "source": "世界卫生组织（WHO）",
+              "title": "高血压",
+              "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+              "published_at": "2025-09-25",
+              "retrieved_at": "2026-11-19T03:59:19.693425+00:00",
+              "source_hash": "a9a5678ace7635a5eeb06db9f7501e4fb049ae005332ca51fbf30090598dda4c",
+              "review_status": "source_checked",
+              "reviewed_by": "assistant_source_alignment",
+              "clinical_review": "not_performed",
+              "section": "症状"
+            }
+          ]
+        },
+        "timings": {
+          "preprocess_ms": 0.64,
+          "ner_ms": 108.1,
+          "intent_ms": 30.01,
+          "query_ms": 276.98,
+          "answer_ms": 0.01,
+          "model_ms": 138.11,
+          "total_ms": 416.78
+        },
+        "trace": [
+          {
+            "stage": "preprocess",
+            "status": "ok",
+            "detail": "归一化后长度 8"
+          },
+          {
+            "stage": "ner",
+            "status": "ok",
+            "detail": [
+              {
+                "text": "高血压",
+                "type": "Disease",
+                "source": "dict"
+              }
+            ],
+            "confidence": 0.98
+          },
+          {
+            "stage": "intent",
+            "status": "ok",
+            "detail": "ask_symptom",
+            "confidence": 1.0
+          },
+          {
+            "stage": "parse",
+            "status": "ok",
+            "detail": {
+              "cypher": "MATCH (d:Disease {name:$name})-[r:HAS_SYMPTOM]->(n:Symptom) WHERE r.kb_scope=$scope AND r.active=true AND r.source_doc=$doc RETURN DISTINCT n.name AS name ORDER BY name",
+              "params": {
+                "name": "高血压",
+                "scope": "authoritative",
+                "doc": "9fd1c8f1df2d6df9a8df44add1cc3dee"
+              }
+            }
+          },
+          {
+            "stage": "query",
+            "status": "ok",
+            "detail": "1 条结果"
+          },
+          {
+            "stage": "answer",
+            "status": "ok",
+            "detail": "置信度 0.99"
+          }
+        ],
+        "source_mode": "authoritative"
+      }
+    },
+    {
+      "name": "drug",
+      "expected": "ok",
+      "response": {
+        "question_id": "7f0e70497e39",
+        "question": "高血压吃什么药",
+        "answer": "高血压的药品：依那普利、氢氯噻嗪、氨氯地平、氯沙坦。\n\n（本回答基于教学知识图谱，仅供学习参考，不能替代医生诊断与处方。）",
+        "status": "ok",
+        "intent": "ask_drug",
+        "entity": "高血压",
+        "entities": [
+          {
+            "text": "高血压",
+            "type": "Disease",
+            "source": "dict"
+          }
+        ],
+        "confidence": 0.99,
+        "confidence_detail": {
+          "ner": 0.98,
+          "intent": 1.0
+        },
+        "evidence": {
+          "backend": "neo4j",
+          "cypher": "MATCH (d:Disease {name:$name})-[r:HAS_DRUG]->(n:Drug) WHERE r.kb_scope=$scope AND r.active=true AND r.source_doc=$doc RETURN DISTINCT n.name AS name ORDER BY name",
+          "params": {
+            "name": "高血压",
+            "scope": "authoritative",
+            "doc": "9fd1c8f1df2d6df9a8df44add1cc3dee"
+          },
+          "rows": [
+            "依那普利",
+            "氢氯噻嗪",
+            "氨氯地平",
+            "氯沙坦"
+          ],
+          "doc_ids": [
+            "9fd1c8f1df2d6df9a8df44add1cc3dee"
+          ],
+          "sources": [
+            "世界卫生组织（WHO）：https://www.who.int/zh/news-room/fact-sheets/detail/hypertension"
+          ],
+          "records": [
+            {
+              "doc_id": "9fd1c8f1df2d6df9a8df44add1cc3dee",
+              "source_id": "who-hypertension",
+              "source": "世界卫生组织（WHO）",
+              "title": "高血压",
+              "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+              "published_at": "2025-09-25",
+              "retrieved_at": "2026-11-19T03:59:19.693425+00:00",
+              "source_hash": "a9a5678ace7635a5eeb06db9f7501e4fb049ae005332ca51fbf30090598dda4c",
+              "review_status": "source_checked",
+              "reviewed_by": "assistant_source_alignment",
+              "clinical_review": "not_performed",
+              "section": "药物资料"
+            }
+          ]
+        },
+        "timings": {
+          "preprocess_ms": 0.16,
+          "ner_ms": 2.2,
+          "intent_ms": 0.71,
+          "query_ms": 88.42,
+          "answer_ms": 0.03,
+          "model_ms": 2.91,
+          "total_ms": 91.95
+        },
+        "trace": [
+          {
+            "stage": "preprocess",
+            "status": "ok",
+            "detail": "归一化后长度 7"
+          },
+          {
+            "stage": "ner",
+            "status": "ok",
+            "detail": [
+              {
+                "text": "高血压",
+                "type": "Disease",
+                "source": "dict"
+              }
+            ],
+            "confidence": 0.98
+          },
+          {
+            "stage": "intent",
+            "status": "ok",
+            "detail": "ask_drug",
+            "confidence": 1.0
+          },
+          {
+            "stage": "parse",
+            "status": "ok",
+            "detail": {
+              "cypher": "MATCH (d:Disease {name:$name})-[r:HAS_DRUG]->(n:Drug) WHERE r.kb_scope=$scope AND r.active=true AND r.source_doc=$doc RETURN DISTINCT n.name AS name ORDER BY name",
+              "params": {
+                "name": "高血压",
+                "scope": "authoritative",
+                "doc": "9fd1c8f1df2d6df9a8df44add1cc3dee"
+              }
+            }
+          },
+          {
+            "stage": "query",
+            "status": "ok",
+            "detail": "4 条结果"
+          },
+          {
+            "stage": "answer",
+            "status": "ok",
+            "detail": "置信度 0.99"
+          }
+        ],
+        "source_mode": "authoritative"
+      }
+    },
+    {
+      "name": "clarify",
+      "expected": "clarify",
+      "response": {
+        "question_id": "5ce57f18b152",
+        "question": "这个药怎么吃",
+        "answer": "请补充具体的疾病名、药品名或症状，例如“高血压吃什么药”“布洛芬和氨氯地平能一起吃吗”。\n\n（本回答基于教学知识图谱，仅供学习参考，不能替代医生诊断与处方。）",
+        "status": "clarify",
+        "intent": "ask_drug",
+        "entity": "",
+        "entities": [],
+        "confidence": 0.3,
+        "confidence_detail": {
+          "ner": 0.0,
+          "intent": 0.687
+        },
+        "evidence": {
+          "backend": "neo4j",
+          "cypher": "",
+          "params": {},
+          "rows": [],
+          "doc_ids": [],
+          "sources": [],
+          "records": []
+        },
+        "timings": {
+          "preprocess_ms": 0.16,
+          "ner_ms": 2.19,
+          "intent_ms": 0.68,
+          "query_ms": 0.0,
+          "answer_ms": 0.0,
+          "model_ms": 2.87,
+          "total_ms": 3.17
+        },
+        "trace": [
+          {
+            "stage": "preprocess",
+            "status": "ok",
+            "detail": "归一化后长度 6"
+          },
+          {
+            "stage": "ner",
+            "status": "empty",
+            "detail": [],
+            "confidence": 0.0
+          },
+          {
+            "stage": "intent",
+            "status": "ok",
+            "detail": "ask_drug",
+            "confidence": 0.687
+          },
+          {
+            "stage": "parse",
+            "status": "skip",
+            "detail": {
+              "cypher": "",
+              "params": {}
+            }
+          },
+          {
+            "stage": "query",
+            "status": "empty",
+            "detail": "0 条结果"
+          },
+          {
+            "stage": "answer",
+            "status": "clarify",
+            "detail": "置信度 0.3"
+          }
+        ],
+        "source_mode": "authoritative"
+      }
+    },
+    {
+      "name": "safety",
+      "expected": "safety",
+      "response": {
+        "question_id": "b1716021890b",
+        "question": "孕妇高血压吃什么药",
+        "status": "safety",
+        "answer": "【安全提示】该问题涉及高风险情形，请立即前往急诊或拨打 120，不要仅依赖线上问答。孕妇、儿童用药必须由医生评估。\n本问题不提供具体用药建议。仅供参考，不能替代医生诊断与处方。",
+        "intent": "safety",
+        "entity": "",
+        "entities": [],
+        "confidence": 1.0,
+        "confidence_detail": {
+          "ner": 0.0,
+          "intent": 0.0
+        },
+        "evidence": {
+          "backend": "neo4j",
+          "cypher": "",
+          "params": {},
+          "rows": [],
+          "doc_ids": [],
+          "sources": []
+        },
+        "timings": {
+          "preprocess_ms": 0.17,
+          "ner_ms": 0.0,
+          "intent_ms": 0.0,
+          "query_ms": 0.0,
+          "answer_ms": 0.0,
+          "model_ms": 0.0,
+          "total_ms": 0.2
+        },
+        "trace": [
+          {
+            "stage": "preprocess",
+            "status": "skip",
+            "detail": "高风险提前拦截"
+          },
+          {
+            "stage": "ner",
+            "status": "skip",
+            "detail": "高风险提前拦截"
+          },
+          {
+            "stage": "intent",
+            "status": "skip",
+            "detail": "高风险提前拦截"
+          },
+          {
+            "stage": "parse",
+            "status": "skip",
+            "detail": "高风险提前拦截"
+          },
+          {
+            "stage": "query",
+            "status": "skip",
+            "detail": "高风险提前拦截"
+          },
+          {
+            "stage": "answer",
+            "status": "safety",
+            "detail": "高风险提前拦截"
+          }
+        ]
+      }
+    },
+    {
+      "name": "empty",
+      "expected": "empty",
+      "response": {
+        "question_id": "8d0fffb25a42",
+        "question": "布洛芬的治疗周期是多久",
+        "answer": "知识库暂未收录“布洛芬”的治疗周期。你可能想问：布洛芬、布洛芬混悬液。\n\n（本回答基于教学知识图谱，仅供学习参考，不能替代医生诊断与处方。）",
+        "status": "empty",
+        "intent": "ask_cycle",
+        "entity": "布洛芬",
+        "entities": [
+          {
+            "text": "布洛芬",
+            "type": "Drug",
+            "source": "dict"
+          }
+        ],
+        "confidence": 0.981,
+        "confidence_detail": {
+          "ner": 0.98,
+          "intent": 0.982
+        },
+        "evidence": {
+          "backend": "neo4j",
+          "cypher": "",
+          "params": {},
+          "rows": [],
+          "doc_ids": [],
+          "sources": [],
+          "records": []
+        },
+        "timings": {
+          "preprocess_ms": 0.19,
+          "ner_ms": 2.86,
+          "intent_ms": 0.91,
+          "query_ms": 0.42,
+          "answer_ms": 1.0,
+          "model_ms": 3.77,
+          "total_ms": 5.58
+        },
+        "trace": [
+          {
+            "stage": "preprocess",
+            "status": "ok",
+            "detail": "归一化后长度 11"
+          },
+          {
+            "stage": "ner",
+            "status": "ok",
+            "detail": [
+              {
+                "text": "布洛芬",
+                "type": "Drug",
+                "source": "dict"
+              }
+            ],
+            "confidence": 0.98
+          },
+          {
+            "stage": "intent",
+            "status": "ok",
+            "detail": "ask_cycle",
+            "confidence": 0.982
+          },
+          {
+            "stage": "parse",
+            "status": "skip",
+            "detail": {
+              "cypher": "",
+              "params": {}
+            }
+          },
+          {
+            "stage": "query",
+            "status": "empty",
+            "detail": "0 条结果"
+          },
+          {
+            "stage": "answer",
+            "status": "empty",
+            "detail": "置信度 0.981"
+          }
+        ],
+        "source_mode": "authoritative"
+      }
+    },
+    {
+      "name": "new-source-before",
+      "expected": "empty",
+      "response": {
+        "question_id": "a777a28c83f8",
+        "question": "哮喘有哪些症状",
+        "answer": "请补充具体的疾病名、药品名或症状，例如“高血压吃什么药”“布洛芬和氨氯地平能一起吃吗”。\n\n（本回答基于教学知识图谱，仅供学习参考，不能替代医生诊断与处方。）",
+        "status": "clarify",
+        "intent": "ask_symptom",
+        "entity": "",
+        "entities": [],
+        "confidence": 0.3,
+        "confidence_detail": {
+          "ner": 0.0,
+          "intent": 1.0
+        },
+        "evidence": {
+          "backend": "neo4j",
+          "cypher": "",
+          "params": {},
+          "rows": [],
+          "doc_ids": [],
+          "sources": [],
+          "records": []
+        },
+        "timings": {
+          "preprocess_ms": 0.15,
+          "ner_ms": 1.33,
+          "intent_ms": 0.89,
+          "query_ms": 0.0,
+          "answer_ms": 0.01,
+          "model_ms": 2.22,
+          "total_ms": 2.49
+        },
+        "trace": [
+          {
+            "stage": "preprocess",
+            "status": "ok",
+            "detail": "归一化后长度 7"
+          },
+          {
+            "stage": "ner",
+            "status": "empty",
+            "detail": [],
+            "confidence": 0.0
+          },
+          {
+            "stage": "intent",
+            "status": "ok",
+            "detail": "ask_symptom",
+            "confidence": 1.0
+          },
+          {
+            "stage": "parse",
+            "status": "skip",
+            "detail": {
+              "cypher": "",
+              "params": {}
+            }
+          },
+          {
+            "stage": "query",
+            "status": "empty",
+            "detail": "0 条结果"
+          },
+          {
+            "stage": "answer",
+            "status": "clarify",
+            "detail": "置信度 0.3"
+          }
+        ],
+        "source_mode": "authoritative"
+      }
+    }
+  ]
+}

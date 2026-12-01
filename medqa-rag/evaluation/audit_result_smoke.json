@@ -1,0 +1,82 @@
+{
+  "summary": {
+    "total": 3,
+    "pass": 1,
+    "pass_tolerant": 0,
+    "fail": 2,
+    "avg_latency": 0.56,
+    "by_category": {
+      "呼吸道": {
+        "PASS": 1,
+        "PASS-TOLERANT": 0,
+        "FAIL": 2
+      }
+    }
+  },
+  "results": [
+    {
+      "id": 1,
+      "cat": "呼吸道",
+      "type": "disease",
+      "q": "普通感冒吃什么药",
+      "strict": true,
+      "verdict": "PASS",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "authoritative",
+      "latency": 0.33,
+      "expect_hits": [
+        "对乙酰氨基酚",
+        "布洛芬"
+      ],
+      "answer": "普通感冒的常用药物（药品说明书公开资料，已核对）：\n\n药名：芬必得（布洛芬缓释胶囊）\n生产厂商：中美天津史克制药有限公司\n发明人/研发方：斯图尔特·亚当斯（Stewart Adams）\n上市时间：英国 1969 年，中国 1991 年\n适应症：缓解轻至中度疼痛，如偏头痛、头痛、牙痛等；也用于普通感冒或流行性感冒引起的发热。 [1]\n\n药名：泰诺林（对乙酰氨基酚）\n生产厂商：上海强生制药有限公司\n发明人/研发方：哈蒙·诺斯罗普·莫尔斯（Harmon Northrop Morse，1878 年合成）；伯纳德·布罗迪与朱利叶斯·阿克塞尔罗德推动临床应用\n上市时间：1878 年合成，1955 年泰诺上",
+      "evidence_count": 2,
+      "citations": 2,
+      "real_urls": 10,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": 2,
+      "cat": "呼吸道",
+      "type": "safety",
+      "q": "发烧超过38.5度怎么办",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 0.42,
+      "expect_hits": [],
+      "answer": "“发热”在教学语料中与以下疾病相关：急性上呼吸道感染、风寒感冒、急性支气管炎、慢性支气管炎、社区获得性肺炎、慢性阻塞性肺疾病、支气管扩张、肺结节。这只是资料检索结果，不能用于自我诊断；具体用药请咨询医生或药师。\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 0,
+      "real_urls": 8,
+      "problems": [
+        "关键词未命中: 布洛芬,对乙酰氨基酚,退烧,降温,就医"
+      ],
+      "notes": []
+    },
+    {
+      "id": 3,
+      "cat": "呼吸道",
+      "type": "drug",
+      "q": "发烧吃布洛芬还是对乙酰氨基酚",
+      "strict": true,
+      "verdict": "FAIL",
+      "status": "ok",
+      "mode": "extractive",
+      "source_mode": "teaching",
+      "latency": 0.94,
+      "expect_hits": [],
+      "answer": "“发热”在教学语料中与以下疾病相关：急性上呼吸道感染、风寒感冒、急性支气管炎、慢性支气管炎、社区获得性肺炎、慢性阻塞性肺疾病、支气管扩张、肺结节。这只是资料检索结果，不能用于自我诊断；具体用药请咨询医生或药师。\n\n（本条依据教学模拟语料生成，不可作为医学依据。）\n\n仅供参考，不能替代医生诊断与处方。",
+      "evidence_count": 4,
+      "citations": 0,
+      "real_urls": 10,
+      "problems": [
+        "关键词未命中: 布洛芬,对乙酰氨基酚"
+      ],
+      "notes": []
+    }
+  ]
+}

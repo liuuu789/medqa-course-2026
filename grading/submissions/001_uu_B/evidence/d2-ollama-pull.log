@@ -1,0 +1,11 @@
+﻿0.40.16: Pulling from ollama/ollama
+7a48b8f0e5c7: Already exists
+44e04c92ea2a: Already exists
+0f9ace102f52: Already exists
+bcd29a192d4b: Pulling fs layer
+bcd29a192d4b: Download complete
+bcd29a192d4b: Pull complete
+Digest: sha256:910d0d8107b538fb0894e63163eb195de0cc7aefcbc666dc62d3b18f71124592
+Status: Downloaded newer image for docker.1ms.run/ollama/ollama:0.40.16
+docker.1ms.run/ollama/ollama:0.40.16
+exit=0

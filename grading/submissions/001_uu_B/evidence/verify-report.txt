@@ -1,0 +1,39 @@
+PASS	MongoDB 来源及清洗历史 > 10000	{"local": {"clean": {"versions": 41935, "documents": 28786}, "raw": {"versions": 41935, "documents": 28786}}, "mongo": {"raw": {"documents": 30194, "versions": 41935}, "clean": {"documents": 30194, "versions": 41935}, "paired_documents": 30194, "clean_without_raw": 0, "source_missing": 0}, "passed": true}
+PASS	原始语料 >= 10000 且永久保留	32108 条
+PASS	清洗语料 >= 10000 且永久保留	32108 条
+PASS	切块 >= 10000	32123 条
+PASS	实体词典存在	
+PASS	题库存在	
+PASS	PWA manifest/图标	
+PASS	Docker Compose 存在	
+PASS	GET /health	{"mongo": true, "qdrant": true, "points": 30220, "raw_docs": 30194, "clean_docs": 30194, "authority_points": 26, "legacy_points": 0, "source_mode": "authoritative", "authoritative_
+PASS	Qdrant 向量点 >= 10000（含保留的教学集合）	问答集合 30220 + 教学集合 0
+PASS	权威集合有向量点	30220
+PASS	Ollama 在线	True
+PASS	歧义 clarfy	clarify
+PASS	高风险 safety	safety
+PASS	知识缺失 empty	empty
+PASS	正常问答必须 status=ok（api_error 为失败）	ok
+PASS	五段耗时齐全	
+PASS	检索证据带来源与分数	
+PASS	答案含引用编号	3
+PASS	生成模式为 llm 或 extractive	extractive
+PASS	KB 统计接口	
+PASS	入库状态接口	
+PASS	重复同步幂等（第二次新增为 0 且点数不变）	点数 30220->30220，第二次新增 0，跳过 0
+PASS	手机号脱敏生效	redactions=1
+PASS	备份接口可触发且默认 DRY_RUN	ok
+PASS	向量服务断网 -> status=api_error 且无编造答案	api_error
+PASS	无 [n] 引用 -> clarify 兜底	clarify
+PASS	核心模块全部可编译（S1）	
+PASS	关键文件存在 web/index.html	
+PASS	关键文件存在 web/manifest.json	
+PASS	关键文件存在 web/sw.js	
+PASS	关键文件存在 mobile/index.html	
+PASS	关键文件存在 Dockerfile	
+PASS	关键文件存在 up.ps1	
+PASS	关键文件存在 up.sh	
+PASS	演示前端六区块齐全（D6）	
+PASS	PWA 已注册（manifest + serviceWorker）	
+
+37/37 PASS

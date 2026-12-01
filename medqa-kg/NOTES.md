@@ -1,0 +1,86 @@
+# 方案 A 运行说明
+
+当前先完善系统，不做正式提交。验收评分依据为指定的 D1–D7 文档。
+
+## 环境与配置
+Python 3.11、Docker Desktop；Windows 使用 WSL2。
+所有命令在 Trae 内置终端运行。config.py 是唯一运行配置入口。
+新环境将 .env.example 复制为 .env，填入连接与认证配置；已有 .env 时跳过复制。
+模板只有键名，空值采用配置默认值。真实 .env 不提交、不打包。
+B 必须填写 LLM_BASE_URL、LLM_API_KEY、LLM_MODEL，故障态不能算正常问答通过。
+
+## Windows
+在方案目录执行：
+    .\up.ps1 -ProjectName medqa_本地编号
+    .\verify.ps1
+    .\.venv\Scripts\python.exe acceptance.py --runtime
+没有宿主 venv 可进入容器执行：
+    docker compose -p medqa_本地编号 exec -T api python acceptance.py --runtime
+宿主 venv 需用 Python 3.11 创建并安装 requirements.txt。
+
+## macOS
+在方案目录执行：
+    COMPOSE_PROJECT_NAME=medqa_本地编号 sh up.sh
+    sh verify.sh
+    python3 acceptance.py --runtime
+macOS 尚未实测；缺该平台日志不能算跨平台通过。
+本地默认端口 8000；A/B 串行验收，Docker 对外端口见 compose。
+验证恢复使用 down 再 up，不加 -v；加 -v 会删除数据库卷。
+
+## 同步和审核
+目录监听、API、定时同步共用带锁幂等入口。
+完整疾病 HTML 放入 data/inbox/。KB_REQUIRE_REVIEW=true 时进入 kb_pending，不进入检索。
+POST /admin/kb/review/{doc_id} 批准并同步。
+logs/kb_sync.log 记录 scanned/added/skipped/failed/elapsed_ms。
+需要实际验证新实体热更新及修改文件旧索引替换，不能只看返回的 added 数。
+
+## 备份
+默认 BACKUP_DRY_RUN=true，敏感扫描包含待备份 JSONL，命中即拦截。
+排除真实 .env、权重、模型卷、数据库卷、原始问句日志。
+历史备份包未重写，不能当作整改后证据。
+私有仓库与 Deploy Key 尚未验证；本轮不推送。
+配置代码、词典、语料、题库/切块导出与仅含计数的日志摘要会进入备份包。
+
+## 手机与 APP
+/mobile 是移动 H5；尚需真实 APP 壳及设备运行证据。
+PWA 在手机局域网通常需要受信 HTTPS，HTTP IP 不保证可安装。
+网页六区块存在也不等于手机安装和 APP 测试已通过。
+
+## 验收边界
+acceptance.py 明确输出 PENDING 并返回非零，不冒称全量 PASS。
+原文引用 S1–S4 却未定义四个独立编号，需要评卷人明确映射。
+Docker 引擎本轮初查未启动，尚缺容器冷启动、恢复、故障注入和真实性能证据。
+缺 macOS、手机、APP、Trae 全程及私有仓库回滚证据。
+B 首次 CPU 全量编码历史记录约 90 分钟，必须解决统一环境 10 分钟复现门槛。
+A 的 token F1=1.0 来自同模板切分，不能替代独立问句实体级评测。
+现有语料是教学模拟资料，不能当作已经核验的权威医疗来源。
+
+
+## 权威模式（2026-11-19）
+默认KB_USE_AUTHORITY=true。A只查询kb_scope=authoritative且active的图关系；
+B只检索med_authority_v1中source_checked资料，实体过滤降级仍保留来源过滤。
+原11235条模拟语料及旧向量集合保留，默认问答不混用模拟知识。
+已登记13篇权威中文资料（WHO：高血压、糖尿病、季节性流感、哮喘、偏头痛、癫痫、腹泻病、
+结核病、乙型肝炎、慢性阻塞性肺病、抑郁障碍、疟疾；中国疾控中心：结核病防治核心信息），
+摘编57个段落；其中新增6篇WHO资料与1篇中国疾控中心资料用于药品—疾病关系反查，
+如“百优解”命中氟西汀后由抑郁障碍资料给出权威依据。
+这是小规模来源可追溯基线，不声称已覆盖所有疾病。
+运行python -m kb.authority首次核对并导入；重复运行验证幂等；
+python -m kb.authority --refresh重新抓取，锚点变化则阻止发布并要求复核。
+GET /admin/sources查看URL、发布时间、获取时间、哈希、核对者及临床审查状态。
+POST /admin/sources/sync同步登记资料。目录中的未知HTML不能自动成为权威事实，
+需登记可信原文、填写结构化摘编与锚点后再核对发布。
+A四类基础模板可用；其余五类在权威模式下未覆盖则明确empty，属于待扩展验收。
+权威页面公开可访问不等于允许任意商业再发布，许可链接随来源登记保存。
+网页已展示原文链接与版本；mobile/android为APP源码，仍需SDK构建与真实设备验收。
+
+## 2026-11-28 数据与回归整改
+- 人工核对覆盖层：失眠（症状/药物/预防）、急性鼻炎（症状/预防）在 build_graph 中固定，
+  重建时先删旧边再写新边，避免教学语料错误关联回退。
+- 症状词同时存在疾病节点时，先按原意图（问药/症状/检查/预防）查询，查不到再退回“可能疾病”，
+  修复“主动脉夹层吃什么药”被误判为症状反查而答空的问题。
+- 入图前剔除把“应在医生或药师指导下使用”等提示句误当药名的 29 个节点、181 条边。
+- 题库回归口径：pass_rate 只统计核心四类（问药/症状/检查/预防）；相互作用等五类按 VA7 标“待扩展”，
+  单列 extended 计数，无证据时明确拒答，不计入核心通过率。全量 5944 条核心 2527/2528=99.96%。
+- demo-app.png 为 /mobile H5 壳的实际截图（调用 /health、/demo/cases、/ask），不是原生 APK；
+  macOS 与真实手机安装仍需实机补测。

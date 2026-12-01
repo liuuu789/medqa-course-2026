@@ -1,0 +1,8 @@
+﻿D2 环境证据（2026-11-19 18:56:13）
+docker server: 29.9.3
+compose config medqa_a: exit 0
+compose config medqa_b: exit 0
+docker compose -p medqa_a pull → exit 1
+错误: Get https://registry-1.docker.io/v2/: context deadline exceeded
+结论: 本机 Docker Hub 不可达，mongo:7.0 / neo4j:5.26-community / ollama 镜像无法拉取，up.ps1 无法完成；属外部网络阻塞，非代码缺陷。
+宿主手工启动的组件健康: A /health neo4j=true, B /health mongo=true qdrant=true points=26 ollama=true

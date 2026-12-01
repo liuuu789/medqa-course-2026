@@ -1,0 +1,293 @@
+{
+  "scheme": "B",
+  "before": {
+    "source_mode": "authoritative",
+    "question_id": "f9056da690e7",
+    "question": "哮喘有哪些症状",
+    "redactions": 0,
+    "entities": [],
+    "evidence": [],
+    "timings": {
+      "preprocess_ms": 3.66,
+      "embed_ms": 0.0,
+      "search_ms": 0.0,
+      "llm_ms": 0.0,
+      "total_ms": 7.78
+    },
+    "mode": "none",
+    "citations": 0,
+    "removed_citations": 0,
+    "status": "empty",
+    "answer": "权威知识库暂未收录问题所需的疾病或药品资料，不使用其他疾病证据代答。\n\n仅供参考，不能替代医生诊断与处方。",
+    "confidence": 0.0
+  },
+  "pending": {
+    "trigger": "api",
+    "scanned": 1,
+    "registered": 0,
+    "skipped": 0,
+    "added": 0,
+    "added_chunks": 0,
+    "pending": 1,
+    "failed": 0,
+    "elapsed_ms": 725.87,
+    "stats": {
+      "runs": 7,
+      "added": 0,
+      "skipped": 0,
+      "failed": 0,
+      "pending": 1,
+      "last_trigger": "api",
+      "last_run": "2026-11-19T06:20:06.495597+00:00",
+      "documents": 3,
+      "chunks": 14,
+      "mode": "authoritative"
+    },
+    "authority": {
+      "documents": 3,
+      "chunks": 14,
+      "embedded": 0,
+      "reused": 14,
+      "points": 14,
+      "elapsed_ms": 647.53
+    }
+  },
+  "before_approval": {
+    "source_mode": "authoritative",
+    "question_id": "0fd0eac114d4",
+    "question": "哮喘有哪些症状",
+    "redactions": 0,
+    "entities": [],
+    "evidence": [],
+    "timings": {
+      "preprocess_ms": 5.02,
+      "embed_ms": 0.0,
+      "search_ms": 0.0,
+      "llm_ms": 0.0,
+      "total_ms": 9.4
+    },
+    "mode": "none",
+    "citations": 0,
+    "removed_citations": 0,
+    "status": "empty",
+    "answer": "权威知识库暂未收录问题所需的疾病或药品资料，不使用其他疾病证据代答。\n\n仅供参考，不能替代医生诊断与处方。",
+    "confidence": 0.0
+  },
+  "approval": {
+    "status": "approved",
+    "doc_id": "71bb3d8fe84bb9c63ae671dee6be2a42c13e643a15a146a0c15c8df5364d7b73",
+    "sync": {
+      "trigger": "review",
+      "scanned": 1,
+      "registered": 1,
+      "skipped": 0,
+      "added": 4,
+      "added_chunks": 4,
+      "pending": 0,
+      "failed": 0,
+      "elapsed_ms": 5447.84,
+      "stats": {
+        "runs": 9,
+        "added": 8,
+        "skipped": 0,
+        "failed": 0,
+        "pending": 0,
+        "last_trigger": "review",
+        "last_run": "2026-11-19T06:20:12.019188+00:00",
+        "documents": 4,
+        "chunks": 18,
+        "mode": "authoritative"
+      },
+      "authority": {
+        "documents": 4,
+        "chunks": 18,
+        "embedded": 4,
+        "reused": 14,
+        "points": 18,
+        "elapsed_ms": 4186.32
+      }
+    }
+  },
+  "after": {
+    "source_mode": "authoritative",
+    "question_id": "db2fe1939c58",
+    "question": "哮喘有哪些症状",
+    "redactions": 0,
+    "entities": [
+      "哮喘"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "cc294aec04bce4f92a966251476be4e1",
+        "doc_id": "c9c4ae118ec147b17644938d037d47bd",
+        "title": "哮喘",
+        "section": "症状",
+        "source": "世界卫生组织（WHO）",
+        "url": "https://www.who.int/zh/news-room/fact-sheets/detail/asthma",
+        "publisher": "世界卫生组织（WHO）",
+        "source_id": "who-asthma",
+        "published_at": "2026-04-28",
+        "retrieved_at": "2026-11-19T06:20:09.096920+00:00",
+        "source_hash": "16d23155432bb552ad65efecde78f68760ad4f380fc650f2d2f1f322e6426ad4",
+        "review_status": "source_checked",
+        "clinical_review": "not_performed",
+        "text": "哮喘｜症状｜常见表现包括咳嗽、喘息、呼吸短促和胸闷，症状可时轻时重。",
+        "score": 0.7757
+      },
+      {
+        "chunk_id": "2d89f4a2090ea768a792fb20ef352950",
+        "doc_id": "c9c4ae118ec147b17644938d037d47bd",
+        "title": "哮喘",
+        "section": "概述",
+        "source": "世界卫生组织（WHO）",
+        "url": "https://www.who.int/zh/news-room/fact-sheets/detail/asthma",
+        "publisher": "世界卫生组织（WHO）",
+        "source_id": "who-asthma",
+        "published_at": "2026-04-28",
+        "retrieved_at": "2026-11-19T06:20:09.096920+00:00",
+        "source_hash": "16d23155432bb552ad65efecde78f68760ad4f380fc650f2d2f1f322e6426ad4",
+        "review_status": "source_checked",
+        "clinical_review": "not_performed",
+        "text": "哮喘｜概述｜哮喘是与气道炎症和收紧有关的慢性肺病，可出现反复症状。",
+        "score": 0.6885
+      },
+      {
+        "chunk_id": "8c0a5b400f862723aea4622dd943a560",
+        "doc_id": "c9c4ae118ec147b17644938d037d47bd",
+        "title": "哮喘",
+        "section": "药物资料",
+        "source": "世界卫生组织（WHO）",
+        "url": "https://www.who.int/zh/news-room/fact-sheets/detail/asthma",
+        "publisher": "世界卫生组织（WHO）",
+        "source_id": "who-asthma",
+        "published_at": "2026-04-28",
+        "retrieved_at": "2026-11-19T06:20:09.096920+00:00",
+        "source_hash": "16d23155432bb552ad65efecde78f68760ad4f380fc650f2d2f1f322e6426ad4",
+        "review_status": "source_checked",
+        "clinical_review": "not_performed",
+        "text": "哮喘｜药物资料｜资料列举沙丁胺醇、倍氯米松等吸入药物；具体治疗由专业人员评估。",
+        "score": 0.6056
+      },
+      {
+        "chunk_id": "7b97d146c6c4525cf5598f1bd4711638",
+        "doc_id": "c9c4ae118ec147b17644938d037d47bd",
+        "title": "哮喘",
+        "section": "预防",
+        "source": "世界卫生组织（WHO）",
+        "url": "https://www.who.int/zh/news-room/fact-sheets/detail/asthma",
+        "publisher": "世界卫生组织（WHO）",
+        "source_id": "who-asthma",
+        "published_at": "2026-04-28",
+        "retrieved_at": "2026-11-19T06:20:09.096920+00:00",
+        "source_hash": "16d23155432bb552ad65efecde78f68760ad4f380fc650f2d2f1f322e6426ad4",
+        "review_status": "source_checked",
+        "clinical_review": "not_performed",
+        "text": "哮喘｜预防｜减少烟草烟雾及空气污染暴露、避免诱发因素有助于管理风险。",
+        "score": 0.5627
+      }
+    ],
+    "timings": {
+      "preprocess_ms": 2.52,
+      "embed_ms": 177.74,
+      "search_ms": 16.41,
+      "llm_ms": 3351.18,
+      "total_ms": 3550.89
+    },
+    "mode": "llm",
+    "citations": 1,
+    "removed_citations": 0,
+    "status": "ok",
+    "answer": "常见表现包括咳嗽、喘息、呼吸短促和胸闷，症状可时轻时重。[1]\n仅供参考，不能替代医生诊断与处方",
+    "confidence": 0.776,
+    "entity_filter_used": true
+  },
+  "repeat": {
+    "trigger": "api",
+    "scanned": 1,
+    "registered": 0,
+    "skipped": 1,
+    "added": 0,
+    "added_chunks": 0,
+    "pending": 0,
+    "failed": 0,
+    "elapsed_ms": 1209.79,
+    "stats": {
+      "runs": 14,
+      "added": 8,
+      "skipped": 5,
+      "failed": 0,
+      "pending": 0,
+      "last_trigger": "api",
+      "last_run": "2026-11-19T06:20:16.794153+00:00",
+      "documents": 4,
+      "chunks": 18,
+      "mode": "authoritative"
+    },
+    "authority": {
+      "documents": 4,
+      "chunks": 18,
+      "embedded": 0,
+      "reused": 18,
+      "points": 18,
+      "elapsed_ms": 581.28
+    }
+  },
+  "sources_after": {
+    "mode": "authoritative",
+    "documents": 4,
+    "chunks": 18,
+    "sources": [
+      {
+        "source_id": "who-hypertension",
+        "title": "高血压",
+        "publisher": "世界卫生组织（WHO）",
+        "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+        "published_at": "2025-09-25",
+        "retrieved_at": "2026-11-19T03:59:20.002195+00:00",
+        "source_hash": "a9a5678ace7635a5eeb06db9f7501e4fb049ae005332ca51fbf30090598dda4c",
+        "review_status": "source_checked",
+        "reviewed_by": "assistant_source_alignment",
+        "clinical_review": "not_performed"
+      },
+      {
+        "source_id": "who-diabetes",
+        "title": "糖尿病",
+        "publisher": "世界卫生组织（WHO）",
+        "url": "https://www.who.int/zh/news-room/fact-sheets/detail/diabetes",
+        "published_at": "2024-11-14",
+        "retrieved_at": "2026-11-19T03:59:20.474528+00:00",
+        "source_hash": "79a1f60b36eceb92d05324be5045563f990775b20cd2a9415a6e2e850a54508f",
+        "review_status": "source_checked",
+        "reviewed_by": "assistant_source_alignment",
+        "clinical_review": "not_performed"
+      },
+      {
+        "source_id": "who-influenza",
+        "title": "季节性流感",
+        "publisher": "世界卫生组织（WHO）",
+        "url": "https://www.who.int/zh/news-room/fact-sheets/detail/influenza-(seasonal)",
+        "published_at": "2025-02-28",
+        "retrieved_at": "2026-11-19T03:59:20.913405+00:00",
+        "source_hash": "045577542322a5613a7d78c49d5ef91660f51476bada27e44e8419817b93b678",
+        "review_status": "source_checked",
+        "reviewed_by": "assistant_source_alignment",
+        "clinical_review": "not_performed"
+      },
+      {
+        "source_id": "who-asthma",
+        "title": "哮喘",
+        "publisher": "世界卫生组织（WHO）",
+        "url": "https://www.who.int/zh/news-room/fact-sheets/detail/asthma",
+        "published_at": "2026-04-28",
+        "retrieved_at": "2026-11-19T06:20:09.096920+00:00",
+        "source_hash": "16d23155432bb552ad65efecde78f68760ad4f380fc650f2d2f1f322e6426ad4",
+        "review_status": "source_checked",
+        "reviewed_by": "assistant_source_alignment",
+        "clinical_review": "not_performed"
+      }
+    ],
+    "clinical_review_completed": false
+  },
+  "passed": true,
+  "review_scope": "来源文字核对，不代表临床专家审核"
+}

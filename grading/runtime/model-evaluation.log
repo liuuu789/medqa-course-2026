@@ -1,0 +1,1 @@
+{"dataset": "D:\\东软面向对象\\python\\第6章_基于数据挖掘的医药问答系统\\medqa-kg\\docs\\model_challenge.jsonl", "samples": 12, "metric": "exact_entity_span_micro_f1", "precision": 0.058823529411764705, "recall": 0.1111111111111111, "ner_f1": 0.07692307692307691, "intent_accuracy": 0.4166666666666667, "note": "小型手写问句与词典预标注挑战集，标签需人工复核；不覆盖临床泛化，禁止覆盖训练metrics"}

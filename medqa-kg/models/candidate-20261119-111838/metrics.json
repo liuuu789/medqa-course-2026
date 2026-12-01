@@ -1,0 +1,15 @@
+{
+  "ner_f1": 0.9995,
+  "intent_acc": 1.0,
+  "train_size": 5417,
+  "val_size": 588,
+  "intent_train": 5410,
+  "intent_val": 590,
+  "epochs": 20,
+  "seconds": 60.2,
+  "question_bank": 6000,
+  "dataset_docs": 11235,
+  "corpus_source": "D:\\东软面向对象\\python\\第6章_基于数据挖掘的医药问答系统\\medqa-kg\\data\\corpus\\question_bank.json",
+  "ner_metric": "token_micro_f1",
+  "validation": "按基础问句分组划分，扩展措辞不跨训练/验证；实体和模板仍可重叠，非临床泛化证明"
+}

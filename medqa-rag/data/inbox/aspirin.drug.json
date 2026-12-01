@@ -1,0 +1,17 @@
+{
+  "drug_name": "阿司匹林",
+  "generic_name": "阿司匹林（乙酰水杨酸）",
+  "brand_name": "拜阿司匹灵（Aspirin）",
+  "display_name": "拜阿司匹灵（阿司匹林）",
+  "manufacturer": "拜耳医药保健有限公司",
+  "inventor": "费利克斯·霍夫曼（Felix Hoffmann，1897 年，拜耳）",
+  "copyright_holder": "拜耳（Bayer）",
+  "approval_date": "1899 年上市",
+  "launch_date": "1899 年上市",
+  "indications": "解热镇痛，用于头痛、偏头痛、牙痛、关节痛等轻至中度疼痛；小剂量用于心脑血管疾病二级预防。",
+  "authoritative_source": "拜耳医药（Bayer）",
+  "evidence_url": "https://www.bayer.com/",
+  "source_urls": [
+    "https://www.bayer.com/"
+  ]
+}

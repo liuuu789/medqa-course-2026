@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>医药 RAG 问答 · 移动端</title>
+<style>
+body{margin:0;background:#f4f7fb;font:15px/1.6 "Microsoft YaHei",system-ui;color:#14213d}
+.bar{position:sticky;top:0;padding:14px 16px;background:#1d4ed8;color:#fff;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:#fbbf24;margin-right:6px;display:inline-block}
+.chat{padding:14px;display:grid;gap:10px;padding-bottom:80px}
+.bubble{max-width:88%;padding:11px 13px;border-radius:14px;white-space:pre-wrap;font-size:14px}
+.me{justify-self:end;background:#1d4ed8;color:#fff;border-bottom-right-radius:4px}
+.bot{justify-self:start;background:#fff;border:1px solid #dfe7f3;border-bottom-left-radius:4px}
+.meta{font-size:11px;color:#61708c;margin-top:6px}
+.src{font-size:11px;color:#1d4ed8;margin-top:4px}
+.input{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dfe7f3}
+input{flex:1;padding:11px;border:1px solid #dfe7f3;border-radius:10px;font-size:14px;outline:none}
+button{padding:10px 16px;border:0;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:600}
+</style>
+</head>
+<body>
+<div class="bar"><span><i class="dot" id="dot"></i>医药 RAG 问答</span><span style="font-size:12px;opacity:.85" id="stat">连接中</span></div>
+<div class="chat" id="chat"><div class="bubble bot">你好，我会先检索知识库再回答。可以问：2型糖尿病常用什么药？</div></div>
+<div class="input"><input id="q" placeholder="输入问题"><button onclick="send()">发送</button></div>
+<script>
+const API=location.origin,$=id=>document.getElementById(id);
+async function health(){try{const h=await (await fetch(API+'/health')).json();$('stat').textContent=h.status==='up'?'在线':'降级';$('dot').style.background=h.status==='up'?'#4ade80':'#fbbf24'}catch(e){$('stat').textContent='离线'}}
+async function examples(){try{const d=await (await fetch(API+'/demo/cases')).json();d.cases.slice(0,3).forEach(c=>{const el=document.createElement('div');el.className='bubble bot';el.style.cursor='pointer';el.textContent='试试：'+c.question;el.onclick=()=>{$('q').value=c.question;send()};$('chat').appendChild(el)})}catch(e){}}
+function add(text,cls){const el=document.createElement('div');el.className='bubble '+cls;el.textContent=text;$('chat').appendChild(el);window.scrollTo(0,document.body.scrollHeight);return el}
+async function send(){const q=$('q').value.trim();if(!q)return;$('q').value='';add(q,'me');const bot=add('检索中…','bot');try{const d=await (await fetch(API+'/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})})).json();bot.textContent=d.answer;const m=document.createElement('div');m.className='meta';m.textContent=`${d.status} · ${d.source_mode==='teaching'?'科普整理':'权威资料'} · ${d.mode} · ${d.confidence} · ${Math.round(d.timings.total_ms)}ms`;bot.appendChild(m);const s=document.createElement('div');s.className='src';s.textContent=(d.evidence||[]).slice(0,3).map((e,i)=>`[${i+1}] ${e.title} ${e.score}`).join('  ');bot.appendChild(s)}catch(e){bot.textContent='请求失败：'+e.message}}
+health();examples();setInterval(health,30000);
+</script>
+</body>
+</html>

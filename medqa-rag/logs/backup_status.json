@@ -1,0 +1,11 @@
+{
+  "status": "ok",
+  "trigger": "api",
+  "last_run": "20261128-141320",
+  "last_file": "backup-20261128-141320.tar.gz",
+  "size_mb": 5.85,
+  "sensitive_hits": 0,
+  "dry_run": true,
+  "pushed": false,
+  "delivery": "dry_run"
+}

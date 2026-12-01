@@ -1,0 +1,78 @@
+{
+  "plan": "medqa-rag",
+  "port": "8001",
+  "watcher_hit": true,
+  "watcher_hit_within_ms": 2039.68,
+  "pending": {
+    "pending": 1,
+    "last_trigger": "watcher"
+  },
+  "review": {
+    "status": "approved",
+    "sync": {
+      "trigger": "review",
+      "scanned": 2,
+      "registered": 1,
+      "skipped": 1,
+      "added": 4,
+      "added_chunks": 4,
+      "pending": 0,
+      "elapsed_ms": 5335.7,
+      "authority": {
+        "documents": 6,
+        "chunks": 26,
+        "embedded": 4,
+        "reused": 22,
+        "points": 26,
+        "elapsed_ms": 4339.67
+      }
+    }
+  },
+  "pre": {
+    "documents": 5,
+    "chunks": 22,
+    "points": 22
+  },
+  "after": {
+    "documents": 6,
+    "chunks": 26,
+    "points": 26
+  },
+  "asks": {
+    "癫痫有哪些症状": {
+      "status": "ok",
+      "source_mode": "authoritative",
+      "answer": "发作表现取决于脑内异常放电部位，可出现短暂意识或知觉丧失，以及运动、感觉、情绪或认知功能紊乱，有时伴尿便失禁。[1]\n仅供参考，不能替代医生诊断与处方",
+      "evidence_count": 4,
+      "total_ms": 1855.53
+    },
+    "癫痫吃什么药": {
+      "status": "ok",
+      "source_mode": "authoritative",
+      "answer": "高达70%的癫痫患者可通过恰当使用抗癫痫药物实现零发作[1]\n具体用药须由医生评估[1]\n仅供参考，不能替代医生诊断与处方\n\n教学语料补充：癫痫的常用药物：甲钴胺、氟桂利嗪、对乙酰氨基酚（商品名：扑热息痛、必理通）、左乙拉西坦（商品名：开浦兰）。（教学模拟语料，仅供学习参考。）",
+      "evidence_count": 5,
+      "total_ms": 1519.08
+    }
+  },
+  "sync1": {
+    "trigger": "api",
+    "scanned": 2,
+    "added": 0,
+    "skipped": 2,
+    "failed": 0,
+    "added_chunks": 0
+  },
+  "sync2": {
+    "trigger": "api",
+    "scanned": 2,
+    "added": 0,
+    "skipped": 2,
+    "failed": 0,
+    "added_chunks": 0
+  },
+  "final": {
+    "documents": 6,
+    "chunks": 26,
+    "inbox_files": 2
+  }
+}

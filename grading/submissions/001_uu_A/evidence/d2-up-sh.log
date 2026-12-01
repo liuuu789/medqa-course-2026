@@ -1,0 +1,107 @@
+﻿bash.exe :  Image medqa_a-bootstrap Building 
+所在位置 行:15 字符: 1759
++ ... 挖掘的医药问答系统"; & $bash -lc "cd '$root/medqa-kg' && ./up.sh" 2>&1 | Tee-O ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Image medqa_a-bootstrap Building :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Image medqa_a-api Building 
+ Image medqa_a-backup Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.72kB 0.0s done
+#1 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 603B 0.0s done
+#2 DONE 0.0s
+
+#3 [bootstrap internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 0.0s
+
+#4 [bootstrap internal] load .dockerignore
+#4 transferring context: 161B done
+#4 DONE 0.0s
+
+#5 [api 1/6] FROM docker.io/library/python:3.11-slim
+#5 DONE 0.0s
+
+#6 [bootstrap internal] load build context
+#6 transferring context: 106.06kB 0.0s done
+#6 DONE 0.0s
+
+#6 [api internal] load build context
+#6 DONE 0.0s
+
+#7 [bootstrap 4/6] COPY requirements.txt .
+#7 CACHED
+
+#8 [bootstrap 3/6] WORKDIR /app
+#8 CACHED
+
+#9 [bootstrap 2/6] RUN apt-get update && apt-get install -y --no-install-recommends git openssh-client     && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [bootstrap 5/6] RUN pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu     && pip install -r requirements.txt
+#10 CACHED
+
+#11 [bootstrap 6/6] COPY . .
+#11 CACHED
+
+#12 [backup] exporting to image
+#12 exporting layers done
+#12 writing image sha256:ce5dda6b3a4a6e722feda4f5586b07e933c31efec58392385029501f1fd1a625 done
+#12 naming to docker.io/library/medqa_a-backup 0.0s done
+#12 DONE 0.0s
+
+#13 [api] exporting to image
+#13 exporting layers done
+#13 writing image sha256:706cc3b3786c032542aaefb61c89f6c11cdf9f9ed9b71caa05b94f8ef0560df7 0.0s done
+#13 naming to docker.io/library/medqa_a-api done
+#13 DONE 0.0s
+
+#14 [bootstrap] exporting to image
+#14 exporting layers done
+#14 writing image sha256:b2c4ab3225fee3597b48ddb678c8d8ecf8cf8ffc1bf180a75df1cd7bcbb74c02 done
+#14 naming to docker.io/library/medqa_a-bootstrap done
+#14 DONE 0.1s
+
+#15 [backup] resolving provenance for metadata file
+#15 DONE 0.0s
+
+#16 [api] resolving provenance for metadata file
+#16 DONE 0.0s
+
+#17 [bootstrap] resolving provenance for metadata file
+#17 DONE 0.0s
+ Image medqa_a-bootstrap Built 
+ Image medqa_a-api Built 
+ Image medqa_a-backup Built 
+ Container medqa_a-mongo-1 Running 
+ Container medqa_a-neo4j-1 Running 
+ Container medqa_a-api-1 Running 
+ Container medqa_a-backup-1 Recreate 
+ Container medqa_a-bootstrap-1 Recreate 
+ Container medqa_a-bootstrap-1 Recreated 
+ Container medqa_a-backup-1 Recreated 
+ Container medqa_a-mongo-1 Waiting 
+ Container medqa_a-neo4j-1 Waiting 
+ Container medqa_a-neo4j-1 Healthy 
+ Container medqa_a-mongo-1 Healthy 
+ Container medqa_a-bootstrap-1 Starting 
+ Container medqa_a-bootstrap-1 Started 
+ Container medqa_a-bootstrap-1 Waiting 
+ Container medqa_a-bootstrap-1 Exited 
+ Container medqa_a-api-1 Waiting 
+ Container medqa_a-api-1 Healthy 
+ Container medqa_a-backup-1 Starting 
+ Container medqa_a-backup-1 Started 
+ Container medqa_a-neo4j-1 Waiting 
+ Container medqa_a-bootstrap-1 Waiting 
+ Container medqa_a-api-1 Waiting 
+ Container medqa_a-backup-1 Waiting 
+ Container medqa_a-mongo-1 Waiting 
+ Container medqa_a-bootstrap-1 Exited 
+ Container medqa_a-neo4j-1 Healthy 
+ Container medqa_a-api-1 Healthy 
+ Container medqa_a-mongo-1 Healthy 
+ Container medqa_a-backup-1 Healthy 

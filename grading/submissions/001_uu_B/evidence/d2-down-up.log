@@ -1,0 +1,7 @@
+﻿BEFORE {"mongo":true,"qdrant":true,"points":26,"raw_docs":11235,"clean_docs":11235,"legacy_points":11235,"source_mode":"authoritative","authoritative_documents":6,"aliases":92,"
+ Network medqa_b_default Removed 
+ Container medqa_b-api-1 not started: condition "service_completed_successfully" of service "bootstrap" not met 
+Error response from daemon: No such container: ba568f1f35898cb4c0eca0ddc9bc5895bd2f41a3e9b3172d0ff38674e7ab0972
+up_ok=True elapsed_s=349.4
+AFTER {"mongo":true,"qdrant":true,"points":26,"raw_docs":0,"clean_docs":0,"legacy_points":11235,"source_mode":"authoritative","authoritative_documents":6,"aliases":92,"interact
+AFTER_RECOVERED {"mongo":true,"qdrant":true,"points":26,"raw_docs":11235,"clean_docs":11235,"legacy_points":11235,"source_mode":"authoritative","authoritative_documents":6,"aliases":92,"interactio

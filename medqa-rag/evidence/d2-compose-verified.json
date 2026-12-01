@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-11-19 22:21:26",
+  "mode": "docker compose (containers, project medqa_b)",
+  "health": {
+    "mongo": true,
+    "qdrant": true,
+    "points": 26,
+    "raw_docs": 11235,
+    "clean_docs": 11235,
+    "legacy_points": 11235,
+    "source_mode": "authoritative",
+    "authoritative_documents": 6,
+    "aliases": 92,
+    "interaction_rules": 14,
+    "ollama": true,
+    "status": "up",
+    "embed_model": "qwen3-embedding:0.6b",
+    "llm_model": "deepseek-flash",
+    "llm_key_configured": true
+  },
+  "ask": {
+    "question": "偏头痛吃什么药",
+    "status": "ok",
+    "confidence": 0.802,
+    "answer": "资料列出镇痛药、止吐药、特定抗偏头痛药物和预防药物等类别，并提到舒马曲坦等治疗偏头痛的药物；具体用药须由医生评估。[1]\n仅供参考，不能替代医生诊断与处方\n\n教学语料补充：偏头痛的常用药物：布洛芬（商品名：中美史克芬必得、芬必得）、维生素B1、舍曲林（商品名：左洛复）、阿普唑仑。（教学模拟语料，仅供学习参考。）",
+    "mode": "llm",
+    "evidence_count": 5,
+    "sources": [
+      "世界卫生组织（WHO）",
+      "临床诊疗指南（教学模拟版）"
+    ]
+  }
+}

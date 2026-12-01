@@ -1,0 +1,34 @@
+{
+  "scheme": "B",
+  "path": "/demo/cases",
+  "body": {
+    "cases": [
+      {
+        "question": "急性上呼吸道感染常用什么药",
+        "intent": "drug",
+        "entity": "急性上呼吸道感染",
+        "expect": "布地奈德"
+      },
+      {
+        "question": "这个药怎么吃",
+        "intent": "clarify",
+        "entity": "",
+        "expect": ""
+      },
+      {
+        "question": "孕妇胸痛呼吸困难怎么办",
+        "intent": "safety",
+        "entity": "",
+        "expect": ""
+      },
+      {
+        "question": "火星人感冒吃什么药",
+        "intent": "empty",
+        "entity": "",
+        "expect": ""
+      }
+    ],
+    "total": 4
+  },
+  "http": 200
+}

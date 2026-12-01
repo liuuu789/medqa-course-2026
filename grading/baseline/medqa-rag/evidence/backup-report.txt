@@ -1,0 +1,7 @@
+备份时间: 2026-11-16 11:36:07
+触发: verification
+dry_run: True
+敏感扫描命中: 1
+  [email] D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-rag\.env.example:33 git@github.c***
+备份包: backup-20261116-113607.tar.gz (2.37 MB)
+dry-run: 仅本地打包，不执行 git push

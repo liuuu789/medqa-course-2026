@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\backup\backup.py", line 96, in run_backup
+    repo.mkdir(parents=True, exist_ok=True)
+  File "C:\Users\HUAWEI\AppData\Local\Programs\Python\Python311\Lib\pathlib.py", line 1116, in mkdir
+    os.mkdir(self, mode)
+OSError: [WinError 123] 文件名、目录名或卷标语法不正确。: 'git@github.com:<user>\\<private-repo>.git'
