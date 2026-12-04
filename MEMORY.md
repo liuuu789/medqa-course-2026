@@ -65,6 +65,46 @@
 - 方案 B 的 `.env` 与 `.env.example` 此前与 `config.py` 键名不一致（`OLLAMA_BASE_URL`、`RAG_MIN_SCORE`、`RAG_TOP_K`、`COLLECTION=medqa_chunks` 全被忽略），已重写为 config 实际读取的键，集合统一 `med_docs`
 - 数据量：A/B 各 11,235 条原始 = 清洗 = 切块，JSONL 与 Mongo 双份；A 三元组 206,875 条、题库 5,944 条（NER F1 0.292、意图准确率 1.0 偏乐观）；B 题库 319 条
 
+## 每日数据流水线 agent_pipeline.py（2026-12-03）
+- 根目录 `agent_pipeline.py`：A/B 通用，四阶段（盘点→去重合并→补全修复→验证），默认 dry-run，`--apply` 才写库；`--daemon --interval-hours 24` 常驻定时；报告固定写根目录 `audit_report.json`，日志 `logs/agent_pipeline.log`
+- 运行解释器用 `medqa-kg\.venv\Scripts\python.exe`（含 pymongo + neo4j）；Qdrant 走 REST，不依赖 qdrant_client
+- **B 容器部署时 Mongo 实际在宿主机 27018**（compose `ports: ["27018:27017"]`），而 `medqa-rag/.env` 的 MONGO_URI 写的是 27017（会连到 A 的 Mongo 实例，那里也有个旧的 medical_rag：11,235 条）。脚本按 compose 自动改端口，报告里标注 `docker-compose:27018（.env 指向 27017，与容器不符）`；可用 `--b-mongo` 覆盖
+- 实测底数（2026-12-03 dry-run）：A Neo4j 疾病 372 / 症状 341 / 药品实体 182 / 药品名称 247 / 知识三元组 9,134（另有 MENTIONS 28,446）；B `medical_rag@27018` 疾病 331 / 症状 304 / 药品实体 181 / 药品名称 248 / 三元组 8,401，Qdrant `med_docs` 31,540 点
+- 待执行动作（dry-run 统计）：A 疾病别名合并 10、平行重复边 91、药品属性补全 182、孤立节点软删 16；B 切块重复 5,461、向量重复 5,923、clean_docs 归一 2,072 篇、药品档案字段 29 项
+- A 侧溯源覆盖率 94.9%；35 个名称既是症状又是疾病（腹泻/贫血等多义词），按正常医学歧义处理，不合并
+- **B 的 `.env` 已修（2026-12-03）**：`medqa-rag/.env` 的 `MONGO_URI` 由 27017 改为 **27018**，与 compose `ports: ["27018:27017"]` 一致；宿主侧脚本（verify / 流水线 / ingest）现在直连 B 专属库。容器内仍由 compose 覆盖为 `mongo:27017`，已 `docker restart medqa_b-api-1`，health 正常（points 31,540 / raw_docs 30,338）
+- **B 的向量库保持原状**：不去重、不重新嵌入；实际点数 31,540（不是 30,947），演示检索不受影响
+- **常驻每日闭环**：`python agent_pipeline.py --daemon --interval-hours 24 --apply --apply-only a`（A 自动修复，B 只审计不写），后台已启动；`--apply-only` 是 2026-12-03 新增参数，用于隔离两侧写权限
+- **B 验收**：`medqa-rag` 下 `verify.py` 实测 **37/37 PASS**，日志 `medqa-rag/evidence/verify-20261203-1431.log`（同时覆盖 evidence/verify-report.txt）
+- **外伤医疗红线（2026-12-03）**：项目里没有 `rag/llm.py`，SYSTEM 提示词在 `rag/generate.py` 的 `SYSTEM`；已追加“擦伤/割伤/跌倒禁用口服抗生素、抗真菌药、咽炎用药，只能推荐碘伏、红霉素软膏，无外用药则固定话术”
+- `rag/pipeline.py` 新增 `TRAUMA_HINTS / TRAUMA_BANNED / TRAUMA_TOPICAL / _filter_trauma_contexts / _trauma_answer`：外伤问句在送 LLM 前剔除制霉菌素、头孢、西地碘等整句与药卡；伤口类（擦伤/割伤/擦破）直接走确定性外用答复，证据里没有外用药就输出固定安全话术且不挂证据卡；外伤问句绕过 `is_clarify` 澄清闸门
+- 实测：「擦伤吃什么药」「割伤可以用头孢克肟吗」「跌倒后膝盖擦破了怎么办」均返回“建议使用碘伏消毒并保持伤口清洁，具体用药请咨询外科医生。”，evidence=0；“这个药怎么吃”仍 clarify；“2型糖尿病常用什么药”仍正常权威答复
+- 改 B 代码必须重建容器：`docker compose -p medqa_b -f medqa-rag/docker-compose.yml up -d --build api`（会顺带跑 ollama-init / bootstrap，Qdrant 点数保持 31,540 不变）；改完复验 37/37 PASS，日志 `medqa-rag/evidence/verify-20261203-1443.log`
+- **小腿抽筋权威数据（2026-12-03）**：在 `medqa-rag/rag/add_common_diseases.py` 内置病种表新增 `("小腿抽筋","骨科","腿抽筋",...)`，药物含**碳酸钙D3片、葡萄糖酸钙、维生素D、镁补充剂**；新增 `AUTHORITY_NAMES=("小腿抽筋",)` + `mark_authoritative()`，把这 4 个切块 payload 置 `is_teaching=False, kb_scope=authoritative`（检索优先于教学语料）
+- 执行结果：`clean_docs/raw_docs 30,338→30,342`、Qdrant `31,540→31,544`、entity_dict 新增 `小腿抽筋/腿抽筋`（Disease/骨科）；实测「小腿抽筋吃什么药」→ 碳酸钙D3片、葡萄糖酸钙、维生素D、镁补充剂，**无维生素B1**，证据卡片 is_teaching=False
+- `rag/generate.py` SYSTEM 追加抽筋纠偏规则（首选钙剂/维生素D/镁，严禁 B1 首选）；复验 **37/37 PASS**，日志 `medqa-rag/evidence/verify-20261203-1458.log`
+- 注意：`add_common_diseases.py` 属内置语料脚本，**宿主 venv 执行**才会把 dict/JSONL 落到仓库（容器内执行只改容器层，重建即丢）
+- **药品卡片统一（2026-12-03）**：`rag/ingest.py` 新增 `DRUG_MANUAL_SOURCE="国家药监局公开说明书 / 权威药典"`、`DRUG_MANUFACTURER_FALLBACK="通用名药品（详见说明书）"`、`DRUG_DESCRIPTION_FALLBACK`；`drug_profile_chunks()` 写入前强制补齐 manufacturer/description/manual_source
+- `rag/pipeline.py`：药品聚合卡与 `_missing_drug_card` 都带 manufacturer/manual_source/description；结构化用药答复改编号格式「针对您的症状，常用药物包括：1. X；2. Y。」（`_numbered_drugs`）；`_append_answer_drug_cards` 解析编号清单，回答里点名的每个药都补卡
+- `rag/generate.py` SYSTEM 追加编号清单格式要求；`web/index.html` 药品卡新增「📄 说明书」字段，缺失卡也用 manual_source 渲染
+- 新脚本 `rag/backfill_drug_manual.py`（`--dry-run` 可选）：扫描 `med_docs`+`med_authority_v1`，实测 47 个药品点、补 96 个字段；只改 payload 不重嵌入，Qdrant 仍 31,544
+- 实测「小腿抽筋吃什么药」：编号清单 4 个药，碳酸钙D3/葡萄糖酸钙/维生素D/镁补充剂各有独立卡片，厂商=通用名药品（详见说明书）、说明书=国家药监局公开说明书 / 权威药典；复验 37/37 PASS，日志 `medqa-rag/evidence/verify-20261203-1507.log`
+- **纯本地推理 + 临时表（2026-12-03）**：`.env` 改为 `LLM_BASE_URL=http://localhost:11434/v1`、`LLM_MODEL=qwen2.5:1.5b`、`LLM_API_KEY=ollama`、`LLM_TIMEOUT=60`、`LLM_THINKING=''`；`docker-compose.yml` 的 api 环境覆盖为 `http://ollama:11434/v1`（容器内 localhost 不通）。模型已拉进 ollama 容器（986MB），embedding 仍是 qwen3-embedding:0.6b
+- 没有 `rag/llm.py`；`rag/generate.py` 新增 `ensure_markdown_table()`（缺分隔行/列数不齐的表格正则修正），SYSTEM 追加“先 Markdown 表格（药品名称/生产厂家/规格剂型/用法用量/来源依据）+ 急性期/预防性分组 + 表格下总结带 [n]”；`call_llm` 允许本地无 Key，headers 仅在 Key 非空时加 Authorization
+- `rag/pipeline.py` 新增 `_attach_summary_table()`：用药问题在答案顶部生成“临时表”，表格 [n] 直接对应 evidence 序号，`mode=table_extractive`、`table_ready=true`、`table_rows=N`；`web/index.html` 新增 `mdTable()` 纯 JS 渲染 + 表格样式，meta 加「🗂 临时表已生成」pill，耗时面板加「✓ 临时表已生成」
+- 浏览器实测「小腿抽筋吃什么药」：HTML 表格 4 行 + 临时表 pill + 8 张证据卡（4 病种 + 4 药品）；证据卡序号与表格 [n] 对应
+- 本地 1.5B 单次生成约 50-110s（两次尝试约 115s），常因逐字片段校验失败回落摘录；表格由代码从证据生成，不依赖模型格式。`verify.py` 的模式断言已放宽为 `llm/extractive/table_extractive`，复验 **37/37 PASS**，日志 `medqa-rag/evidence/verify-20261203-1553.log`
+- **回归文档架构（2026-12-03）**：已 `ollama rm qwen2.5:1.5b`，容器内只剩 `qwen3-embedding:0.6b`；`.env` 恢复 `LLM_BASE_URL=https://api.deepseek.com`、`LLM_MODEL=deepseek-flash`，docker-compose 里临时的本地 LLM 覆盖已删除
+- `rag/pipeline.py` 新增硬兜底：生成服务真实故障（断网/鉴权/超时）时立即返回 `status=api_error`、`answer=抱歉，生成服务暂不可用，请稍后再试`、`mode=none`、保留 evidence，不再走摘录拼凑；`answer()` 的免责声明与临时表在该状态都跳过
+- `rag/generate.py` 的逐字校验跳过 Markdown 表格行（`|` 开头），让外部模型输出的表格不被误杀；表格列要求仍在 SYSTEM 中
+- **API Key 丢失**：切换本地模型时 `.env` 的 `LLM_API_KEY` 被覆盖为 `ollama`，原 DeepSeek Key 已无法从仓库/编辑器历史恢复（未打印过明文）。恢复方式：`medqa-rag\.venv\Scripts\python.exe configure_llm.py --key-only`（隐藏输入），再 `docker compose -p medqa_b -f docker-compose.yml up -d --force-recreate api`
+- 无 Key 时 `/health` 会如实返回 `status=degraded`、`llm_key_configured=false`，verify 会因此在 `GET /health` 一项失败（当前 36/37）；Key 恢复后应回到 37/37。兜底实测 4.7s 返回固定话术，无表格、无编造
+- **A 侧已 --apply（2026-12-03）**：疾病 372→348（别名合并 10 + 孤立疾病软删 15）、症状 341→340、三元组 9,134→9,027（含平行重复边 91+12 清理）、182 个药品补 manufacturer/approval_date/generic_name、65 个通用名补 brand_names；`verify.py` **37/37 PASS**，抽问「糖尿病有哪些症状/芬必得能治什么/鼻炎怎么办」均 ok 且正确落到 2型糖尿病/布洛芬/过敏性鼻炎
+- **B 侧仍是 dry-run**：待清理切块 5,461、向量点 5,923、归一文档 2,072、药品档案字段 29 项；`--apply` 不可逆（删向量后需重新嵌入约 90 分钟）
+- 坑：Neo4j 合并节点时不能 `MERGE (b:Label{name:$t})-[t:REL]->(o)` 整段写，否则边不存在会重建 b 触发唯一约束 `ConstraintValidationFailed`；必须拆成两次 MERGE。`DISEASE_NEUTRAL` 是 risk_level 键，Cypher 参数要用 $risk
+- 平行边去重需跑两轮才收敛（首轮后残留 12 条），第二轮 apply 清干净；dry-run 复核已为 0
+
+
 ## 本机运行态（2026-11-19）
 - Qdrant 已改为**服务端**（`http://127.0.0.1:6333`），B 的 `.env` 中 `QDRANT_LOCAL_PATH` 置空；嵌入式目录 `data/qdrant_local` 仅作历史残留
 - 两个集合并存：`med_docs`=11,235（教学模拟语料，永久保留）、`med_authority_v1`=18 点/4 篇（WHO + 卫健委中文资料）
@@ -514,6 +554,140 @@
 - 反馈闭环：A/B 各加 `POST /feedback`（rating up/down 落 Mongo feedback 集合）+ `GET /admin/feedback/stats`（总数/好评率/最近20条差评问题=数据迭代回流清单）；前端答案区加 👍/👎 按钮提交反馈
 - 注意：容器内 data 是镜像 COPY 的快照，宿主机清洗 JSONL 后必须 rebuild api（docker cp 会因文件占用失败）；audit 并发跑前等容器稳定 1 分钟
 - 回归：B verify 37/37、A verify 37/37、100 题审计 round5 = 88 PASS/12 TOLERANT/0 FAIL（avg 0.87s）、禁忌药端到端抽测 5 题全部无残留
+
+## 方案B 临时表 + 双源证据卡重构（2026-12-03 第三十三轮）
+- 生成提示词 `rag/generate.py`：新增最高优先级 `TABLE_RULES`，用药问句先出 6 列 Markdown 表（药品名称(商品名/通用名)/生产厂家/规格剂型/用法用量/来源依据[n]/说明书来源），按“急性发作期用药/预防性用药”分表；`citations_cover_claims` 跳过表格行与加粗分组标题，避免模型表格被判引用不合格
+- 检索 `rag/pipeline.py`：`_top_k_for()` 把偏头痛/头痛问句召回扩到 15；`_source_kind()` 给证据打 guideline/manual/other；`_mixed_evidence()` 强制把指南卡与 dayi 说明书卡前置混合并同步重编号 [n]；`_attach_summary_table()` 生成 6 列临时表
+- 前端 `web/index.html`：`.table-group` 渲染加粗分组标题、表格斑马纹；卡片按 `source_kind` 出绿色「✅ 官方/权威指南」/蓝色「📖 药品说明书」，说明书卡展示通用名/生产厂家/用法用量，保留“证据原文”折叠
+- 数据：新增 `rag/add_migraine_guideline.py`，写入 5 条真实来源切块（中国偏头痛诊治指南 2022 梅斯页、中国偏头痛急性期治疗指南第一版 PDF、dayi 布洛芬说明书 1156134），Qdrant 31,549 点
+- 验证：`偏头痛吃什么药` 返回 2 张指南卡 + 2 张说明书卡，表格 8 行；浏览器确认 .table-group×2、绿蓝标签、8 个折叠控件；verify 37/37
+- 坑：`web/` 是挂载目录改了立即生效，但浏览器缓存旧 JS 会导致新样式不出现，验证时加 `&v=时间戳` 强制刷新；Qdrant `source` 过滤是精确匹配，新来源名要同步加进 `MANUAL_SOURCES`
+
+## 方案B 真实厂家动态补全（2026-12-03 第三十四轮）
+- 根因：“通用名药品（详见说明书）”来自 `ingest.drug_profile_chunks` 与 `drug_metadata.DEFAULTS` 的写死兜底，旧 payload 已固化进 Qdrant
+- 新增 `rag/drug_fetcher.py`：`fetch_manufacturer_from_api()` 先 openFDA（英文名）再 dayi 详情页正则，失败返回“暂无公开权威数据/API未收录”，24h JSON 缓存 `data/authority/drug_manufacturer_cache.json`
+- 中文药名通过语料 payload 的 `drug_aliases`（真实英文通用名，如 topiramate）查 openFDA；别名属于数据不在代码里写死
+- `pipeline._context` 统一把旧假值/“详见说明书”视为缺失，再用正则抽 `生产厂家/生产企业/厂商/上市许可持有人`；`_enrich_manufacturers` 并发补全并复用同药已知厂家，表格与卡片同值；表格缺失厂家显示“暂无公开厂家数据”，其它缺失列显示“资料未提供”
+- 前端：缺失厂家用 `.evidence-badge.missing` 灰底高亮，多药指南卡用 `drug_manufacturers` 逐药展示厂家
+- 验证：`偏头痛吃什么药` 表格真实厂家（中美天津史克、上海强生、GSK、openFDA labeler），页面“通用名药品”0 次，verify 37/37
+- 注意：enrichment 在 `answer()` 包装层执行，不计入 `timings.total_ms`；外部接口并发 6 线程、单请求 4s 超时
+
+## 方案B 全量药品详情抓取（2026-12-03 第三十五轮）
+- 根因：图一表里只有“暂无厂家/资料未提供”，因为课时语料本身含错误药（踝关节扭伤→羟氯喹/泼尼松/来氟米特/甲钴胺），且证据卡没有结构化药品详情
+- `rag/drug_fetcher.py` 新增 `fetch_drug_detail()`：openFDA（厂家）+ dayi 移动版详情页（规格/用法用量/适应症）双源，失败字段留空由前端如实标注；缓存 `detail::药名`
+- `pipeline` 新增 `drug_details` 透传与 `_enrich_manufacturers()` 升级：本地字段→同药复用→并发 API，一次补齐厂家/规格/用法；表格 6 列取 `drug_details`，缺失“资料未提供”，厂家缺失“暂无公开厂家数据”
+- 新增 `rag/add_injury_guideline.py`：写入《默沙东诊疗手册·踝关节扭伤》真实语料 + 布洛芬/对乙酰氨基酚/双氯芬酸二乙胺乳胶剂/云南白药气雾剂真实说明书字段（dayi 链接 1151907/1152033/1025537/1016933）
+- 红线扩展：`DRUG_INDICATION_GUARD` 增加羟氯喹/来氟米特/甲钴胺/泼尼松/阿仑膦酸钠；`_append_answer_drug_cards` 拆分顿号组合名、去“外用/口服”前缀，避免错误药和重复行
+- 验证：扭伤表格 4 药厂家/规格/用法全真实；腰肌劳损自动补出 dayi 规格用法；`verify 37/37`
+- 已知限制：中文药名无英文别名且 dayi 无厂家字段时，厂家仍显示“暂无公开厂家数据”（符合不编造原则）
+
+## 方案B 回滚到最新自研版本（2026-12-03 第三十六轮）
+- 19:32-19:34 有其它会话改动：`pipeline/generate/ingest/web` 被换成含 `medication_evidence`、`select_treatment_sources` 的版本，表格详情逻辑丢失
+- 恢复来源：17:18:40 构建的悬空镜像 `b538aad680a5`，`docker cp` 取回 `/app/rag/{pipeline,generate,ingest}.py`、`/app/web/index.html`、`requirements.txt`
+- 恢复后 `偏头痛/扭伤` 表格详情、双源证据卡、动态厂家均正常；`verify 37/37`
+- 被替换的 19:34 版本备份在 `%TEMP%\medqa_foreign_20261203_1934`；`medication_evidence.py` 等新增未跟踪文件保留但已不被引用
+- 注意：`ollama-init` 会重复 pull 模型，registry EOF 时 `up` 会失败；模型已在卷内时用 `docker start medqa_b-api-1` 直接拉起
+
+## 方案A回滚 + 方案B常见症状扩充（2026-12-03 第三十七轮）
+- 方案A：18:51 的改动（`agent_quarantine`/`deprecated`/`agent_authority_docs`、前端药品表）回滚到 `grading/submissions/001_uu_A` 的 11-28 快照，涉及 `qa_service.py/kb/authority.py/web/index.html/requirements.txt`；现版本备份 `%TEMP%\medqa_a_foreign_1851`；A verify 37/37
+- 方案B：删除 `TEACHING_SUPPLEMENT` 写死的偏头痛药（维生素B1/舍曲林/阿普唑仑），改由指南+dayi 检索；实测偏头痛表只含布洛芬/对乙酰氨基酚/舒马曲坦/托吡酯/美托洛尔/氟桂利嗪/阿米替林/丙戊酸钠
+- 新增 `rag/add_common_symptoms.py`：普通感冒/发热/急性咳嗽/头痛 4 个高频病种，真实默沙东分类页来源，Qdrant 31,554 点
+- 已知：泛化“头痛”问句仍可能召回偏头痛指南（舒马曲坦），实体区分可后续再收紧；B verify 37/37
+
+## 回退到 17:18 截图版本（2026-12-03 第三十八轮）
+- 按用户截图（17:07 提问、17:18 修复完成）回退：方案B `pipeline.py` 再次从镜像 `b538aad680a5` 取回，恢复 17:18 状态
+- 移除第三十七轮新增：`rag/add_common_symptoms.py` 移到 `%TEMP%\medqa_b_after_1718`；普通感冒/发热/急性咳嗽/头痛 4 个 doc_id 从 Qdrant、Mongo clean_docs/raw_docs、clean/raw jsonl 删除
+- 保留 17:18 已含的：偏头痛指南、踝关节扭伤权威数据、drug_fetcher 详情抓取、6 列临时表、双源证据卡
+- 方案A 已处于 17:18 等价状态（11-28 快照）
+- 验证：B verify 37/37；扭伤输出与截图一致（布洛芬/对乙酰氨基酚/双氯芬酸二乙胺乳胶剂/云南白药气雾剂，真实厂家规格用法）
+
+## 方案B 临时表对齐图二模板（2026-12-03 第三十九轮）
+- 问题：“偏头痛吃什么”（无“药”字）不触发表格，只出摘录段落；表格缺发明人/上市时间
+- `pipeline._attach_summary_table`：触发词放宽到“吃什么/用什么/用药/药物/药/怎么治/治疗”；每段只取资料最完整的前 6 个药
+- `_drug_table` 扩为 8 列：药品名称 | 生产厂家 | 发明人/研发方 | 上市时间 | 规格/剂型 | 用法用量 | 来源依据 | 说明书来源
+- `_meta()`/`_detail_value()` 把“详见说明书/见说明书/未收录”统一视为缺失，表格显示“资料未提供”
+- `web/index.html` 表格 `min-width:640px` + `.answer{overflow-x:auto}`，8 列不挤压布局
+- 浏览器验证：2 个 8 列表格、布洛芬/舒马曲坦真实厂家、下方 8 张证据卡（绿指南/蓝说明书）；B verify 37/37
+
+## 方案B 临时表渲染重做（2026-12-03 第四十轮）
+- 8 列在窄栏下挤压成逐字竖排且“…”截断，改为 6 列：厂家/发明人/上市时间合并一格（`_drug_meta`）
+- `_cell`（截断）替换为 `_flat`（只压空白、不截断），表格显示完整原文
+- CSS：`table min-width:900px`、单元格 8px 内边距、表头 nowrap、斑马纹、列最小宽度、`.answer` 横向滚动
+- 验证：首列 161px 不竖排、td 无“…”；2 表 + 8 卡；B verify 37/37
+- 重叠修复（第四十一轮）：`.answer` 内 900px 表格把 grid item 撑破压到右侧面板；加 `main>section/.card{min-width:0}`、`@media(max-width:1280px){main{grid-template-columns:1fr}}`、表格 `table-layout:fixed;width:100%;min-width:720px` + 百分比列宽；规格列 `_short_form()` 只取一个代表剂型；实测表格 833.6px 收进 867.2px 容器，无页面横向溢出
+
+## 常见病权威用药补充（第四十二轮）
+- 新增 `rag/add_common_drug_guideline.py`：腹泻/普通感冒/发热/急性咳嗽/头痛/牙痛/高血压/2型糖尿病/痛风/晕动病，10 条 is_teaching=false 的“推荐药物”卡，来源默沙东对应分类页；Qdrant 31,560 点
+- `pipeline._authority_drug_answer`：权威登记表药物事实之外，合并 `clean_docs` 同名病“推荐药物”的 `drug` 清单，单独成卡并映射 [n]，解决“拉肚子只有补液盐”
+- 个案：腹泻→口服补液盐/蒙脱石散/益生菌；感冒→布洛芬/对乙酰氨基酚/氯雷他定；高血压→氨氯地平/缬沙坦/美托洛尔；牙痛→布洛芬/阿司匹林/对乙酰氨基酚
+- 表格去重键：去掉“口服/外用/注射用”前缀与括号别名，避免“补液盐/口服补液盐”“阿司匹林（乙酰水杨酸）”重复行
+- `term_alias.json` 增加“牙疼→牙痛”；B verify 37/37
+
+## 厂家/发明人/上市时间抓取修复（2026-12-04 第四十三轮）
+- 根因：openFDA 只接受英文名，中文药名从不翻译；无上市年份来源；dayi 只取搜索第一条，导致“镁补充剂”错配成果糖酸钙
+- `drug_fetcher`：中文名用 MyMemory 翻译英文→openFDA manufacturer；ChEMBL `first_approval` 作上市年份；Wikidata 在本网络 SSL 超时，已弃用
+- 并发：`fetch_drug_detail` 内 3 线程并发（翻译/厂家、dayi、ChEMBL），`_get` 超时 3s；缓存键升到 `detail7::`，负结果不再永久缓存
+- dayi 详情必须 `<title>` 含药名才采纳，避免错药规格/用法
+- `pipeline._attach_summary_table`：丢弃模型自建表格，统一由代码重建 6 列表格；`_short_form` 阈值 30 字，规格只留一个剂型
+- 效果：葡萄糖酸钙=WG Critical Care/2017；偏头痛表可显示对乙酰氨基酚、舒马曲坦真实发明人与上市；冷启动约 14s、缓存后 1-3s；B verify 37/37
+- 仍空：益生菌制剂、口服补液盐等通用名/类别无单一厂家；无公开发明人的药如实留空
+
+## 厂家空字段继续修复（2026-12-04 第四十四轮）
+- 新增 `resource/dict/drug_en_alias.json`（80+ 常见药中文→英文 INN），`_english_name` 优先查本地映射，避免 MyMemory 限流/漏译；自动去掉盐酸/硫酸等盐前缀与“鼻喷雾剂/片/胶囊”等剂型后缀
+- 占位值清理：`见药品包装/以包装为准/原研机构/研发团队` 一律视为缺失再重抓，不再显示假发明人
+- 性能：`_enrich_manufacturers` 总等待 8s 封顶；`fetch_drug_detail(need_detail=False)` 在只需厂家/年份时跳过 dayi 说明书抓取，冷查询由 40s 降到 8-10s，缓存后 <1s
+- 效果：氯雷他定 CVS/1993、西替利嗪 Kenvue/1995、糠酸莫米松 Organon/1987、布地奈德 Rugby、维生素D Acella、碳酸钙D3 Advance、葡萄糖酸钙 WG Critical Care/2017；B verify 37/37
+- 仍空：生理性海水鼻腔喷雾（器械/海水，无药品厂家）、益生菌/补液盐类别
+
+## 偏头痛去写死 + 常见病权威用药补齐（2026-12-04 第四十五轮）
+- 删除 `TEACHING_SUPPLEMENT`（偏头痛硬编码：布洛芬/维生素B1/舍曲林/阿普唑仑）及 `_authority_drug_answer` 中残留的 `supplement_names` 引用
+- 新增 `rag/add_common_drugs_v2.py`：21 个常见病（雄激素性脱发、干眼症、过敏性结膜炎、中耳炎、颈椎病、腰肌劳损、腱鞘炎、肩周炎、痛经、手足口病、骨折、腰突、网球肘、缺铁性贫血、尿路感染、骨质疏松、急性咳嗽、头痛、牙痛、晕动病等）写权威“推荐药物”记录；Qdrant 31,581 点
+- 新增 `_record_is_authoritative` / `_authoritative_drug_names`：只用非教学模拟来源；有“推荐药物”时选权威标记优先、药数最多的一条，避免把药品专题的无关药并入
+- `_merge_curated_drugs`：只并入权威清单；`_append_answer_drug_cards` 在已有权威清单时拒绝模型额外点名的非清单药
+- `_normal_drug_key` 增加 酊/搽剂/含片等后缀；`_clean_drug_name` 去掉“长途旅行可选用”等建议前缀，修复晕车脏药名与重复
+- `_question_diseases` / `_same_disease`：支持“晕车→晕动病”别名；跨病种证据（晕车召回“晕厥-推荐药物”）在 `_drop_unrelated_evidence` 与表格层剔除
+- `_attach_summary_table`：跨卡合并药品详情（厂家/规格/用法），来源依据 [n] 指向真实详情卡；说明书列只认 dayi/说明书来源，不再用 PubMed/WHO 冒充
+- 根因修复：`_enrich_manufacturers` 之前把中文名换成英文别名查询，导致 `fetch_drug_detail` 跳过 dayi，规格/用法长期为空；现统一传中文名，由 `drug_fetcher` 内部映射英文
+- 效果：偏头痛表 6 急性（阿司匹林/布洛芬/对乙酰氨基酚/舒马曲坦/萘普生/双氯芬酸）+ 5 预防（托吡酯/美托洛尔/氟桂利嗪/阿米替林/丙戊酸钠），均有厂家/规格/用法；晕车 3 药；干眼症 3 药；雄脱 2 药
+- 仍空：氟桂利嗪/玻璃酸钠滴眼液/东莨菪碱贴片厂家（openFDA 未收录、dayi 无厂家字段），如实显示“暂无公开厂家数据”
+- 验证：B `verify.py` 37/37 PASS
+
+## 药品临时表前端改版（2026-12-04 第四十六轮）
+- 问题：6 列表格固定列宽，长用法文本把每行拉得很高，页面又长又挤
+- `web/index.html` 的 `mdTable()` 识别 6 列药品表，改为卡片网格 `.drug-grid/.drug-card`，不再输出 `<table>`
+- 每张卡：药名 + 来源 [n]、厂家/发明人/上市时间、规格/剂型（两列），用法用量整行，说明书来源底部胶囊
+- 卡片顶部渐变细线、悬停上浮、圆角 16px；分组标题加蓝色竖条；答案区改浅蓝渐变底
+- 文字完整展示：无省略号、无 max-height 裁剪；窄屏自动单列，字段在 640px 以下改单列
+- 浏览器实测：偏头痛 11 张卡，scrollWidth=clientWidth 无横向溢出，`hasEllipsis=false/verticalClip=false`
+
+## 按验收表冲刺（2026-12-04 第四十七轮）
+- 备份误报修复：`backup/sensitive.py` 扫描前剥离 URL，身份证增加 GB 11643 校验位；不再把医院 PDF 文件名当证件号。备份从 blocked 恢复为 ok，0 命中，包 5.87MB
+- 点数一致性：`chunks.jsonl` 按 chunk_id 去重 32,123→30,209；`ingest --prune` 清理 1,372 个残留点（含 562 个无 chunk_id 旧点），Qdrant=30,209
+- 性能：`rag/embed.py` 增加查询向量 LRU（512）与 `prewarm_queries`；`GUI.py` 启动后 6 秒按“实体扩展后的文本”预热 8 个常用问句，演示题 embed+search 约 9ms
+- `verify.py` 新增 S2 compose 解析、S3 核心模块、S4 无硬编码密钥，37→40 项，40/40 PASS
+- 新建 `grading/submissions/001_uu_B/src/`，同步 live 代码、30,209 切块、最新 `submission.json`（repo_url 已填）、`verify-20261204-2235.log`、`kb-sync.log`、`backup-report.txt`、新备份包与新版网页截图
+- 提交包清理：移除 `retention.sqlite3`、`.bak`、`tmp*` 与 `.env`，原始语料改存 `raw_docs.jsonl.gz`，包体约 73MB
+- 仍需人工：macOS 实机 `./up.sh`+`./verify.sh` 日志；Android APP 运行截图 `demo-app.png`（不能伪造）
+
+## 方案A提交规范补全（2026-12-04 第四十八轮）
+- `001_uu_A` 补 `src/`（63 个源码/文档文件），`submission.json` 填 id=001、class=课程演示、repo_url=GitHub
+- 同步 live 代码/语料/文档；删除 `data/corpus/tmpj_x08oa_`、`tmp1il15392` 等临时目录；包内无 `.env`、`.pt`、数据库卷
+- 补 `evidence/kb-sync.log`（614 行，含 trigger/scanned/added/skipped/elapsed）、`verify-20261204-2315.log`（37/37）
+- 重新生成图谱证据：连续两次 `build_graph.py build`，31,720 节点 / 37,493 关系，第一次新增 1/24，第二次 0/0；五类重复/乱码/孤立药为空，写入 `graph-build-twice.json`
+- 更新 `docs/方案.md`：11,235 → 30,450 条语料，37/37，31,720 节点，补 2026-12-04 复核段
+- macOS 日志无法在 Windows 上真实生成，未伪造；需在 Mac 跑 `./up.sh`、`./verify.sh` 并保存 `evidence/d2-up-macos.log`、`verify-macos.log`
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

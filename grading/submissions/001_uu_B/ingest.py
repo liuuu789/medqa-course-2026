@@ -215,6 +215,8 @@ def ingest_inbox(offline: bool = False) -> dict:
         with CHUNKS_FILE.open(encoding="utf-8") as fp:
             existing = [json.loads(line) for line in fp if line.strip()]
     merged = [chunk for chunk in existing if chunk.get("doc_id") not in doc_ids] + chunks
+    # 按 chunk_id 去重后再落盘，保证“切块行数 = 唯一向量点数”，避免历史追加产生重复行
+    merged = list({chunk["chunk_id"]: chunk for chunk in merged}.values())
     with CHUNKS_FILE.open("w", encoding="utf-8") as fp:
         for chunk in merged:
             fp.write(json.dumps(chunk, ensure_ascii=False) + "\n")
@@ -241,7 +243,38 @@ def ingest_inbox(offline: bool = False) -> dict:
         stats["note"] = "offline mode"
         _write_stats(stats)
         return stats
-    return index_chunks(list(unique.values()), stats)
+    result = index_chunks(list(unique.values()), stats)
+    if not limit:
+        # 全量入库后清掉历史版本残留点，保证点数与当前切块集合一致
+        try:
+            result["pruned_points"] = prune_stale_points(set(unique))
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("prune stale points failed: %s", type(exc).__name__)
+    return result
+
+
+def prune_stale_points(valid_chunk_ids: set[str]) -> int:
+    """删除 Qdrant 中不在当前切块集合里的历史残留点，返回删除数量。"""
+    from qdrant_client.http import models as qm
+
+    client = qdrant()
+    if not client.collection_exists(COLLECTION):
+        return 0
+    stale: list = []
+    offset = None
+    while True:
+        points, offset = client.scroll(COLLECTION, limit=512, offset=offset,
+                                       with_payload=["chunk_id"], with_vectors=False)
+        for point in points:
+            chunk_id = str((point.payload or {}).get("chunk_id") or "")
+            # 缺少 chunk_id 的历史点无法被引用与去重，也一并清理
+            if not chunk_id or chunk_id not in valid_chunk_ids:
+                stale.append(point.id)
+        if offset is None:
+            break
+    for start in range(0, len(stale), 512):
+        client.delete(COLLECTION, points_selector=qm.PointIdsList(points=stale[start:start + 512]), wait=True)
+    return len(stale)
 
 
 def index_chunks(items: list[dict], stats: dict, reuse_legacy: bool = False) -> dict:
@@ -327,9 +360,16 @@ if __name__ == "__main__":
     ap.add_argument("--vectors-only", action="store_true", help="使用已有切块续建向量")
     ap.add_argument("--inbox", action="store_true", help="只增量解析 data/inbox 药品档案并入库")
     ap.add_argument("--reuse-legacy-vectors", action="store_true", help="确认旧向量使用同一模型后允许复用")
+    ap.add_argument("--prune", action="store_true", help="只清理 Qdrant 中不在当前切块文件里的历史残留点")
     args = ap.parse_args()
     if args.reuse_legacy_vectors and not args.vectors_only:
         ap.error("--reuse-legacy-vectors 仅用于 --vectors-only")
+    if args.prune:
+        with CHUNKS_FILE.open(encoding="utf-8") as fp:
+            valid = {json.loads(line)["chunk_id"] for line in fp if line.strip()}
+        print(json.dumps({"valid_chunks": len(valid), "pruned": prune_stale_points(valid)},
+                         ensure_ascii=False, indent=2))
+        raise SystemExit(0)
     if args.inbox:
         if args.vectors_only or args.limit or args.skip_embed:
             ap.error("--inbox 不能与 --vectors-only / --limit / --skip-embed 同时使用")

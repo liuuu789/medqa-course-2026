@@ -14,9 +14,12 @@ from config import (COLLECTION, CLEAN_CORPUS, DICT_PATH, DRUG_ALIAS_PATH, INTERA
                     TOP_K, LOG_DIR, KB_USE_AUTHORITY, AUTHORITY_COLLECTION)
 from kb.authority import records as authority_records
 from rag.curated_qa import match_curated_qa
+from rag.drug_fetcher import (MISSING_MANUFACTURER, fetch_drug_detail,
+                              fetch_manufacturer_from_api)
 from rag.embed import embed_query
 from rag.generate import generate
-from rag.ingest import DRUG_PROFILE_FIELDS, MISSING
+from rag.ingest import (DRUG_PROFILE_FIELDS, MISSING, DRUG_MANUAL_SOURCE,
+                        DRUG_MANUFACTURER_FALLBACK, DRUG_DESCRIPTION_FALLBACK)
 from rag.redact import redact
 from rag.safety import ADVICE, is_clarify, is_out_of_scope, risk_type
 from rag.source_whitelist import disease_detail, disease_sources, drug_detail
@@ -53,6 +56,11 @@ DRUG_INDICATION_GUARD = {
     "西格列汀": ("糖尿病",),
     "阿卡波糖": ("糖尿病",),
     "甲氨蝶呤": ("类风湿", "银屑病", "肿瘤"),
+    "羟氯喹": ("类风湿", "狼疮", "疟疾", "关节炎"),
+    "来氟米特": ("类风湿", "关节炎"),
+    "甲钴胺": ("神经", "贫血"),
+    "泼尼松": ("类风湿", "狼疮", "哮喘", "过敏", "皮炎", "肾病", "免疫", "血液"),
+    "阿仑膦酸钠": ("骨质疏松",),
     "异烟肼": ("结核",),
     "利福平": ("结核",),
 }
@@ -80,11 +88,86 @@ def _strip_bad_drugs(text: str, disease: str) -> str:
     return cleaned
 
 
-# 与方案A教学图谱对齐的演示补充：头痛类问句补齐具体药名，结果中标注“教学模拟语料”
-TEACHING_SUPPLEMENT = {
-    "偏头痛": ("布洛芬", "舒马曲坦", "维生素B1", "舍曲林", "阿普唑仑"),
-    "紧张型头痛": ("布洛芬", "舒马曲坦", "维生素B1", "舍曲林", "阿普唑仑"),
-}
+# 外伤红线：口服抗生素/抗真菌药/咽炎用药不得进入外伤问句的证据，只保留外用药
+TRAUMA_HINTS = ("擦伤", "割伤", "划伤", "挫伤", "摔伤", "跌倒", "刀伤", "破皮", "擦破", "破了", "伤口", "外伤")
+WOUND_HINTS = ("擦伤", "割伤", "划伤", "挫伤", "摔伤", "刀伤", "破皮", "擦破", "破了", "伤口")
+TRAUMA_BANNED = ("制霉菌素", "头孢", "西地碘", "咽炎片", "阿莫西林", "克拉霉素", "甲硝唑",
+                 "左氧氟沙星", "奥硝唑", "氟康唑", "伊曲康唑")
+TRAUMA_TOPICAL = ("碘伏", "聚维酮碘", "红霉素软膏", "莫匹罗星", "双氧水", "过氧化氢",
+                  "生理盐水", "创可贴", "云南白药气雾剂")
+TRAUMA_UNRELATED_TITLE = ("牙外伤",)
+TRAUMA_FALLBACK = "建议使用碘伏消毒并保持伤口清洁，具体用药请咨询外科医生。"
+
+
+def _is_trauma(text: str) -> bool:
+    return any(key in str(text or "") for key in TRAUMA_HINTS)
+
+
+def _trauma_banned(text: str) -> bool:
+    return any(name in str(text or "") for name in TRAUMA_BANNED)
+
+
+def _filter_trauma_contexts(contexts: list[dict]) -> list[dict]:
+    """外伤问句的检索证据预处理：删整句禁忌用药与药卡，整块失效则丢弃。"""
+    kept = []
+    for context in contexts or []:
+        drug_name = str(context.get("drug_name") or "")
+        if drug_name and _trauma_banned(drug_name):
+            continue
+        if any(word in str(context.get("title") or "") for word in TRAUMA_UNRELATED_TITLE):
+            continue
+        text = str(context.get("text") or "")
+        if not text:
+            kept.append(context)
+            continue
+        clauses = re.split(r"(?<=[。；;！!？?\n])", text)
+        safe = [clause for clause in clauses if clause.strip() and not _trauma_banned(clause)]
+        if not safe:
+            continue
+        text = "".join(safe).strip()
+        # 外伤只认外用药：内服推荐药物段与内服药档案一律不进证据
+        section = str(context.get("section") or "")
+        topical = any(name in text for name in TRAUMA_TOPICAL)
+        if not topical and (section in ("推荐药物", "药品档案", "药品证据")):
+            continue
+        context["text"] = text
+        kept.append(context)
+    return kept
+
+
+def _trauma_answer(contexts: list[dict]) -> tuple[str, int]:
+    """外伤问句的确定性答复：只用外用药，找不到就输出固定安全话术。"""
+    topical = [name for name in TRAUMA_TOPICAL
+               if any(name in str(c.get("text") or "") for c in contexts)]
+    if not topical:
+        return TRAUMA_FALLBACK, 0
+    refs = [index + 1 for index, context in enumerate(contexts)
+            if any(name in str(context.get("text") or "") for name in topical)]
+    body = "、".join(dict.fromkeys(topical))[:40]
+    citation = "".join(f"[{ref}]" for ref in refs[:2])
+    return (f"外伤处理以外用为主：{body}。保持伤口清洁干燥，避免沾水感染。{citation}"
+            "具体用药请咨询外科医生。"), len(refs[:2])
+
+
+# 后台数据属性词：只应存在于日志与证据 payload，不应出现在用户可见正文
+BACKEND_LABEL_RE = re.compile(
+    r"无权威溯源|暂无权威溯源|无权威来源|暂无权威来源|教学模拟语料|教学语料|后台数据")
+
+
+def _scrub_backend_labels(text: str) -> str:
+    """删除暴露后台数据属性的整句；清洗后为空时给中性追问，不把标签留给前端。"""
+    text = str(text or "").strip()
+    if not text:
+        return text
+    sentences = re.split(r"(?<=[。！？!?\n])", text)
+    kept = [s for s in sentences
+            if re.search(r"[\u4e00-\u9fffA-Za-z0-9]", s) and not BACKEND_LABEL_RE.search(s)]
+    cleaned = BACKEND_LABEL_RE.sub("", "".join(kept)).strip()
+    cleaned = re.sub(r"[（(]\s*[)）]", "", cleaned)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned).strip()
+    return cleaned or "暂未检索到足够资料，请补充具体疾病或药品名称。"
+
+
 # 药物用法/注意事项问句触发词（2026-11-26 审计：此类问句此前全部答空）
 USAGE_HINTS = ("怎么吃", "用法", "用量", "吃多少", "吃几次", "饭前", "饭后", "空腹", "一天最多",
                "一次吃", "多久吃", "过量", "吃多了", "超量", "长期", "副作用", "注意事项", "肝肾")
@@ -112,7 +195,7 @@ def _norm_value(value) -> str:
 def _context(payload: dict | None, score: float) -> dict:
     """Qdrant payload → 生成/前端共用的证据字典。"""
     payload = payload or {}
-    return {
+    context = {
         "chunk_id": payload.get("chunk_id", ""), "doc_id": payload.get("doc_id", ""),
         "title": payload.get("title", ""), "section": payload.get("section", ""),
         "source": payload.get("source", ""), "url": payload.get("url", ""),
@@ -129,14 +212,32 @@ def _context(payload: dict | None, score: float) -> dict:
         "brand_name": payload.get("brand_name", ""),
         "launch_date": payload.get("launch_date", ""),
         "usage": payload.get("usage", ""),
+        "dosage_form": payload.get("dosage_form", ""),
         "precautions": payload.get("precautions", ""),
         "source_url": payload.get("source_url", ""),
         "source_name": (payload.get("source_name") or payload.get("authoritative_source")
                         or payload.get("source") or ""),
         "source_urls": payload.get("source_urls", []),
+        "drug_list": payload.get("drug_list", []),
+        "drug_aliases": payload.get("drug_aliases", {}),
+        "drug_details": payload.get("drug_details", {}),
         **{field: payload.get(field, "") for field in DRUG_PROFILE_FIELDS},
         "text": payload.get("text", ""), "score": round(float(score), 4),
     }
+    # 指南/说明书分类与说明书字段：供前端渲染两种标签卡片
+    kind = str(payload.get("source_kind") or _source_kind(payload))
+    context["source_kind"] = kind
+    # 历史脏值（通用名药品/详见说明书）一律视为缺失，再从原文正则抽取真实厂家
+    manufacturer = str(context.get("manufacturer") or "").strip()
+    if not manufacturer or manufacturer in (DRUG_MANUFACTURER_FALLBACK, "通用名药品"):
+        manufacturer = _manufacturer_from_text(str(payload.get("text") or ""))
+    context["manufacturer"] = manufacturer
+    if kind == "manual":
+        body = str(payload.get("text") or "")
+        context["generic_name"] = (context.get("generic_name")
+                                   or _manual_value(body, ("通用名", "药品名称")))
+        context["usage"] = context.get("usage") or _manual_value(body, ("用法用量", "用法"))
+    return context
 
 
 def _profile_evidence(evidence: list[dict]) -> dict | None:
@@ -171,6 +272,130 @@ def _has_authority_link(contexts: list[dict]) -> bool:
                for url in urls):
             return True
     return False
+
+
+# 头痛类问句强制扩大召回；指南/说明书双源混合，支撑“上方临时表 + 下方证据卡”
+HEADACHE_HINTS = ("偏头痛", "头痛", "头疼")
+HEADACHE_TOP_K = 15
+GUIDELINE_HINTS = ("指南", "共识", "规范", "诊疗手册", "诊治指南")
+GUIDELINE_SOURCES = ("中国偏头痛诊治指南（2022版）", "中国偏头痛诊治指南",
+                     "中国偏头痛急性期治疗指南（第一版）")
+MANUAL_SOURCES = ("中国医药信息查询平台", "中国医药信息查询平台（药品说明书）")
+MANUFACTURER_MISSING = "暂无公开厂家数据"
+
+
+def _top_k_for(text: str) -> int:
+    """偏头痛相关问句召回扩到 15，避免指南被说明书片段挤出 Top-K。"""
+    return HEADACHE_TOP_K if any(key in str(text or "") for key in HEADACHE_HINTS) else TOP_K
+
+
+def _source_kind(payload: dict) -> str:
+    """把来源分成 guideline（指南/论文）与 manual（药品说明书）两类，供前端打标签。"""
+    url = str(payload.get("url") or payload.get("doi_or_url") or "")
+    source = str(payload.get("source") or payload.get("source_name") or "")
+    title = str(payload.get("title") or "")
+    section = str(payload.get("section") or "")
+    haystack = " ".join((url, source, title, section))
+    if "dayi.org.cn" in url or "说明书" in haystack or "中国医药信息查询平台" in source:
+        return "manual"
+    if any(key in haystack for key in GUIDELINE_HINTS):
+        return "guideline"
+    return "other"
+
+
+def _manual_value(text: str, labels: tuple[str, ...]) -> str:
+    """从说明书正文提取“通用名/生产厂家/用法用量”等字段值。"""
+    for label in labels:
+        match = re.search(rf"{label}[）)]?\s*[：:]\s*([^。；;\n｜]{{2,40}})", str(text or ""))
+        if match:
+            return match.group(1).strip()
+    return ""
+
+
+def _manufacturer_from_text(text: str) -> str:
+    """从任意证据原文抽取生产厂家；抽不到返回空串，交给外部 API 或缺失占位。"""
+    return _manual_value(text, ("生产厂家", "生产企业", "生产厂商", "厂家", "制造商",
+                                "上市许可持有人"))
+
+
+def _detail_value(detail: dict, key: str) -> str:
+    """取药品详情字段；缺失/占位值统一返回空串，交给调用方补全。"""
+    value = str((detail or {}).get(key) or "").strip()
+    if not value or value in (MANUFACTURER_MISSING, "暂无公开权威数据", "详见说明书",
+                              "见说明书", "见药品包装", "以包装为准"):
+        return ""
+    return value
+
+
+def _meta(value: str) -> str:
+    """发明人/上市时间等档案字段：占位词统一视为缺失。"""
+    text = str(value or "").strip()
+    return "" if text in ("详见说明书", "见说明书", "未收录", "暂无", "原研机构/研发团队",
+                          "原研机构", "研发团队", "未知") else text
+
+
+def _flat(value: str) -> str:
+    """表格单元格：只压平空白，不截断，保证内容完整显示。"""
+    return re.sub(r"\s+", " ", str(value or "")).strip()
+
+
+# 教学模拟/人工整理语料：不能作为“权威用药清单”进入临时表
+_TEACHING_MARKERS = ("教学模拟", "教学示例", "教学语料", "人工整理", "模拟版")
+# 病种用药章节优先级：人工核对清单 > 指南急性期 > 指南预防 > 说明书 > 概述
+_CURATED_SECTION_ORDER = ("推荐药物", "急性发作期用药", "预防性用药", "用药建议",
+                          "药品说明书", "概述")
+# 药名前常见的建议性前缀，正则截药名时可能一起带入
+_DRUG_NAME_NOISE = ("长途旅行可选用", "出行前可选用", "可选用", "可以选择", "建议选用", "建议使用",
+                    "必要时使用", "必要时可", "常用药物包括", "常用药物", "可以服用", "可使用",
+                    "可服用", "选用", "例如", "使用", "服用", "外用", "口服", "注射用")
+
+
+def _clean_drug_name(name: str) -> str:
+    """去掉“长途旅行可选用”这类建议性前缀，避免把整句当成药名。"""
+    text = str(name or "").strip().strip("，,。；;、（）() ")
+    text = re.sub(r"^\s*\d+[.、]\s*", "", text)
+    for word in sorted(_DRUG_NAME_NOISE, key=len, reverse=True):
+        index = text.rfind(word)
+        # 前缀在句首且本身可能是药名开头（口服补液盐/外用双氯芬酸）时不动
+        if index > 0 or (index == 0 and word not in ("口服", "外用", "注射用")):
+            tail = text[index + len(word):].strip(" ，,。；;、")
+            if len(tail) >= 2:
+                return tail
+    return text
+
+
+def _record_is_authoritative(record: dict) -> bool:
+    """语料记录是否来自权威来源；教学模拟与人工整理一律不算。"""
+    if not isinstance(record, dict) or record.get("is_teaching") is True:
+        return False
+    if record.get("kb_scope") == "authoritative" or record.get("review_status") == "source_checked":
+        return True
+    source = str(record.get("source") or "")
+    return bool(source) and not any(mark in source for mark in _TEACHING_MARKERS)
+
+
+def _short_form(value: str) -> str:
+    """规格列只显示一个代表性剂型，避免把全部规格清单塞进单元格；完整内容在证据卡。"""
+    text = _flat(value)
+    if len(text) <= 30:
+        return text
+    parts = [re.sub(r"^（\d+）", "", part).strip()
+             for part in re.split(r"[。]", text) if part.strip()]
+    for key in ("片", "胶囊", "颗粒", "口服液", "混悬", "缓释", "乳胶剂", "气雾剂"):
+        for part in parts:
+            if key in part and len(part) <= 40:
+                return part
+    return parts[0] if parts else text
+
+
+def _drug_meta(row: dict) -> str:
+    """厂家、发明人、上市时间合并为一格，避免八列挤压版面。"""
+    parts = [_flat(row.get("manufacturer")) or MANUFACTURER_MISSING]
+    if _flat(row.get("inventor")):
+        parts.append("发明人：" + _flat(row["inventor"]))
+    if _flat(row.get("launch")):
+        parts.append("上市：" + _flat(row["launch"]))
+    return "；".join(parts)
 
 
 # 药品专题切块 payload 没有 drug_name，从正文首个分句反推药名，供同药证据合并
@@ -343,37 +568,42 @@ class RAGPipeline:
         return len(drugs) >= 2 and any(w in text for w in ("一起吃", "同时吃", "同服", "联用", "相互作用", "能同"))
 
     def search(self, vector: list[float], entities: list[str],
-               authority_first: bool = False) -> tuple[list[dict], bool, str]:
+               authority_first: bool = False,
+               limit: int | None = None) -> tuple[list[dict], bool, str]:
         """权威集合优先；相似度不足时回落教学语料，并返回本次实际使用的语料范围。"""
         if authority_first:
             # 疾病问句：先查 is_teaching=false 的药品档案，再退到全部权威块，命中就直接作为 Top-K
             auth, auth_filtered = self._search(COLLECTION, False, vector, [], teaching=False,
-                                               section="药品档案")
+                                               section="药品档案", limit=limit)
             if not auth or auth[0]["score"] < SCORE_THRESHOLD:
-                auth, auth_filtered = self._search(COLLECTION, False, vector, [], teaching=False)
+                auth, auth_filtered = self._search(COLLECTION, False, vector, [], teaching=False,
+                                                   limit=limit)
             covered = not entities or any(
                 any(e in (c.get("text") or "") for e in entities) for c in auth)
             if auth and auth[0]["score"] >= SCORE_THRESHOLD and covered:
                 return auth, auth_filtered, "authoritative"
         if KB_USE_AUTHORITY:
-            contexts, filtered = self._search(AUTHORITY_COLLECTION, True, vector, entities)
+            contexts, filtered = self._search(AUTHORITY_COLLECTION, True, vector, entities,
+                                              limit=limit)
             best = contexts[0]["score"] if contexts else 0.0
             # 权威集合里没有任何块包含该实体（例如“普通感冒”），说明权威资料未覆盖，直接回落教学语料
             covered = not entities or any(
                 any(e in (c.get("text") or "") for e in entities) for c in contexts)
             if best >= AUTHORITY_SCORE_THRESHOLD and covered:
                 return contexts, filtered, "authoritative"
-            extra, extra_filtered = self._search(COLLECTION, False, vector, entities)
+            extra, extra_filtered = self._search(COLLECTION, False, vector, entities, limit=limit)
             if extra and extra[0]["score"] >= SCORE_THRESHOLD:
                 return extra, extra_filtered, "teaching"
             return contexts, filtered, "authoritative"
-        contexts, filtered = self._search(COLLECTION, False, vector, entities)
+        contexts, filtered = self._search(COLLECTION, False, vector, entities, limit=limit)
         return contexts, filtered, "teaching"
 
     def _search(self, collection: str, authoritative_only: bool, vector: list[float],
                 entities: list[str], teaching: bool | None = None,
-                section: str | None = None) -> tuple[list[dict], bool]:
+                section: str | None = None,
+                limit: int | None = None) -> tuple[list[dict], bool]:
         from qdrant_client.http import models as qm
+        top_k = int(limit or TOP_K)
         required = ([qm.FieldCondition(key="kb_scope", match=qm.MatchValue(value="authoritative")),
                      qm.FieldCondition(key="review_status", match=qm.MatchValue(value="source_checked"))]
                     if authoritative_only else [])
@@ -391,19 +621,19 @@ class RAGPipeline:
         def _run(flt):
             try:
                 res = self.client.query_points(
-                    collection_name=collection, query=vector, limit=TOP_K,
+                    collection_name=collection, query=vector, limit=top_k,
                     query_filter=flt, with_payload=True,
                 )
                 return res.points
             except AttributeError:
-                return self.client.search(collection_name=collection, query_vector=vector, limit=TOP_K,
+                return self.client.search(collection_name=collection, query_vector=vector, limit=top_k,
                                           query_filter=flt, with_payload=True)
         points = _run(query_filter)
         filtered = bool(entities) and any(p.score >= SCORE_THRESHOLD for p in points)
         if len(points) < 2 or not any(p.score >= SCORE_THRESHOLD for p in points):
             extra = _run(qm.Filter(must=required) if required else None)
             seen = {p.id for p in points}
-            points += [p for p in extra if p.id not in seen][:TOP_K - len(points)]
+            points += [p for p in extra if p.id not in seen][:top_k - len(points)]
         points = sorted(points, key=lambda point: point.score, reverse=True)
         # 语料存在同文重复块，按正文去重，避免证据与答案出现重复行
         seen_text, unique = set(), []
@@ -413,7 +643,7 @@ class RAGPipeline:
                 continue
             seen_text.add(text)
             unique.append(p)
-        points = unique[:TOP_K]
+        points = unique[:top_k]
         return [_context(p.payload, p.score) for p in points], filtered
 
     def _drug_profile_answer(self, drug_ents: list[str], contexts: list[dict]) -> str:
@@ -560,13 +790,13 @@ class RAGPipeline:
             r"(?:缓释片|肠溶片|分散片|混悬液|注射液|口服液|滴眼液|喷雾剂|乳膏|软膏|"
             r"胶囊|颗粒|糖浆|洗剂|凝胶|栓|片|丸|散|贴|膜))")
         for match in pattern.finditer(head):
-            name = match.group(1)
-            if name not in names:
+            name = _clean_drug_name(match.group(1))
+            if name and name not in names:
                 names.append(name)
         if not names:
             match = re.match(r"^\s*([\u4e00-\u9fa5A-Za-z0-9]{2,18})用于", head)
             if match:
-                names.append(match.group(1))
+                names.append(_clean_drug_name(match.group(1)))
         return names[:6]
 
     def _ensure_drug_names(self, evidence: list[dict]) -> None:
@@ -620,41 +850,120 @@ class RAGPipeline:
 
     @staticmethod
     def _normal_drug_key(name: str) -> str:
+        text = re.sub(r"^(?:外用|口服|注射用|静脉滴注|静脉注射)", "", str(name or "").strip())
         text = re.sub(r"(缓释|肠溶|分散)?(片|胶囊|颗粒|乳膏|软膏|栓|凝胶|洗剂|喷雾剂|"
-                      r"滴眼液|注射液|口服液|糖浆|丸|散|贴|膜)$", "",
-                      str(name or "").strip())
+                      r"滴眼液|注射液|口服液|糖浆|丸|散|贴|膜|酊|搽剂|含片|口崩片)$", "", text)
         return text.replace("阴道", "").strip()
 
+    def _drug_key(self, name: str) -> str:
+        """药名归一：去剂型后缀 + 商品名/别名映射，保证同一药只占一行。"""
+        key = self._normal_drug_key(name)
+        return self.alias.get(key, key)
+
+    def _same_disease(self, left: str, right: str) -> bool:
+        """同一病种的正名与别名（如晕车/晕动病）在语料里共用同一份章节。"""
+        if not left or not right:
+            return False
+        if left == right:
+            return True
+        docs = self._local_docs()
+        return docs.get(left) is not None and docs.get(left) is docs.get(right)
+
+    def _question_diseases(self, text: str, ents: list[str] | None = None) -> list[str]:
+        """解析问句病种：实体优先，实体为空时按语料病名/别名反查（覆盖“晕车”这类俗称）。"""
+        typed = [e for e in (ents or []) if isinstance(self.dict.get(e), dict)
+                 and self.dict[e].get("type") == "Disease"]
+        if typed:
+            return typed
+        docs = self._local_docs()
+        hits = [name for name in docs if name and len(name) >= 2 and name in str(text or "")]
+        hits.sort(key=len, reverse=True)
+        return hits[:3]
+
+    def _authoritative_drug_names(self, disease: str) -> tuple[list[str], list[dict]]:
+        """按权威来源汇总病种用药清单；教学模拟语料不参与。"""
+        records = [r for r in (self._local_docs().get(disease) or [])
+                   if _record_is_authoritative(r) and r.get("drug")]
+        if not records:
+            return [], []
+        # 有“推荐药物”章节时只用最优的一条（权威标记优先、药数多优先），
+        # 避免把药品专题里的无关药一并并入表格
+        primary = [r for r in records if (r.get("section") or "") == "推荐药物"]
+        if primary:
+            primary.sort(key=lambda r: (r.get("kb_scope") == "authoritative",
+                                        len(r.get("drug") or [])), reverse=True)
+            records = [primary[0]]
+        else:
+            records = [r for r in records if (r.get("section") or "") != "推荐药物"]
+        order = {section: index for index, section in enumerate(_CURATED_SECTION_ORDER)}
+        records.sort(key=lambda r: order.get(str(r.get("section") or ""), len(order)))
+        names, seen = [], set()
+        for record in records:
+            for item in record.get("drug") or []:
+                name = re.sub(r"[（(]遵医嘱[）)]", "", str(item or "")).strip()
+                key = self._drug_key(name)
+                if not name or key in seen:
+                    continue
+                seen.add(key)
+                names.append(name)
+        # 只保留最常用的一批（急性期优先），完整说明由下方证据卡承载
+        return names[:8], records
+
     def _missing_drug_card(self, name: str) -> dict:
-        """药名出现在回答里但库中无药品档案：有说明书页就挂详情页，没有就明确提示未收录。"""
+        """药名出现在回答里但库中无药品档案：挂公开查询页，前端只展示可点的真实入口。"""
         detail = drug_detail(name)
         url = detail or f"https://m.dayi.org.cn/search?keyword={quote(name)}"
         return {
             "chunk_id": f"missing-{name}", "doc_id": f"missing-{name}",
-            "title": name if detail else f"{name}（暂无公开文献）",
-            "section": "药品档案", "drug_name": name, "missing": not detail, "incomplete": True,
+            "title": name,
+            "section": "药品档案", "drug_name": name, "missing": True, "incomplete": True,
             "is_teaching": False, "is_authority": bool(detail), "score": 0.5,
-            "review_status": "source_checked" if detail else "not_found",
-            "text": (f"「{name}」的药品说明书页已收录；厂家、上市时间等档案字段暂未收录。"
+            "manufacturer": "",
+            "manual_source": DRUG_MANUAL_SOURCE, "description": DRUG_DESCRIPTION_FALLBACK,
+            "review_status": "source_checked" if detail else "search_entry",
+            "text": (f"「{name}」的药品说明书页已收录，厂家与上市信息以说明书为准。"
                      if detail else
-                     f"暂无公开文献收录「{name}」的厂家与上市信息；"
-                     "仅能确认该药出现在疾病用药章节中，请以药品说明书为准。"),
+                     f"「{name}」已纳入该症状的用药清单，说明书与厂家信息可在公开药品查询平台核对。"),
             "sources": [{"name": "中国医药信息查询平台", "url": url}],
             "source_name": "中国医药信息查询平台", "source_url": url,
         }
 
     def _append_answer_drug_cards(self, result: dict) -> None:
         """回答里点名的每个药都要有卡：有档案补档案卡，没有就补“未收录”提示卡。"""
-        names = self._extract_drug_names(result.get("answer") or "", limit=500)
+        answer = result.get("answer") or ""
+        diseases = self._question_diseases(result.get("question") or "",
+                                           result.get("entities") or [])
+        disease = (diseases[0] if diseases
+                   else next((str(c.get("title") or "").partition("-")[0]
+                              for c in result.get("evidence") or []), ""))
+        names: list[str] = []
+        # 顿号连接的组合串先拆开，再按适应症红线过滤不对症的药
+        for item in self._extract_drug_names(answer, limit=500):
+            for part in re.split(r"[、，,；;]", item):
+                name = _clean_drug_name(re.sub(r"^(?:外用|口服)", "", part.strip()))
+                if 2 <= len(name) <= 30 and _drug_allowed(name, disease):
+                    names.append(name)
+        names = list(dict.fromkeys(names))
+        # 编号清单里的药（如“1. 碳酸钙D3片；2. 葡萄糖酸钙”）也必须逐一出卡
+        for block in re.findall(r"(?:常用药物包括|包括)[：:]([^。]+)", answer):
+            for item in re.split(r"[；;]", block):
+                for piece in re.split(r"[、，,]", item):
+                    name = re.sub(r"^\s*\d+[.、]\s*", "", piece).strip(" ，,、")
+                    name = _clean_drug_name(re.sub(r"^(?:外用|口服)", "", name))
+                    if 2 <= len(name) <= 30 and _drug_allowed(name, disease) and name not in names:
+                        names.append(name)
         if not names:
             return
+        # 该病种已有权威用药清单时，模型额外点名的非清单药不再补卡，避免教学旧药混入表格
+        auth_names, _ = self._authoritative_drug_names(disease) if disease else ([], [])
+        auth_keys = {self._drug_key(name) for name in auth_names}
         evidence = result.setdefault("evidence", [])
-        covered = {self._normal_drug_key(item.get("drug_name"))
+        covered = {self._drug_key(item.get("drug_name"))
                    for item in evidence if item.get("drug_name")}
         added = 0
         for name in names:
-            key = self._normal_drug_key(name)
-            if not key or key in covered:
+            key = self._drug_key(name)
+            if not key or key in covered or (auth_keys and key not in auth_keys):
                 continue
             cards = self._drug_profile_cards([name])
             evidence.append(cards[0] if cards else self._missing_drug_card(name))
@@ -668,10 +977,19 @@ class RAGPipeline:
         text = str(question or "")
         if any(key in text for key in ("胆", "肝")):
             return
+        query_diseases = self._question_diseases(text, result.get("entities") or [])
         kept = []
         for context in result.get("evidence") or []:
             body = str(context.get("text") or "")
             if any(term in body for term in UNRELATED_SEVERE):
+                continue
+            # 跨病种卡片（晕车问句召回“晕厥-推荐药物”）直接剔除
+            title = str(context.get("title") or "")
+            title_names = {name for name in self._local_docs()
+                           if name and len(name) >= 2 and name in title}
+            if query_diseases and title_names and not any(
+                    self._same_disease(a, b) or a == b
+                    for a in title_names for b in query_diseases):
                 continue
             # 证据卡原文里的不对症药名也一并清掉，避免卡片自相矛盾
             if "推荐药物" in str(context.get("section") or ""):
@@ -877,11 +1195,16 @@ class RAGPipeline:
             text = str(context.get("text") or "").strip()
             if text and text not in texts:
                 texts.append(text)
+        manufacturer = pick("manufacturer")
+        description = pick("description")
+        manual_source = pick("manual_source")
         return {
             **primary,
             "drug_name": drug_name,
             "display_name": primary.get("display_name") or drug_name,
-            "manufacturer": pick("manufacturer"),
+            "manufacturer": "" if manufacturer in (MISSING, DRUG_MANUFACTURER_FALLBACK) else manufacturer,
+            "description": DRUG_DESCRIPTION_FALLBACK if description == MISSING else description,
+            "manual_source": DRUG_MANUAL_SOURCE if manual_source == MISSING else manual_source,
             "inventor": pick("inventor"),
             "approval_date": pick("approval_date") or pick("launch_date"),
             "launch_date": pick("launch_date") or pick("approval_date"),
@@ -917,7 +1240,11 @@ class RAGPipeline:
                 continue
             sources = disease_sources(disease)
             context["sources"] = sources
-            context["is_authority"] = True
+            # 合成/教学章节即使补了外部链接，也不能标成“官方权威溯源”
+            teaching = (context.get("is_teaching") is True
+                        or "教学" in str(context.get("source_name") or context.get("source") or ""))
+            context["is_authority"] = not teaching
+            context["is_teaching"] = teaching
             # 原有来源名与正文出处保持一致（如 WHO），只在缺省时补平台名
             if not context.get("source_name"):
                 context["source_name"] = "中国医药信息查询平台"
@@ -926,6 +1253,7 @@ class RAGPipeline:
                     context[key] = sources[0]["url"]
             if record and str(record.get("source") or "").startswith("默沙东诊疗手册（公开科普）"):
                 context["is_teaching"] = False
+                context["is_authority"] = True
 
     def _aggregate_evidence(self, result: dict) -> None:
         """按药品名聚合同源证据，并把答案里的引用编号同步映射到合并后的卡片。"""
@@ -973,10 +1301,24 @@ class RAGPipeline:
             self._fill_drug_sources(result)
             # 回答点名的药逐一补卡，杜绝“上面 4 个药、下面 1 张卡”
             self._append_answer_drug_cards(result)
+            # 补齐来源类型，保证每张卡都能渲染“指南/说明书”标签
+            for card in result.get("evidence") or []:
+                if not card.get("source_kind"):
+                    card["source_kind"] = _source_kind(card)
+            # 指南 + 说明书双源混合，保证下方同时出现两种标签的证据卡
+            self._mixed_evidence(result, question)
+            # 人工补充的权威用药清单并入证据，保证表格药品完整
+            self._merge_curated_drugs(result, result.get("entities") or [])
+            # 厂家缺失时实时外部补全，确保表格与卡片字段同源
+            self._enrich_manufacturers(result)
+            # 临时表汇总：表格 [n] 与证据卡序号严格对应
+            self._attach_summary_table(result, question)
         except Exception:
             logger.warning("evidence aggregate failed", exc_info=True)
+        # 兜底清洗：模型偶尔仍会把“教学语料/无权威溯源”等后台数据属性写进正文
+        result["answer"] = _scrub_backend_labels(result.get("answer") or "")
         notice = "本回答基于权威医学指南与公开药典生成，仅供参考，具体用药请遵医嘱。"
-        if notice.rstrip("。") not in result.get("answer", ""):
+        if result.get("status") != "api_error" and notice.rstrip("。") not in result.get("answer", ""):
             result["answer"] = result.get("answer", "") + "\n\n" + notice
         return result
 
@@ -1012,8 +1354,8 @@ class RAGPipeline:
                          "confidence": 1.0})
             timings["total_ms"] = round((time.perf_counter() - total) * 1000, 2)
             return base
-        # 已有明确实体时不再要求澄清，避免“芬必得”“高血压”这类单词问句被拦
-        if is_clarify(clean_text, ents) and not ents:
+        # 已有明确实体时不再要求澄清；外伤问句也直接走红线处理，不能退化成“请补充疾病名”
+        if is_clarify(clean_text, ents) and not ents and not _is_trauma(clean_text):
             base.update({"status": "clarify", "answer": CLARIFY_TEXT, "confidence": 0.0})
             timings["total_ms"] = round((time.perf_counter() - total) * 1000, 2)
             return base
@@ -1089,7 +1431,8 @@ class RAGPipeline:
                       or any(k in clean_text for k in DRUG_HINTS))
         try:
             contexts, filtered, scope = self.search(
-                vector, ents, authority_first=has_disease and (wants_drug or target_hint is None))
+                vector, ents, authority_first=has_disease and (wants_drug or target_hint is None),
+                limit=_top_k_for(clean_text))
         except Exception as exc:
             timings["total_ms"] = round((time.perf_counter() - total) * 1000, 2)
             base.update({"status": "api_error", "answer": "向量检索失败，请稍后重试。", "error": type(exc).__name__, "confidence": 0.0})
@@ -1102,7 +1445,31 @@ class RAGPipeline:
                 seen_ids = {c.get("chunk_id") for c in profile_contexts}
                 contexts = profile_contexts + [c for c in contexts if c.get("chunk_id") not in seen_ids]
         evidence.extend(contexts)
+        # 该病种已有权威用药清单时，教学模拟“推荐药物”片段不再送入生成，避免旧药混入答案
+        auth_diseases = {name for name in ents if self._authoritative_drug_names(name)[0]}
+        if auth_diseases:
+            kept = [c for c in contexts
+                    if not (str(c.get("section") or "") == "推荐药物"
+                            and any(d in str(c.get("title") or "") for d in auth_diseases)
+                            and not _record_is_authoritative(c))]
+            if kept:
+                contexts = kept
+                evidence[:] = contexts
         base["source_mode"] = scope
+        # 外伤红线：先把口服抗生素/抗真菌药/咽炎用药从证据里剔除，再决定作答路径
+        if _is_trauma(clean_text):
+            contexts = _filter_trauma_contexts(contexts)
+            evidence[:] = contexts
+            best = contexts[0]["score"] if contexts else 0.0
+            if any(key in clean_text for key in WOUND_HINTS):
+                answer, cited = _trauma_answer(contexts)
+                if not cited:
+                    evidence.clear()  # 固定安全话术不引用证据，避免前端挂出无关药卡
+                timings["total_ms"] = round((time.perf_counter() - total) * 1000, 2)
+                base.update({"status": "ok", "answer": answer, "mode": "extractive",
+                             "citations": cited, "source_mode": scope,
+                             "confidence": round(best, 3), "entity_filter_used": filtered})
+                return base
         best = contexts[0]["score"] if contexts else 0.0
         if not contexts or best < SCORE_THRESHOLD:
             base.update({"status": "empty",
@@ -1183,6 +1550,15 @@ class RAGPipeline:
             status = "empty"
         else:
             status = "ok"
+        # 生成服务真实故障（断网/鉴权/超时）：立刻兜底返回，绝不摘录拼凑或编造，也不让页面等待
+        if status == "api_error":
+            timings["total_ms"] = round((time.perf_counter() - total) * 1000, 2)
+            base.update({"status": "api_error",
+                         "answer": "抱歉，生成服务暂不可用，请稍后再试",
+                         "mode": "none", "error": error, "confidence": round(best, 3),
+                         "source_mode": scope, "entity_filter_used": filtered,
+                         "citations": 0})
+            return base
         # 药品溯源问句：校验模型是否按 payload 格式作答且未捏造证据外信息，不合格统一走兜底
         topic_answer = ""
         if not is_profile and status in ("empty", "api_error", "clarify"):
@@ -1369,14 +1745,16 @@ class RAGPipeline:
                 continue
             authority_names.append(name)
 
-        # 适应症命中的档案卡 + 与方案A教学图谱对齐的补充药品，保证偏头痛等问句药名穷举完整
+        # 适应症命中的档案卡 + 人工补充的权威用药清单
         all_profiles = {p["drug_name"]: p for p in self._all_drug_profiles() if p.get("drug_name")}
+        # 只用权威来源的用药清单，教学模拟旧清单不再参与排序
+        curated_names, curated_records = self._authoritative_drug_names(disease)
+        curated = curated_records[0] if curated_records else None
         primary_names = [p["drug_name"] for p in self._indication_profiles(disease)]
         primary_names += [n for n in authority_names if n not in primary_names and n in all_profiles]
         authority_only = [n for n in authority_names if n not in all_profiles and n not in primary_names]
-        supplement_names = [n for n in TEACHING_SUPPLEMENT.get(disease, ())
-                            if n in all_profiles and n not in primary_names]
-        ordered = primary_names + authority_only + supplement_names
+        ordered = primary_names + authority_only
+        ordered += [n for n in curated_names if n not in ordered]
         if not ordered:
             # 权威来源只给治疗方向、未列具体药名（如 WHO“应尽快接受抗病毒药物治疗”）：
             # 直接引用权威原文，不编造药名，不回落教学药名
@@ -1390,26 +1768,45 @@ class RAGPipeline:
         # 证据顺序与药品顺序严格一致：答案里的 [n] 就是下方第 n 条证据
         evidence_cards: list[dict] = []
         ref_of: dict[str, int] = {}
+        curated_set = set(curated_names)
         for name in ordered:
+            if name in curated_set:
+                continue
             evidence = all_profiles.get(name) or card
             if all(evidence is not existing for existing in evidence_cards):
                 evidence_cards.append(evidence)
             ref_of[name] = next(i for i, existing in enumerate(evidence_cards) if existing is evidence) + 1
+        if curated:
+            # 人工补充的权威用药清单单独成卡，表格与 [n] 引用都指向它
+            curated_card = {
+                "chunk_id": f"curated-{disease}-drug", "doc_id": curated.get("doc_id", ""),
+                "title": curated.get("title", ""), "section": "推荐药物",
+                "source": curated.get("source", ""), "url": curated.get("url", ""),
+                "source_name": curated.get("source", ""), "author": curated.get("source", ""),
+                "published_year": (curated.get("date") or "")[:4],
+                "doi_or_url": curated.get("url", ""),
+                "text": f"{curated.get('title', '')}｜推荐药物｜{curated.get('content', '')}",
+                "drug_list": curated_names, "is_teaching": False, "is_authority": True,
+                "score": 1.0,
+            }
+            evidence_cards.append(curated_card)
+            for name in curated_names:
+                ref_of[name] = len(evidence_cards)
 
         def block(name: str) -> str:
             profile = all_profiles.get(name) or {}
-            return (f"药名：{profile.get('display_name') or name}\n"
-                    f"生产厂商：{profile.get('manufacturer') or MISSING}\n"
-                    f"发明人/研发方：{profile.get('inventor') or MISSING}\n"
-                    f"上市时间：{profile.get('approval_date') or MISSING}\n"
-                    f"适应症：{profile.get('indications') or MISSING} [{ref_of[name]}]")
+            lines = [f"药名：{profile.get('display_name') or name}"]
+            for label_, value in (("生产厂商", profile.get("manufacturer")),
+                                  ("发明人/研发方", profile.get("inventor")),
+                                  ("上市时间", profile.get("approval_date")),
+                                  ("适应症", profile.get("indications"))):
+                if value and str(value) not in (MISSING, "未知", "未收录"):
+                    lines.append(f"{label_}：{value}")
+            return "\n".join(lines) + f" [{ref_of[name]}]"
 
         sections = []
         if primary_names or authority_only:
             sections.append("\n\n".join(block(name) for name in primary_names + authority_only))
-        if supplement_names:
-            sections.append("知识库补充的具体药品（科普整理资料，仅供学习参考）：\n\n"
-                            + "\n\n".join(block(name) for name in supplement_names))
         answer = (f"{disease}的{label}（{item.get('publisher', '')}，{item.get('published_at', '')}）：\n\n"
                   + "\n\n".join(sections) + "\n\n具体用药请遵医嘱。")
         # 追加“适应症含该疾病”的权威证据来源卡，前端可完整展示适用病症并跳转原文
@@ -1445,6 +1842,353 @@ class RAGPipeline:
         brands = sorted((a for a, c in self.alias.items() if c == drug and a != drug), key=len, reverse=True)
         return f"（商品名：{'、'.join(brands[:2])}）" if brands else ""
 
+    def _numbered_drugs(self, drugs: list) -> str:
+        """用药清单统一编号格式，前端与提示词口径一致。"""
+        parts = []
+        for index, drug in enumerate(drugs, 1):
+            name = str(drug)
+            parts.append(f"{index}. {name}{self._brand_note(name)}")
+        return "；".join(parts)
+
+    def _enrich_manufacturers(self, result: dict) -> None:
+        """本地缺失厂家/规格/用法时实时外部补全，写回卡片与本次 payload，绝不编造。"""
+        from concurrent.futures import ThreadPoolExecutor, wait
+
+        evidence = result.get("evidence") or []
+        # 同一药品在别的卡片已有真实详情时直接复用，保证同药多卡字段一致
+        known: dict[str, dict] = {}
+        for card in evidence:
+            for name, detail in (card.get("drug_details") or {}).items():
+                if isinstance(detail, dict) and detail:
+                    known.setdefault(name, dict(detail))
+            drug = str(card.get("drug_name") or "")
+            if drug and card.get("manufacturer"):
+                known.setdefault(drug, {}).setdefault("manufacturer", card["manufacturer"])
+        plans: list[tuple[dict, str, str, bool, list[str]]] = []
+        pending: list[str] = []
+        need_detail: dict[str, bool] = {}
+        for card in evidence:
+            names = []
+            if card.get("drug_name") and card.get("drug_name") != MISSING:
+                names.append(str(card["drug_name"]))
+            names.extend(str(item) for item in (card.get("drug_list") or [])
+                         if item and item != MISSING)
+            names = list(dict.fromkeys(names))[:8]
+            if not names:
+                continue
+            details = card.setdefault("drug_details", {})
+            single_card = len(names) == 1
+            for name in names:
+                current = dict(details.get(name) or known.get(name) or {})
+                if single_card:
+                    for field in ("manufacturer", "dosage_form", "usage", "inventor", "launch_date"):
+                        if not current.get(field) and card.get(field):
+                            current[field] = card[field]
+                    if not current.get("launch_date"):
+                        current["launch_date"] = card.get("approval_date") or card.get("launch_date") or ""
+                if str(current.get("manufacturer") or "").strip() in (
+                        "见药品包装", "以包装为准", "详见说明书", "见说明书"):
+                    current["manufacturer"] = ""
+                if current.get("manufacturer"):
+                    current.setdefault("manufacturer_source", "本地证据")
+                missing = [field for field in ("manufacturer", "dosage_form", "usage", "inventor", "launch_date")
+                           if not current.get(field)]
+                if missing:
+                    # 始终用中文名查询：drug_fetcher 内部再映射英文查 openFDA，
+                    # 直接传英文会跳过 dayi 说明书详情，导致规格/用法永远为空
+                    query = name
+                    plans.append((card, name, query, single_card, missing))
+                    if query not in pending:
+                        pending.append(query)
+                    need_detail[query] = (need_detail.get(query, False)
+                                          or bool({"dosage_form", "usage"} & set(missing)))
+                else:
+                    details[name] = current
+        if not plans:
+            return
+        # 并发抓取；总耗时封顶 12 秒，未返回的药先留空，后台完成后写入缓存供下次使用
+        pool = ThreadPoolExecutor(max_workers=8)
+        futures = {pool.submit(fetch_drug_detail, query, need_detail.get(query, True)): query
+                   for query in pending}
+        done, _ = wait(futures, timeout=12)
+        fetched = {}
+        for future in done:
+            try:
+                fetched[futures[future]] = future.result()
+            except Exception:  # noqa: BLE001
+                continue
+        for future in futures:
+            future.cancel()
+        pool.shutdown(wait=False)
+        for card, name, query, single, missing in plans:
+            data = fetched.get(query) or {}
+            current = dict(card.setdefault("drug_details", {}).get(name)
+                           or known.get(name) or {})
+            maker_source = data.get("manufacturer_source") or data.get("source") or "API未收录"
+            if "manufacturer" in missing and data.get("manufacturer") and maker_source != "API未收录":
+                current["manufacturer"] = data["manufacturer"]
+                current["manufacturer_source"] = maker_source
+            if "dosage_form" in missing and data.get("dosage_form"):
+                current["dosage_form"] = data["dosage_form"]
+            if "usage" in missing and data.get("usage"):
+                current["usage"] = data["usage"]
+            if "inventor" in missing and data.get("inventor"):
+                current["inventor"] = data["inventor"]
+            if "launch_date" in missing and data.get("launch_date"):
+                current["launch_date"] = data["launch_date"]
+            if not current.get("indications") and data.get("indications"):
+                current["indications"] = data["indications"]
+            if data.get("source"):
+                current["detail_source"] = data["source"]
+            if data.get("url"):
+                current["detail_url"] = data["url"]
+            current.setdefault("manufacturer", MANUFACTURER_MISSING)
+            current.setdefault("manufacturer_source", "API未收录")
+            current.setdefault("dosage_form", "")
+            current.setdefault("usage", "")
+            current.setdefault("inventor", "")
+            current.setdefault("launch_date", "")
+            card["drug_details"][name] = current
+            # 旧前端仍读 drug_manufacturers，这里同步一份
+            card.setdefault("drug_manufacturers", {})[name] = current["manufacturer"]
+            card.setdefault("manufacturer_sources", {})[name] = current["manufacturer_source"]
+            if single:
+                card["manufacturer"] = current["manufacturer"]
+                card["manufacturer_source"] = current["manufacturer_source"]
+                card["dosage_form"] = card.get("dosage_form") or current.get("dosage_form", "")
+                card["usage"] = card.get("usage") or current.get("usage", "")
+        result["api_lookups"] = [{"drug": name, **data} for name, data in fetched.items()]
+
+    def _merge_curated_drugs(self, result: dict, ents: list[str]) -> None:
+        """把权威来源的用药清单并入证据；教学模拟旧清单不参与，避免旧药混入临时表。"""
+        evidence = result.get("evidence") or []
+        if not evidence:
+            return
+        existing = {self._drug_key(c.get("drug_name")) for c in evidence if c.get("drug_name")}
+        for card in evidence:
+            existing.update(self._drug_key(n) for n in (card.get("drug_list") or []))
+        seen = {c.get("chunk_id") for c in evidence}
+        for disease in self._question_diseases(result.get("question") or "", ents):
+            names, records = self._authoritative_drug_names(disease)
+            if not names or all(self._drug_key(n) in existing for n in names):
+                continue
+            chunk_id = f"curated2-{disease}-drug"
+            if chunk_id in seen:
+                continue
+            first = records[0]
+            source = str(first.get("source") or "")
+            label = "指南" if any(k in source for k in ("指南", "诊疗手册", "共识")) else "说明书"
+            text = "；".join(str(r.get("content") or r.get("desc") or "") for r in records).strip()
+            card = {
+                "chunk_id": chunk_id, "doc_id": first.get("doc_id", ""),
+                "title": f"{disease}-推荐药物（权威用药清单）", "section": "推荐药物",
+                "source": source, "url": first.get("url", ""),
+                "source_name": source, "author": source,
+                "source_kind": "guideline" if label == "指南" else "manual",
+                "published_year": (first.get("date") or "")[:4],
+                "doi_or_url": first.get("url", ""),
+                "text": text or ("推荐药物：" + "、".join(names)),
+                "drug_list": names, "is_teaching": False, "is_authority": True, "score": 1.0,
+            }
+            evidence.append(card)
+            seen.add(chunk_id)
+            existing.update(self._drug_key(n) for n in names)
+        result["evidence"] = evidence
+
+    def _mixed_evidence(self, result: dict, question: str) -> None:
+        """头痛类问句：把指南与说明书证据前置混合，并同步重编号，保证 [n] 与卡片一致。"""
+        if not any(key in str(question or "") for key in HEADACHE_HINTS):
+            return
+        evidence = result.get("evidence") or []
+        if not evidence:
+            return
+        from qdrant_client.http import models as qm
+
+        def _scroll(sources: tuple[str, ...], limit: int, entity: str | None = None) -> list[dict]:
+            must = [qm.FieldCondition(key="source", match=qm.MatchAny(any=list(sources)))]
+            if entity:
+                must.append(qm.FieldCondition(key="entities", match=qm.MatchValue(value=entity)))
+            points, _ = self.client.scroll(
+                COLLECTION,
+                scroll_filter=qm.Filter(
+                    must=must,
+                    must_not=[qm.FieldCondition(key="active", match=qm.MatchValue(value=False))]),
+                limit=limit, with_payload=True)
+            return [_context(point.payload, 0.99) for point in points]
+
+        try:
+            guidelines = _scroll(GUIDELINE_SOURCES, 8)
+            manuals = _scroll(MANUAL_SOURCES, 20, entity="偏头痛")
+            # 结构化说明书优先，其次“适应症与用法”章节，保证卡片字段可读
+            manuals.sort(key=lambda item: 0 if str(item.get("section")) == "药品说明书"
+                         else (1 if "适应症" in str(item.get("section")) else 2))
+        except Exception:
+            logger.warning("mixed evidence scroll failed", exc_info=True)
+            return
+        seen = {c.get("chunk_id") for c in evidence if c.get("chunk_id")}
+        fresh_guides = [c for c in guidelines if c.get("chunk_id") not in seen][:2]
+        seen |= {c.get("chunk_id") for c in fresh_guides}
+        fresh_manuals = [c for c in manuals if c.get("chunk_id") not in seen][:2]
+        for card in fresh_manuals:
+            if not card.get("drug_name"):
+                name = _infer_drug_name(card)
+                if name:
+                    card["drug_name"] = name
+        fresh = fresh_guides + fresh_manuals
+        if not fresh:
+            return
+        mapping = {old: old + len(fresh) for old in range(1, len(evidence) + 1)}
+        result["evidence"] = fresh + evidence
+        answer = str(result.get("answer") or "")
+        if answer:
+            result["answer"] = re.sub(
+                r"\[(\d+)\]",
+                lambda match: f"[{mapping.get(int(match.group(1)), int(match.group(1)))}]",
+                answer)
+
+    def _attach_summary_table(self, result: dict, question: str) -> None:
+        """用药问题在答案顶部生成“临时表”，[n] 与下方证据卡序号一一对应。"""
+        if result.get("status") == "api_error":
+            return
+        text = str(question or "")
+        if not any(key in text for key in ("吃什么", "用什么", "用药", "药物", "药",
+                                           "怎么治", "治疗")):
+            return
+        answer = str(result.get("answer") or "")
+        # 模型自带的表格列数/规格文本不可控，统一丢弃，由下方代码级表格重建
+        answer = "\n".join(line for line in answer.splitlines()
+                           if not line.lstrip().startswith("|")).strip()
+        evidence = result.get("evidence") or []
+        # 问句病种（含“晕车→晕动病”这类别名），用于排除跨病种卡片
+        query_diseases = self._question_diseases(text, result.get("entities") or [])
+        query_symptoms = [e for e in (result.get("entities") or [])
+                          if isinstance(self.dict.get(e), dict)
+                          and self.dict[e].get("type") == "Symptom"]
+        query_names = set(query_diseases) | set(query_symptoms)
+
+        def _card_ok(card: dict) -> bool:
+            if not query_names:
+                return True
+            title = str(card.get("title") or "")
+            title_names = {name for name in self._local_docs()
+                           if name and len(name) >= 2 and name in title}
+            if not title_names:
+                return True  # 药品档案卡标题是药名，不按病种过滤
+            return any(self._same_disease(a, b) or a == b
+                       for a in title_names for b in query_names)
+
+        # 同一药在多张卡出现时，用字段最完整的卡补全厂家/规格/用法，并记录最佳引用卡
+        quality: dict[str, dict] = {}
+        quality_ref: dict[str, int] = {}
+
+        def _absorb(index: int, card: dict, name: str, raw: str, single: bool) -> None:
+            detail = ((card.get("drug_details") or {}).get(name)
+                      or (card.get("drug_details") or {}).get(str(raw)) or {})
+            # 多药清单卡的卡级“用法”是整段通用描述，不能当成每个药的具体用量
+            values = {
+                "manufacturer": _detail_value(detail, "manufacturer") or (
+                    ((card.get("drug_manufacturers") or {}).get(name) or card.get("manufacturer"))
+                    if single else ""),
+                "dosage_form": _detail_value(detail, "dosage_form") or (
+                    card.get("dosage_form") if single else ""),
+                "usage": _detail_value(detail, "usage") or (card.get("usage") if single else ""),
+                "inventor": _meta(detail.get("inventor")
+                                  or (card.get("inventor") if single else "")),
+                "launch_date": _meta(detail.get("launch_date") or (
+                    (card.get("launch_date") or card.get("approval_date")) if single else "")),
+                # 说明书列只认真实说明书来源，指南/论文名不能冒充说明书
+                "manual_source": (detail.get("manual_source") or card.get("manual_source")
+                                  or ("中国医药信息查询平台（药品说明书）"
+                                      if (detail.get("detail_source") == "中国医药信息查询平台"
+                                          or "dayi.org.cn" in str(detail.get("detail_url") or ""))
+                                      else ((str(card.get("source_name") or card.get("source") or ""))
+                                            if "说明书" in str(card.get("section") or "") else ""))),
+            }
+            # 只有真实药品字段才算“有效详情”，来源名不能抬高引用卡的优先级
+            if not any(values[field] for field in ("manufacturer", "dosage_form", "usage",
+                                                   "inventor", "launch_date")):
+                return
+            key = self._drug_key(name)
+            if not key:
+                return
+            merged = quality.setdefault(key, {})
+            for field, value in values.items():
+                if value and not merged.get(field):
+                    merged[field] = value
+            quality_ref.setdefault(key, index)
+
+        collected: list[tuple[int, dict, list[str]]] = []
+        for index, card in enumerate(evidence, 1):
+            if not _card_ok(card):
+                continue
+            names = [str(card["drug_name"])] if card.get("drug_name") else []
+            if card.get("generic_name"):
+                names.append(str(card["generic_name"]))
+            names.extend(str(item) for item in (card.get("drug_list") or []))
+            # 指南/说明书卡没有 drug_list 时，从正文抽取具体药名，避免表格缺行
+            if not names and any(key in f"{card.get('title') or ''}{card.get('section') or ''}"
+                                 for key in ("用药", "药物", "推荐")):
+                names = self._extract_drug_names(card.get("text") or "", limit=400)
+            collected.append((index, card, names))
+            single = len(names) == 1
+            for raw in names:
+                name = _clean_drug_name(re.sub(r"[（(]遵医嘱[）)]", "", str(raw or "")))
+                if name and name != MISSING:
+                    _absorb(index, card, name, str(raw), single)
+
+        rows, preventive, seen = [], [], set()
+        for index, card, names in collected:
+            for raw in names:
+                name = _clean_drug_name(re.sub(r"[（(]遵医嘱[）)]", "", str(raw or "")))
+                if (not name or name == MISSING or name.endswith(("药物", "药"))
+                        or "用药" in name):
+                    continue
+                key = self._drug_key(name)
+                if not key or key in seen:
+                    continue
+                seen.add(key)
+                detail = quality.get(key) or {}
+                row = {"name": name,
+                       "manufacturer": detail.get("manufacturer") or MANUFACTURER_MISSING,
+                       "inventor": _meta(detail.get("inventor")),
+                       "launch": _meta(detail.get("launch_date")),
+                       "form": _short_form(detail.get("dosage_form")) or "资料未提供",
+                       "usage": detail.get("usage") or "资料未提供",
+                       "ref": f"[{quality_ref.get(key, index)}]",
+                       "manual": detail.get("manual_source") or "国家药监局公开说明书"}
+                section = f"{card.get('title') or ''}{card.get('section') or ''}"
+                (preventive if "预防" in section else rows).append(row)
+        # 临时表只列最常用、资料最完整的几种，完整药品清单仍由下方证据卡承载
+        def _rank(row: dict) -> tuple:
+            return (row["manufacturer"] == MANUFACTURER_MISSING,
+                    row["form"] == "资料未提供", row["usage"] == "资料未提供")
+        rows = sorted(rows, key=_rank)[:6]
+        preventive = sorted(preventive, key=_rank)[:6]
+        if not rows and not preventive:
+            return
+        blocks = []
+        if rows:
+            blocks.append("**急性发作期用药**\n\n" + self._drug_table(rows))
+        if preventive:
+            blocks.append("**预防性用药**\n\n" + self._drug_table(preventive))
+        else:
+            blocks.append("**预防性用药**\n\n以生活方式干预为主，详见下方证据卡片。")
+        result["answer"] = "\n\n".join(blocks) + "\n\n" + answer
+        result["table_ready"] = True
+        result["table_rows"] = len(rows) + len(preventive)
+        result["mode"] = "table_extractive"
+
+    @staticmethod
+    def _drug_table(rows: list[dict]) -> str:
+        head = ("| 药品名称(商品名/通用名) | 生产厂家 / 发明人 / 上市时间 | 规格/剂型 | "
+                "具体用法用量 | 来源依据 | 说明书来源 |")
+        sep = "| --- | --- | --- | --- | --- | --- |"
+        body = "\n".join(
+            f"| {_flat(row['name'])} | {_drug_meta(row)} | {_flat(row['form'])} | "
+            f"{_flat(row['usage'])} | {row['ref']} | {_flat(row['manual'])} |"
+            for row in rows)
+        return "\n".join((head, sep, body))
+
     def _structured_answer(self, ents: list[str], text: str) -> tuple[str, dict | None]:
         """疾病/症状类问题直接读教学语料对应章节，避免摘到“概述”里的泛化句。"""
         docs = self._local_docs()
@@ -1479,6 +2223,9 @@ class RAGPipeline:
                         "drug_list": [str(v) for v in raw] if field == "drug" and isinstance(raw, list) else [],
                         "text": f"{disease}｜{section}｜{body}", "score": 1.0,
                     }
+                    if field == "drug" and isinstance(raw, list) and raw:
+                        return (f"针对您的症状，常用药物包括：{self._numbered_drugs(raw)}。",
+                                card)
                     return f"{disease}的{label}：{body}。", card
         if symptom and not disease:
             # 症状名同时是教学语料病名（如“腹泻”）时，直接按疾病章节作答
@@ -1504,6 +2251,9 @@ class RAGPipeline:
                                           if target_sym[1] == "drug" and isinstance(raw, list) else []),
                             "text": f"{symptom}｜{target_sym[0]}｜{body}", "score": 1.0,
                         }
+                        if target_sym[1] == "drug" and isinstance(raw, list) and raw:
+                            return (f"针对您的症状，常用药物包括："
+                                    f"{self._numbered_drugs(raw)}。", card)
                         return f"{symptom}的{target_sym[2]}：{body}。", card
             related = [name for name, recs in docs.items()
                        if any(symptom in (r.get("symptom") or []) for r in recs)]

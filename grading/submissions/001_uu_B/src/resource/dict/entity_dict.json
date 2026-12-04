@@ -1,0 +1,2295 @@
+{
+  "外用双氯芬酸二乙胺乳胶剂": {
+    "type": "Drug"
+  },
+  "对乙酰氨基酚口服混悬液": {
+    "type": "Drug"
+  },
+  "良性阵发性位置性眩晕": {
+    "type": "Disease"
+  },
+  "传染性单核细胞增多症": {
+    "type": "Disease"
+  },
+  "桡骨茎突狭窄性腱鞘炎": {
+    "type": "Disease"
+  },
+  "睡眠呼吸暂停综合征": {
+    "type": "Disease"
+  },
+  "糖尿病周围神经病变": {
+    "type": "Disease"
+  },
+  "原发性醛固酮增多症": {
+    "type": "Disease"
+  },
+  "丁酸氢化可的松乳膏": {
+    "type": "Drug"
+  },
+  "小儿氨酚黄那敏颗粒": {
+    "type": "Drug"
+  },
+  "生理性海水鼻腔喷雾": {
+    "type": "Drug"
+  },
+  "注意力缺陷多动障碍": {
+    "type": "Disease"
+  },
+  "SGLT-2抑制剂": {
+    "type": "Drug",
+    "cn": "Drug",
+    "source_id": "who-diabetes"
+  },
+  "急性上呼吸道感染": {
+    "type": "Disease"
+  },
+  "慢性阻塞性肺疾病": {
+    "type": "Disease"
+  },
+  "病态窦房结综合征": {
+    "type": "Disease"
+  },
+  "双歧杆菌三联活菌": {
+    "type": "Drug"
+  },
+  "糖尿病视网膜病变": {
+    "type": "Disease"
+  },
+  "甲状腺功能亢进症": {
+    "type": "Disease"
+  },
+  "甲状腺功能减退症": {
+    "type": "Disease"
+  },
+  "短暂性脑缺血发作": {
+    "type": "Disease"
+  },
+  "带状疱疹后神经痛": {
+    "type": "Disease"
+  },
+  "双歧杆菌四联活菌": {
+    "type": "Drug"
+  },
+  "小儿豉翘清热颗粒": {
+    "type": "Drug"
+  },
+  "左氧氟沙星滴眼液": {
+    "type": "Drug"
+  },
+  "布地奈德鼻喷雾剂": {
+    "type": "Drug"
+  },
+  "复方氯己定含漱液": {
+    "type": "Drug"
+  },
+  "血氧饱和度监测": {
+    "type": "Check"
+  },
+  "社区获得性肺炎": {
+    "type": "Disease"
+  },
+  "咳嗽变异性哮喘": {
+    "type": "Disease"
+  },
+  "不稳定型心绞痛": {
+    "type": "Disease"
+  },
+  "感染性心内膜炎": {
+    "type": "Disease"
+  },
+  "静脉血栓栓塞症": {
+    "type": "Disease"
+  },
+  "幽门螺杆菌检测": {
+    "type": "Check"
+  },
+  "功能性消化不良": {
+    "type": "Disease"
+  },
+  "乙型病毒性肝炎": {
+    "type": "Disease"
+  },
+  "丙型病毒性肝炎": {
+    "type": "Disease"
+  },
+  "亚急性甲状腺炎": {
+    "type": "Disease"
+  },
+  "多囊卵巢综合征": {
+    "type": "Disease"
+  },
+  "维生素D缺乏症": {
+    "type": "Disease"
+  },
+  "急性肾小球肾炎": {
+    "type": "Disease"
+  },
+  "膀胱残余尿测定": {
+    "type": "Check"
+  },
+  "慢性肾小球肾炎": {
+    "type": "Disease"
+  },
+  "24小时尿蛋白": {
+    "type": "Check"
+  },
+  "膀胱过度活动症": {
+    "type": "Disease"
+  },
+  "腰椎间盘突出症": {
+    "type": "Disease"
+  },
+  "骨质疏松性骨折": {
+    "type": "Disease"
+  },
+  "系统性红斑狼疮": {
+    "type": "Disease"
+  },
+  "纤维肌痛综合征": {
+    "type": "Disease"
+  },
+  "糠酸莫米松乳膏": {
+    "type": "Drug"
+  },
+  "小儿过敏性鼻炎": {
+    "type": "Disease"
+  },
+  "屈螺酮炔雌醇片": {
+    "type": "Drug"
+  },
+  "子宫内膜异位症": {
+    "type": "Disease"
+  },
+  "玻璃酸钠滴眼液": {
+    "type": "Drug"
+  },
+  "奥洛他定滴眼液": {
+    "type": "Drug"
+  },
+  "颞下颌关节紊乱": {
+    "type": "Disease"
+  },
+  "创伤后应激障碍": {
+    "type": "Disease"
+  },
+  "幽门螺杆菌感染": {
+    "type": "Disease"
+  },
+  "呼吸道标本检测": {
+    "type": "Check",
+    "cn": "Check",
+    "source_id": "who-influenza"
+  },
+  "降低心血管风险": {
+    "type": "Prevent",
+    "cn": "Prevent",
+    "source_id": "who-epilepsy"
+  },
+  "复发性口腔溃疡": {
+    "type": "Disease"
+  },
+  "神经根型颈椎病": {
+    "type": "Disease"
+  },
+  "对乙酰氨基酚": {
+    "type": "Drug"
+  },
+  "流感抗原检测": {
+    "type": "Check"
+  },
+  "急性支气管炎": {
+    "type": "Disease"
+  },
+  "慢性支气管炎": {
+    "type": "Disease"
+  },
+  "急性扁桃体炎": {
+    "type": "Disease"
+  },
+  "肺源性心脏病": {
+    "type": "Disease"
+  },
+  "原发性高血压": {
+    "type": "Disease"
+  },
+  "稳定型心绞痛": {
+    "type": "Disease"
+  },
+  "活动耐量下降": {
+    "type": "Symptom"
+  },
+  "急性心肌梗死": {
+    "type": "Disease"
+  },
+  "慢性心力衰竭": {
+    "type": "Disease"
+  },
+  "病毒性心肌炎": {
+    "type": "Disease"
+  },
+  "扩张型心肌病": {
+    "type": "Disease"
+  },
+  "肥厚型心肌病": {
+    "type": "Disease"
+  },
+  "风湿性心脏病": {
+    "type": "Disease"
+  },
+  "动脉粥样硬化": {
+    "type": "Disease"
+  },
+  "体位性低血压": {
+    "type": "Disease"
+  },
+  "胰腺功能检查": {
+    "type": "Check"
+  },
+  "胃食管反流病": {
+    "type": "Disease"
+  },
+  "十二指肠溃疡": {
+    "type": "Disease"
+  },
+  "肠易激综合征": {
+    "type": "Disease"
+  },
+  "溃疡性结肠炎": {
+    "type": "Disease"
+  },
+  "药物性肝损伤": {
+    "type": "Disease"
+  },
+  "糖化血红蛋白": {
+    "type": "Check"
+  },
+  "左甲状腺素钠": {
+    "type": "Drug"
+  },
+  "尿微量白蛋白": {
+    "type": "Check"
+  },
+  "妊娠期糖尿病": {
+    "type": "Disease"
+  },
+  "桥本甲状腺炎": {
+    "type": "Disease"
+  },
+  "前庭功能检查": {
+    "type": "Check"
+  },
+  "认知功能评估": {
+    "type": "Check"
+  },
+  "阿尔茨海默病": {
+    "type": "Disease"
+  },
+  "周围神经病变": {
+    "type": "Disease"
+  },
+  "不宁腿综合征": {
+    "type": "Disease"
+  },
+  "抗CCP抗体": {
+    "type": "Check"
+  },
+  "类风湿关节炎": {
+    "type": "Disease"
+  },
+  "强直性脊柱炎": {
+    "type": "Disease"
+  },
+  "梨状肌综合征": {
+    "type": "Disease"
+  },
+  "痛风性关节炎": {
+    "type": "Disease"
+  },
+  "他克莫司软膏": {
+    "type": "Drug"
+  },
+  "特比萘芬乳膏": {
+    "type": "Drug"
+  },
+  "维生素D滴剂": {
+    "type": "Drug"
+  },
+  "阿莫西林颗粒": {
+    "type": "Drug"
+  },
+  "小儿支气管炎": {
+    "type": "Disease"
+  },
+  "布洛芬混悬液": {
+    "type": "Drug"
+  },
+  "流行性腮腺炎": {
+    "type": "Disease"
+  },
+  "小儿扁桃体炎": {
+    "type": "Disease"
+  },
+  "小儿营养不良": {
+    "type": "Disease"
+  },
+  "小儿尿路感染": {
+    "type": "Disease"
+  },
+  "克霉唑阴道片": {
+    "type": "Drug"
+  },
+  "细菌性阴道病": {
+    "type": "Disease"
+  },
+  "霉菌性阴道炎": {
+    "type": "Disease"
+  },
+  "更年期综合征": {
+    "type": "Disease"
+  },
+  "妊娠期高血压": {
+    "type": "Disease"
+  },
+  "经前期综合征": {
+    "type": "Disease"
+  },
+  "过敏性结膜炎": {
+    "type": "Disease"
+  },
+  "银杏叶提取物": {
+    "type": "Drug"
+  },
+  "牙髓活力测试": {
+    "type": "Check"
+  },
+  "口腔念珠菌病": {
+    "type": "Disease"
+  },
+  "口腔扁平苔藓": {
+    "type": "Disease"
+  },
+  "注意力不集中": {
+    "type": "Symptom"
+  },
+  "心理量表评估": {
+    "type": "Check"
+  },
+  "双相情感障碍": {
+    "type": "Disease"
+  },
+  "艾司西酞普兰": {
+    "type": "Drug"
+  },
+  "新冠病毒感染": {
+    "type": "Disease"
+  },
+  "连花清瘟胶囊": {
+    "type": "Drug"
+  },
+  "结核菌素试验": {
+    "type": "Check"
+  },
+  "常无明显症状": {
+    "type": "Symptom",
+    "cn": "Symptom",
+    "source_id": "who-hypertension"
+  },
+  "肌肉关节疼痛": {
+    "type": "Symptom",
+    "cn": "Symptom",
+    "source_id": "who-influenza"
+  },
+  "RT-PCR": {
+    "type": "Check",
+    "cn": "Check",
+    "source_id": "who-influenza"
+  },
+  "流感疫苗接种": {
+    "type": "Prevent",
+    "cn": "Prevent",
+    "source_id": "who-influenza"
+  },
+  "减少烟草烟雾": {
+    "type": "Prevent",
+    "cn": "Prevent",
+    "source_id": "who-asthma"
+  },
+  "减少空气污染": {
+    "type": "Prevent",
+    "cn": "Prevent",
+    "source_id": "who-asthma"
+  },
+  "避免诱发因素": {
+    "type": "Prevent",
+    "cn": "Prevent",
+    "source_id": "who-asthma"
+  },
+  "抗偏头痛药物": {
+    "type": "Drug",
+    "cn": "Drug",
+    "source_id": "who-migraine"
+  },
+  "防止头部受伤": {
+    "type": "Prevent",
+    "cn": "Prevent",
+    "source_id": "who-epilepsy"
+  },
+  "雄激素性脱发": {
+    "type": "Disease"
+  },
+  "肱骨外上髁炎": {
+    "type": "Disease"
+  },
+  "反流性食管炎": {
+    "type": "Disease"
+  },
+  "流行性感冒": {
+    "type": "Disease",
+    "cn": "疾病",
+    "source_id": "who-influenza"
+  },
+  "感冒灵颗粒": {
+    "type": "Drug"
+  },
+  "板蓝根颗粒": {
+    "type": "Drug"
+  },
+  "肺功能检查": {
+    "type": "Check"
+  },
+  "支气管哮喘": {
+    "type": "Disease"
+  },
+  "C反应蛋白": {
+    "type": "Check"
+  },
+  "支气管扩张": {
+    "type": "Disease"
+  },
+  "过敏性鼻炎": {
+    "type": "Disease"
+  },
+  "慢性鼻窦炎": {
+    "type": "Disease"
+  },
+  "间质性肺炎": {
+    "type": "Disease"
+  },
+  "急性肺损伤": {
+    "type": "Disease"
+  },
+  "病毒性肺炎": {
+    "type": "Disease"
+  },
+  "支原体肺炎": {
+    "type": "Disease"
+  },
+  "动态心电图": {
+    "type": "Check"
+  },
+  "阿托伐他汀": {
+    "type": "Drug"
+  },
+  "冠脉CTA": {
+    "type": "Check"
+  },
+  "瑞舒伐他汀": {
+    "type": "Drug"
+  },
+  "心脏瓣膜病": {
+    "type": "Disease"
+  },
+  "主动脉夹层": {
+    "type": "Disease"
+  },
+  "预激综合征": {
+    "type": "Disease"
+  },
+  "颈动脉狭窄": {
+    "type": "Disease"
+  },
+  "熊去氧胆酸": {
+    "type": "Drug"
+  },
+  "消化性溃疡": {
+    "type": "Disease"
+  },
+  "急性胃肠炎": {
+    "type": "Disease"
+  },
+  "酒精性肝病": {
+    "type": "Disease"
+  },
+  "急性胰腺炎": {
+    "type": "Disease"
+  },
+  "慢性胰腺炎": {
+    "type": "Disease"
+  },
+  "2型糖尿病": {
+    "type": "Disease",
+    "cn": "疾病",
+    "source_id": "who-diabetes"
+  },
+  "甲状腺功能": {
+    "type": "Check"
+  },
+  "1型糖尿病": {
+    "type": "Disease"
+  },
+  "糖尿病肾病": {
+    "type": "Disease"
+  },
+  "碳酸钙D3": {
+    "type": "Drug"
+  },
+  "甲状腺结节": {
+    "type": "Disease"
+  },
+  "骨质疏松症": {
+    "type": "Disease"
+  },
+  "高尿酸血症": {
+    "type": "Disease"
+  },
+  "代谢综合征": {
+    "type": "Disease"
+  },
+  "库欣综合征": {
+    "type": "Disease"
+  },
+  "维生素B1": {
+    "type": "Drug"
+  },
+  "头颅磁共振": {
+    "type": "Check"
+  },
+  "紧张型头痛": {
+    "type": "Disease"
+  },
+  "记忆力下降": {
+    "type": "Symptom"
+  },
+  "丛集性头痛": {
+    "type": "Disease"
+  },
+  "颈动脉超声": {
+    "type": "Check"
+  },
+  "左乙拉西坦": {
+    "type": "Drug"
+  },
+  "血管性痴呆": {
+    "type": "Disease"
+  },
+  "三叉神经痛": {
+    "type": "Disease"
+  },
+  "坐骨神经痛": {
+    "type": "Disease"
+  },
+  "重症肌无力": {
+    "type": "Disease"
+  },
+  "多发性硬化": {
+    "type": "Disease"
+  },
+  "病毒性脑炎": {
+    "type": "Disease"
+  },
+  "左氧氟沙星": {
+    "type": "Drug"
+  },
+  "肾病综合征": {
+    "type": "Disease"
+  },
+  "复方α酮酸": {
+    "type": "Drug"
+  },
+  "泌尿系超声": {
+    "type": "Check"
+  },
+  "急性膀胱炎": {
+    "type": "Disease"
+  },
+  "输尿管结石": {
+    "type": "Disease"
+  },
+  "前列腺增生": {
+    "type": "Disease"
+  },
+  "慢性肾脏病": {
+    "type": "Disease"
+  },
+  "急性肾损伤": {
+    "type": "Disease"
+  },
+  "慢性肾衰竭": {
+    "type": "Disease"
+  },
+  "双氯芬酸钠": {
+    "type": "Drug"
+  },
+  "阿仑膦酸钠": {
+    "type": "Drug"
+  },
+  "类风湿因子": {
+    "type": "Check"
+  },
+  "干燥综合征": {
+    "type": "Disease"
+  },
+  "足底筋膜炎": {
+    "type": "Disease"
+  },
+  "腕管综合征": {
+    "type": "Disease"
+  },
+  "半月板损伤": {
+    "type": "Disease"
+  },
+  "踝关节扭伤": {
+    "type": "Disease"
+  },
+  "过敏原检测": {
+    "type": "Check"
+  },
+  "IgE检测": {
+    "type": "Check"
+  },
+  "特应性皮炎": {
+    "type": "Disease"
+  },
+  "炉甘石洗剂": {
+    "type": "Drug"
+  },
+  "皮肤镜检查": {
+    "type": "Check"
+  },
+  "接触性皮炎": {
+    "type": "Disease"
+  },
+  "脂溢性皮炎": {
+    "type": "Disease"
+  },
+  "皮肤瘙痒症": {
+    "type": "Disease"
+  },
+  "日光性皮炎": {
+    "type": "Disease"
+  },
+  "口服补液盐": {
+    "type": "Drug"
+  },
+  "胆红素测定": {
+    "type": "Check"
+  },
+  "孟鲁司特钠": {
+    "type": "Drug"
+  },
+  "小儿中耳炎": {
+    "type": "Disease"
+  },
+  "新生儿黄疸": {
+    "type": "Disease"
+  },
+  "小儿佝偻病": {
+    "type": "Disease"
+  },
+  "HPV检测": {
+    "type": "Check"
+  },
+  "黄体酮胶囊": {
+    "type": "Drug"
+  },
+  "戊酸雌二醇": {
+    "type": "Drug"
+  },
+  "宫颈TCT": {
+    "type": "Check"
+  },
+  "月经不规律": {
+    "type": "Symptom"
+  },
+  "性激素六项": {
+    "type": "Check"
+  },
+  "妊娠期贫血": {
+    "type": "Disease"
+  },
+  "裂隙灯检查": {
+    "type": "Check"
+  },
+  "咽部异物感": {
+    "type": "Symptom"
+  },
+  "红霉素眼膏": {
+    "type": "Drug"
+  },
+  "盐酸氨溴索": {
+    "type": "Drug"
+  },
+  "突发性耳聋": {
+    "type": "Disease"
+  },
+  "鼻中隔偏曲": {
+    "type": "Disease"
+  },
+  "扁桃体肥大": {
+    "type": "Disease"
+  },
+  "口腔溃疡贴": {
+    "type": "Drug"
+  },
+  "西地碘含片": {
+    "type": "Drug"
+  },
+  "氟化钠牙膏": {
+    "type": "Drug"
+  },
+  "口腔全景片": {
+    "type": "Check"
+  },
+  "智齿冠周炎": {
+    "type": "Disease"
+  },
+  "社交恐惧症": {
+    "type": "Disease"
+  },
+  "淋巴结肿大": {
+    "type": "Symptom"
+  },
+  "病原学检测": {
+    "type": "Check"
+  },
+  "病毒性肝炎": {
+    "type": "Disease"
+  },
+  "细菌性痢疾": {
+    "type": "Disease"
+  },
+  "狂犬病暴露": {
+    "type": "Disease"
+  },
+  "减少盐摄入": {
+    "type": "Prevent",
+    "cn": "Prevent",
+    "source_id": "who-hypertension"
+  },
+  "季节性流感": {
+    "type": "Disease",
+    "cn": "疾病",
+    "source_id": "who-influenza"
+  },
+  "中重度头痛": {
+    "type": "Symptom",
+    "cn": "Symptom",
+    "source_id": "who-migraine"
+  },
+  "抗癫痫药物": {
+    "type": "Drug",
+    "cn": "Drug",
+    "source_id": "who-epilepsy"
+  },
+  "围产期保健": {
+    "type": "Prevent",
+    "cn": "Prevent",
+    "source_id": "who-epilepsy"
+  },
+  "脂溢性脱发": {
+    "type": "Disease"
+  },
+  "急性中耳炎": {
+    "type": "Disease"
+  },
+  "原发性痛经": {
+    "type": "Disease"
+  },
+  "膝骨关节炎": {
+    "type": "Disease"
+  },
+  "变应性鼻炎": {
+    "type": "Disease"
+  },
+  "缺铁性贫血": {
+    "type": "Disease"
+  },
+  "泌尿系感染": {
+    "type": "Disease"
+  },
+  "布地奈德": {
+    "type": "Drug"
+  },
+  "阿莫西林": {
+    "type": "Drug"
+  },
+  "奥司他韦": {
+    "type": "Drug"
+  },
+  "胸部CT": {
+    "type": "Check"
+  },
+  "右美沙芬": {
+    "type": "Drug"
+  },
+  "风热感冒": {
+    "type": "Disease"
+  },
+  "沙丁胺醇": {
+    "type": "Drug"
+  },
+  "声音嘶哑": {
+    "type": "Symptom"
+  },
+  "风寒感冒": {
+    "type": "Disease"
+  },
+  "阿奇霉素": {
+    "type": "Drug"
+  },
+  "胸部X线": {
+    "type": "Check"
+  },
+  "普通感冒": {
+    "type": "Disease"
+  },
+  "胸腔积液": {
+    "type": "Disease"
+  },
+  "呼吸衰竭": {
+    "type": "Disease"
+  },
+  "氨氯地平": {
+    "type": "Drug"
+  },
+  "替米沙坦": {
+    "type": "Drug"
+  },
+  "美托洛尔": {
+    "type": "Drug"
+  },
+  "血脂检查": {
+    "type": "Check"
+  },
+  "阿司匹林": {
+    "type": "Drug"
+  },
+  "夜间憋醒": {
+    "type": "Symptom"
+  },
+  "血压监测": {
+    "type": "Check"
+  },
+  "心肌酶谱": {
+    "type": "Check"
+  },
+  "硝酸甘油": {
+    "type": "Drug"
+  },
+  "凝血功能": {
+    "type": "Check"
+  },
+  "比索洛尔": {
+    "type": "Drug"
+  },
+  "氯吡格雷": {
+    "type": "Drug"
+  },
+  "心脏彩超": {
+    "type": "Check"
+  },
+  "心力衰竭": {
+    "type": "Disease"
+  },
+  "心律失常": {
+    "type": "Disease"
+  },
+  "心房颤动": {
+    "type": "Disease"
+  },
+  "室性早搏": {
+    "type": "Disease"
+  },
+  "高脂血症": {
+    "type": "Disease"
+  },
+  "血栓形成": {
+    "type": "Disease"
+  },
+  "急性胃炎": {
+    "type": "Disease"
+  },
+  "奥美拉唑": {
+    "type": "Drug"
+  },
+  "铝碳酸镁": {
+    "type": "Drug"
+  },
+  "莫沙必利": {
+    "type": "Drug"
+  },
+  "食欲下降": {
+    "type": "Symptom"
+  },
+  "粪便常规": {
+    "type": "Check"
+  },
+  "慢性胃炎": {
+    "type": "Disease"
+  },
+  "克拉霉素": {
+    "type": "Drug"
+  },
+  "雷贝拉唑": {
+    "type": "Drug"
+  },
+  "腹部超声": {
+    "type": "Check"
+  },
+  "腹部CT": {
+    "type": "Check"
+  },
+  "蒙脱石散": {
+    "type": "Drug"
+  },
+  "慢性肠炎": {
+    "type": "Disease"
+  },
+  "多潘立酮": {
+    "type": "Drug"
+  },
+  "克罗恩病": {
+    "type": "Disease"
+  },
+  "慢性腹泻": {
+    "type": "Disease"
+  },
+  "二甲双胍": {
+    "type": "Drug"
+  },
+  "甲巯咪唑": {
+    "type": "Drug"
+  },
+  "达格列净": {
+    "type": "Drug"
+  },
+  "关节疼痛": {
+    "type": "Symptom"
+  },
+  "格列美脲": {
+    "type": "Drug"
+  },
+  "西格列汀": {
+    "type": "Drug"
+  },
+  "视物模糊": {
+    "type": "Symptom"
+  },
+  "空腹血糖": {
+    "type": "Check"
+  },
+  "非布司他": {
+    "type": "Drug"
+  },
+  "阿卡波糖": {
+    "type": "Drug"
+  },
+  "手足麻木": {
+    "type": "Symptom"
+  },
+  "体重下降": {
+    "type": "Symptom"
+  },
+  "糖尿病足": {
+    "type": "Disease"
+  },
+  "眼底检查": {
+    "type": "Check"
+  },
+  "低血糖症": {
+    "type": "Disease"
+  },
+  "高钙血症": {
+    "type": "Disease"
+  },
+  "低钾血症": {
+    "type": "Disease"
+  },
+  "阿普唑仑": {
+    "type": "Drug"
+  },
+  "行走不稳": {
+    "type": "Symptom"
+  },
+  "多奈哌齐": {
+    "type": "Drug"
+  },
+  "肢体无力": {
+    "type": "Symptom"
+  },
+  "面部疼痛": {
+    "type": "Symptom"
+  },
+  "头颅CT": {
+    "type": "Check"
+  },
+  "氟桂利嗪": {
+    "type": "Drug"
+  },
+  "言语不清": {
+    "type": "Symptom"
+  },
+  "腰椎穿刺": {
+    "type": "Check"
+  },
+  "倍他司汀": {
+    "type": "Drug"
+  },
+  "肢体麻木": {
+    "type": "Symptom"
+  },
+  "梅尼埃病": {
+    "type": "Disease"
+  },
+  "焦虑障碍": {
+    "type": "Disease"
+  },
+  "抑郁障碍": {
+    "type": "Disease"
+  },
+  "帕金森病": {
+    "type": "Disease"
+  },
+  "面神经炎": {
+    "type": "Disease"
+  },
+  "神经衰弱": {
+    "type": "Disease"
+  },
+  "头孢克肟": {
+    "type": "Drug"
+  },
+  "坦索罗辛": {
+    "type": "Drug"
+  },
+  "呋喃妥因": {
+    "type": "Drug"
+  },
+  "百令胶囊": {
+    "type": "Drug"
+  },
+  "氢氯噻嗪": {
+    "type": "Drug"
+  },
+  "排尿困难": {
+    "type": "Symptom"
+  },
+  "尿路感染": {
+    "type": "Disease"
+  },
+  "碳酸氢钠": {
+    "type": "Drug"
+  },
+  "非那雄胺": {
+    "type": "Drug"
+  },
+  "尿量减少": {
+    "type": "Symptom"
+  },
+  "肾盂肾炎": {
+    "type": "Disease"
+  },
+  "夜尿增多": {
+    "type": "Symptom"
+  },
+  "前列腺炎": {
+    "type": "Disease"
+  },
+  "肾脏CT": {
+    "type": "Check"
+  },
+  "高钾血症": {
+    "type": "Disease"
+  },
+  "塞来昔布": {
+    "type": "Drug"
+  },
+  "局部压痛": {
+    "type": "Symptom"
+  },
+  "关节弹响": {
+    "type": "Symptom"
+  },
+  "关节肿胀": {
+    "type": "Symptom"
+  },
+  "X线检查": {
+    "type": "Check"
+  },
+  "甲氨蝶呤": {
+    "type": "Drug"
+  },
+  "关节超声": {
+    "type": "Check"
+  },
+  "腰肌劳损": {
+    "type": "Disease"
+  },
+  "活动受限": {
+    "type": "Symptom"
+  },
+  "骨关节炎": {
+    "type": "Disease"
+  },
+  "膝关节炎": {
+    "type": "Disease"
+  },
+  "肌肉酸痛": {
+    "type": "Symptom"
+  },
+  "来氟米特": {
+    "type": "Drug"
+  },
+  "肌筋膜炎": {
+    "type": "Disease"
+  },
+  "氯雷他定": {
+    "type": "Drug"
+  },
+  "异维A酸": {
+    "type": "Drug"
+  },
+  "皮肤活检": {
+    "type": "Check"
+  },
+  "皮肤干燥": {
+    "type": "Symptom"
+  },
+  "斑贴试验": {
+    "type": "Check"
+  },
+  "阿昔洛韦": {
+    "type": "Drug"
+  },
+  "真菌镜检": {
+    "type": "Check"
+  },
+  "色素沉着": {
+    "type": "Symptom"
+  },
+  "玫瑰痤疮": {
+    "type": "Disease"
+  },
+  "西替利嗪": {
+    "type": "Drug"
+  },
+  "带状疱疹": {
+    "type": "Disease"
+  },
+  "伊曲康唑": {
+    "type": "Drug"
+  },
+  "单纯疱疹": {
+    "type": "Disease"
+  },
+  "小儿感冒": {
+    "type": "Disease"
+  },
+  "小儿发热": {
+    "type": "Disease"
+  },
+  "小儿肺炎": {
+    "type": "Disease"
+  },
+  "小儿哮喘": {
+    "type": "Disease"
+  },
+  "小儿腹泻": {
+    "type": "Disease"
+  },
+  "小儿便秘": {
+    "type": "Disease"
+  },
+  "手足口病": {
+    "type": "Disease"
+  },
+  "小儿湿疹": {
+    "type": "Disease"
+  },
+  "小儿厌食": {
+    "type": "Disease"
+  },
+  "小儿贫血": {
+    "type": "Disease"
+  },
+  "热性惊厥": {
+    "type": "Disease"
+  },
+  "乳癖消片": {
+    "type": "Drug"
+  },
+  "乳房胀痛": {
+    "type": "Symptom"
+  },
+  "情绪波动": {
+    "type": "Symptom"
+  },
+  "妇科超声": {
+    "type": "Check"
+  },
+  "白带常规": {
+    "type": "Check"
+  },
+  "月经不调": {
+    "type": "Disease"
+  },
+  "经量增多": {
+    "type": "Symptom"
+  },
+  "白带异常": {
+    "type": "Symptom"
+  },
+  "外阴瘙痒": {
+    "type": "Symptom"
+  },
+  "血HCG": {
+    "type": "Check"
+  },
+  "头孢曲松": {
+    "type": "Drug"
+  },
+  "多西环素": {
+    "type": "Drug"
+  },
+  "乳腺超声": {
+    "type": "Check"
+  },
+  "子宫肌瘤": {
+    "type": "Disease"
+  },
+  "乳腺增生": {
+    "type": "Disease"
+  },
+  "先兆流产": {
+    "type": "Disease"
+  },
+  "产后抑郁": {
+    "type": "Disease"
+  },
+  "卵巢囊肿": {
+    "type": "Disease"
+  },
+  "听力下降": {
+    "type": "Symptom"
+  },
+  "纯音测听": {
+    "type": "Check"
+  },
+  "眼压测量": {
+    "type": "Check"
+  },
+  "视力检查": {
+    "type": "Check"
+  },
+  "头孢克洛": {
+    "type": "Drug"
+  },
+  "外耳道炎": {
+    "type": "Disease"
+  },
+  "慢性咽炎": {
+    "type": "Disease"
+  },
+  "声带息肉": {
+    "type": "Disease"
+  },
+  "角膜损伤": {
+    "type": "Disease"
+  },
+  "制霉菌素": {
+    "type": "Drug"
+  },
+  "牙龈出血": {
+    "type": "Symptom"
+  },
+  "口腔白斑": {
+    "type": "Symptom"
+  },
+  "面部肿胀": {
+    "type": "Symptom"
+  },
+  "咬合检查": {
+    "type": "Check"
+  },
+  "咀嚼困难": {
+    "type": "Symptom"
+  },
+  "张口受限": {
+    "type": "Symptom"
+  },
+  "牙齿松动": {
+    "type": "Symptom"
+  },
+  "口腔检查": {
+    "type": "Check"
+  },
+  "牙周探诊": {
+    "type": "Check"
+  },
+  "CBCT": {
+    "type": "Check"
+  },
+  "根尖周炎": {
+    "type": "Disease"
+  },
+  "口腔异味": {
+    "type": "Symptom"
+  },
+  "冷热敏感": {
+    "type": "Symptom"
+  },
+  "牙龈肿胀": {
+    "type": "Symptom"
+  },
+  "真菌涂片": {
+    "type": "Check"
+  },
+  "口腔溃疡": {
+    "type": "Disease"
+  },
+  "口腔疼痛": {
+    "type": "Symptom"
+  },
+  "牙齿敏感": {
+    "type": "Disease"
+  },
+  "牙列不齐": {
+    "type": "Disease"
+  },
+  "托莫西汀": {
+    "type": "Drug"
+  },
+  "回避社交": {
+    "type": "Symptom"
+  },
+  "睡眠监测": {
+    "type": "Check"
+  },
+  "劳拉西泮": {
+    "type": "Drug"
+  },
+  "兴趣减退": {
+    "type": "Symptom"
+  },
+  "酒精筛查": {
+    "type": "Check"
+  },
+  "文拉法辛": {
+    "type": "Drug"
+  },
+  "情绪低落": {
+    "type": "Symptom"
+  },
+  "食欲改变": {
+    "type": "Symptom"
+  },
+  "睡眠障碍": {
+    "type": "Disease"
+  },
+  "惊恐障碍": {
+    "type": "Disease"
+  },
+  "进食障碍": {
+    "type": "Disease"
+  },
+  "酒精依赖": {
+    "type": "Disease"
+  },
+  "粪便培养": {
+    "type": "Check"
+  },
+  "舒马曲坦": {
+    "type": "Drug"
+  },
+  "依那普利": {
+    "type": "Drug",
+    "cn": "Drug",
+    "source_id": "who-hypertension"
+  },
+  "血压测量": {
+    "type": "Check",
+    "cn": "Check",
+    "source_id": "who-hypertension"
+  },
+  "规律活动": {
+    "type": "Prevent",
+    "cn": "Prevent",
+    "source_id": "who-hypertension"
+  },
+  "控制体重": {
+    "type": "Prevent",
+    "cn": "Prevent",
+    "source_id": "who-hypertension"
+  },
+  "视力模糊": {
+    "type": "Symptom",
+    "cn": "Symptom",
+    "source_id": "who-diabetes"
+  },
+  "磺酰脲类": {
+    "type": "Drug",
+    "cn": "Drug",
+    "source_id": "who-diabetes"
+  },
+  "血糖检测": {
+    "type": "Check",
+    "cn": "Check",
+    "source_id": "who-diabetes"
+  },
+  "健康体重": {
+    "type": "Prevent",
+    "cn": "Prevent",
+    "source_id": "who-diabetes"
+  },
+  "健康饮食": {
+    "type": "Prevent",
+    "cn": "Prevent",
+    "source_id": "who-diabetes"
+  },
+  "遮掩口鼻": {
+    "type": "Prevent",
+    "cn": "Prevent",
+    "source_id": "who-influenza"
+  },
+  "呼吸短促": {
+    "type": "Symptom",
+    "cn": "Symptom",
+    "source_id": "who-asthma"
+  },
+  "倍氯米松": {
+    "type": "Drug",
+    "cn": "Drug",
+    "source_id": "who-asthma"
+  },
+  "预防药物": {
+    "type": "Drug",
+    "cn": "Drug",
+    "source_id": "who-migraine"
+  },
+  "限制饮酒": {
+    "type": "Prevent",
+    "cn": "Prevent",
+    "source_id": "who-migraine"
+  },
+  "规律睡眠": {
+    "type": "Prevent",
+    "cn": "Prevent",
+    "source_id": "who-migraine"
+  },
+  "规律锻炼": {
+    "type": "Prevent",
+    "cn": "Prevent",
+    "source_id": "who-migraine"
+  },
+  "保持水分": {
+    "type": "Prevent",
+    "cn": "Prevent",
+    "source_id": "who-migraine"
+  },
+  "头痛日历": {
+    "type": "Prevent",
+    "cn": "Prevent",
+    "source_id": "who-migraine"
+  },
+  "意识丧失": {
+    "type": "Symptom",
+    "cn": "Symptom",
+    "source_id": "who-epilepsy"
+  },
+  "尿便失禁": {
+    "type": "Symptom",
+    "cn": "Symptom",
+    "source_id": "who-epilepsy"
+  },
+  "控制发热": {
+    "type": "Prevent",
+    "cn": "Prevent",
+    "source_id": "who-epilepsy"
+  },
+  "甲真菌病": {
+    "type": "Disease"
+  },
+  "鼻窦感染": {
+    "type": "Disease"
+  },
+  "小腿抽筋": {
+    "type": "Disease",
+    "cn": "疾病",
+    "dept": "骨科",
+    "id": "D19023"
+  },
+  "血常规": {
+    "type": "Check"
+  },
+  "痰培养": {
+    "type": "Check"
+  },
+  "布洛芬": {
+    "type": "Drug"
+  },
+  "氨溴索": {
+    "type": "Drug"
+  },
+  "肺结核": {
+    "type": "Disease"
+  },
+  "肺结节": {
+    "type": "Disease"
+  },
+  "肺气肿": {
+    "type": "Disease"
+  },
+  "肺栓塞": {
+    "type": "Disease"
+  },
+  "高血压": {
+    "type": "Disease",
+    "cn": "疾病",
+    "source_id": "who-hypertension"
+  },
+  "缬沙坦": {
+    "type": "Drug"
+  },
+  "心电图": {
+    "type": "Check"
+  },
+  "呋塞米": {
+    "type": "Drug"
+  },
+  "冠心病": {
+    "type": "Disease"
+  },
+  "心肌病": {
+    "type": "Disease"
+  },
+  "心包炎": {
+    "type": "Disease"
+  },
+  "低血压": {
+    "type": "Disease"
+  },
+  "肝功能": {
+    "type": "Check"
+  },
+  "乳果糖": {
+    "type": "Drug"
+  },
+  "胃溃疡": {
+    "type": "Disease"
+  },
+  "肠梗阻": {
+    "type": "Disease"
+  },
+  "脂肪肝": {
+    "type": "Disease"
+  },
+  "肝硬化": {
+    "type": "Disease"
+  },
+  "胆囊炎": {
+    "type": "Disease"
+  },
+  "胆结石": {
+    "type": "Disease"
+  },
+  "阑尾炎": {
+    "type": "Disease"
+  },
+  "胰岛素": {
+    "type": "Drug"
+  },
+  "血尿酸": {
+    "type": "Check"
+  },
+  "别嘌醇": {
+    "type": "Drug"
+  },
+  "电解质": {
+    "type": "Check"
+  },
+  "骨密度": {
+    "type": "Check"
+  },
+  "肥胖症": {
+    "type": "Disease"
+  },
+  "偏头痛": {
+    "type": "Disease",
+    "cn": "疾病",
+    "source_id": "who-migraine"
+  },
+  "舍曲林": {
+    "type": "Drug"
+  },
+  "肌电图": {
+    "type": "Check"
+  },
+  "美多芭": {
+    "type": "Drug"
+  },
+  "脑电图": {
+    "type": "Check"
+  },
+  "脑梗死": {
+    "type": "Disease"
+  },
+  "脑出血": {
+    "type": "Disease"
+  },
+  "甲钴胺": {
+    "type": "Drug"
+  },
+  "脑膜炎": {
+    "type": "Disease"
+  },
+  "泡沫尿": {
+    "type": "Symptom"
+  },
+  "尿常规": {
+    "type": "Check"
+  },
+  "尿培养": {
+    "type": "Check"
+  },
+  "肾功能": {
+    "type": "Check"
+  },
+  "肾结石": {
+    "type": "Disease"
+  },
+  "肾囊肿": {
+    "type": "Disease"
+  },
+  "多囊肾": {
+    "type": "Disease"
+  },
+  "尿失禁": {
+    "type": "Disease"
+  },
+  "蛋白尿": {
+    "type": "Disease"
+  },
+  "肾积水": {
+    "type": "Disease"
+  },
+  "尿道炎": {
+    "type": "Disease"
+  },
+  "颈椎病": {
+    "type": "Disease"
+  },
+  "泼尼松": {
+    "type": "Drug"
+  },
+  "颈肩痛": {
+    "type": "Symptom"
+  },
+  "腰背痛": {
+    "type": "Symptom"
+  },
+  "肩周炎": {
+    "type": "Disease"
+  },
+  "磁共振": {
+    "type": "Check"
+  },
+  "腱鞘炎": {
+    "type": "Disease"
+  },
+  "网球肘": {
+    "type": "Disease"
+  },
+  "骨坏死": {
+    "type": "Disease"
+  },
+  "羟氯喹": {
+    "type": "Drug"
+  },
+  "滑膜炎": {
+    "type": "Disease"
+  },
+  "荨麻疹": {
+    "type": "Disease"
+  },
+  "银屑病": {
+    "type": "Disease"
+  },
+  "手足癣": {
+    "type": "Disease"
+  },
+  "白癜风": {
+    "type": "Disease"
+  },
+  "黄褐斑": {
+    "type": "Disease"
+  },
+  "毛囊炎": {
+    "type": "Disease"
+  },
+  "汗疱疹": {
+    "type": "Disease"
+  },
+  "精神差": {
+    "type": "Symptom"
+  },
+  "下腹痛": {
+    "type": "Symptom"
+  },
+  "甲硝唑": {
+    "type": "Drug"
+  },
+  "盆腔炎": {
+    "type": "Disease"
+  },
+  "阴道炎": {
+    "type": "Disease"
+  },
+  "乳腺炎": {
+    "type": "Disease"
+  },
+  "不孕症": {
+    "type": "Disease"
+  },
+  "宫颈炎": {
+    "type": "Disease"
+  },
+  "干眼症": {
+    "type": "Disease"
+  },
+  "声导抗": {
+    "type": "Check"
+  },
+  "结膜炎": {
+    "type": "Disease"
+  },
+  "鼻出血": {
+    "type": "Symptom"
+  },
+  "麦粒肿": {
+    "type": "Disease"
+  },
+  "鼻内镜": {
+    "type": "Check"
+  },
+  "霰粒肿": {
+    "type": "Disease"
+  },
+  "白内障": {
+    "type": "Disease"
+  },
+  "青光眼": {
+    "type": "Disease"
+  },
+  "飞蚊症": {
+    "type": "Disease"
+  },
+  "视疲劳": {
+    "type": "Disease"
+  },
+  "中耳炎": {
+    "type": "Disease"
+  },
+  "泪囊炎": {
+    "type": "Disease"
+  },
+  "牙髓炎": {
+    "type": "Disease"
+  },
+  "牙周炎": {
+    "type": "Disease"
+  },
+  "牙龈炎": {
+    "type": "Disease"
+  },
+  "牙结石": {
+    "type": "Disease"
+  },
+  "阻生齿": {
+    "type": "Disease"
+  },
+  "牙外伤": {
+    "type": "Disease"
+  },
+  "抑郁症": {
+    "type": "Disease"
+  },
+  "米氮平": {
+    "type": "Drug"
+  },
+  "碳酸锂": {
+    "type": "Drug"
+  },
+  "唑吡坦": {
+    "type": "Drug"
+  },
+  "焦虑症": {
+    "type": "Disease"
+  },
+  "喹硫平": {
+    "type": "Drug"
+  },
+  "氟西汀": {
+    "type": "Drug"
+  },
+  "强迫症": {
+    "type": "Disease"
+  },
+  "血培养": {
+    "type": "Check"
+  },
+  "异烟肼": {
+    "type": "Drug"
+  },
+  "利福平": {
+    "type": "Drug"
+  },
+  "登革热": {
+    "type": "Disease"
+  },
+  "结核病": {
+    "type": "Disease"
+  },
+  "破伤风": {
+    "type": "Disease"
+  },
+  "氯沙坦": {
+    "type": "Drug",
+    "cn": "Drug",
+    "source_id": "who-hypertension"
+  },
+  "不吸烟": {
+    "type": "Prevent",
+    "cn": "Prevent",
+    "source_id": "who-hypertension"
+  },
+  "勤洗手": {
+    "type": "Prevent",
+    "cn": "Prevent",
+    "source_id": "who-influenza"
+  },
+  "镇痛药": {
+    "type": "Drug",
+    "cn": "Drug",
+    "source_id": "who-migraine"
+  },
+  "止吐药": {
+    "type": "Drug",
+    "cn": "Drug",
+    "source_id": "who-migraine"
+  },
+  "癫痫症": {
+    "type": "Disease",
+    "cn": "疾病",
+    "source_id": "who-epilepsy"
+  },
+  "风疹块": {
+    "type": "Disease"
+  },
+  "青春痘": {
+    "type": "Disease"
+  },
+  "牛皮癣": {
+    "type": "Disease"
+  },
+  "五十肩": {
+    "type": "Disease"
+  },
+  "烧烫伤": {
+    "type": "Disease"
+  },
+  "骨折后": {
+    "type": "Disease"
+  },
+  "腿抽筋": {
+    "type": "Disease",
+    "cn": "疾病",
+    "dept": "骨科",
+    "id": "D48576"
+  },
+  "发热": {
+    "type": "Symptom"
+  },
+  "乏力": {
+    "type": "Symptom"
+  },
+  "咳痰": {
+    "type": "Symptom"
+  },
+  "鼻塞": {
+    "type": "Symptom"
+  },
+  "喘息": {
+    "type": "Symptom"
+  },
+  "气短": {
+    "type": "Symptom"
+  },
+  "咳嗽": {
+    "type": "Symptom"
+  },
+  "咽痛": {
+    "type": "Symptom"
+  },
+  "头痛": {
+    "type": "Symptom"
+  },
+  "胸闷": {
+    "type": "Symptom"
+  },
+  "咽炎": {
+    "type": "Disease"
+  },
+  "气胸": {
+    "type": "Disease"
+  },
+  "尘肺": {
+    "type": "Disease"
+  },
+  "胸痛": {
+    "type": "Symptom"
+  },
+  "出汗": {
+    "type": "Symptom"
+  },
+  "头晕": {
+    "type": "Symptom"
+  },
+  "心悸": {
+    "type": "Symptom"
+  },
+  "水肿": {
+    "type": "Symptom"
+  },
+  "晕厥": {
+    "type": "Symptom"
+  },
+  "恶心": {
+    "type": "Symptom"
+  },
+  "烧心": {
+    "type": "Symptom"
+  },
+  "便秘": {
+    "type": "Disease",
+    "cn": "疾病",
+    "dept": "消化内科",
+    "id": "D61482"
+  },
+  "嗳气": {
+    "type": "Symptom"
+  },
+  "肠镜": {
+    "type": "Check"
+  },
+  "腹痛": {
+    "type": "Symptom"
+  },
+  "腹泻": {
+    "type": "Disease",
+    "cn": "疾病",
+    "source_id": "who-diarrhoea"
+  },
+  "腹胀": {
+    "type": "Symptom"
+  },
+  "胃镜": {
+    "type": "Check"
+  },
+  "呕吐": {
+    "type": "Symptom"
+  },
+  "黑便": {
+    "type": "Symptom"
+  },
+  "反酸": {
+    "type": "Symptom"
+  },
+  "黄疸": {
+    "type": "Symptom"
+  },
+  "痔疮": {
+    "type": "Disease"
+  },
+  "肛裂": {
+    "type": "Disease"
+  },
+  "腹水": {
+    "type": "Disease"
+  },
+  "怕热": {
+    "type": "Symptom"
+  },
+  "多食": {
+    "type": "Symptom"
+  },
+  "怕冷": {
+    "type": "Symptom"
+  },
+  "多尿": {
+    "type": "Symptom"
+  },
+  "多饮": {
+    "type": "Symptom"
+  },
+  "痛风": {
+    "type": "Disease"
+  },
+  "抽搐": {
+    "type": "Symptom"
+  },
+  "震颤": {
+    "type": "Symptom"
+  },
+  "失眠": {
+    "type": "Symptom"
+  },
+  "眩晕": {
+    "type": "Symptom"
+  },
+  "癫痫": {
+    "type": "Disease",
+    "cn": "疾病",
+    "source_id": "who-epilepsy"
+  },
+  "腰痛": {
+    "type": "Symptom"
+  },
+  "血尿": {
+    "type": "Symptom"
+  },
+  "尿痛": {
+    "type": "Symptom"
+  },
+  "尿频": {
+    "type": "Symptom"
+  },
+  "尿急": {
+    "type": "Symptom"
+  },
+  "血沉": {
+    "type": "Check"
+  },
+  "晨僵": {
+    "type": "Symptom"
+  },
+  "跛行": {
+    "type": "Symptom"
+  },
+  "骨折": {
+    "type": "Disease"
+  },
+  "湿疹": {
+    "type": "Disease"
+  },
+  "皮疹": {
+    "type": "Symptom"
+  },
+  "结痂": {
+    "type": "Symptom"
+  },
+  "渗液": {
+    "type": "Symptom"
+  },
+  "水疱": {
+    "type": "Symptom"
+  },
+  "疼痛": {
+    "type": "Symptom"
+  },
+  "丘疹": {
+    "type": "Symptom"
+  },
+  "脱屑": {
+    "type": "Symptom"
+  },
+  "瘙痒": {
+    "type": "Symptom"
+  },
+  "脱发": {
+    "type": "Symptom"
+  },
+  "红斑": {
+    "type": "Symptom"
+  },
+  "痤疮": {
+    "type": "Disease"
+  },
+  "体癣": {
+    "type": "Disease"
+  },
+  "股癣": {
+    "type": "Disease"
+  },
+  "甲癣": {
+    "type": "Disease"
+  },
+  "疥疮": {
+    "type": "Disease"
+  },
+  "斑秃": {
+    "type": "Disease"
+  },
+  "冻疮": {
+    "type": "Disease"
+  },
+  "哭闹": {
+    "type": "Symptom"
+  },
+  "耳痛": {
+    "type": "Symptom"
+  },
+  "水痘": {
+    "type": "Disease"
+  },
+  "麻疹": {
+    "type": "Disease"
+  },
+  "痛经": {
+    "type": "Disease"
+  },
+  "腰酸": {
+    "type": "Symptom"
+  },
+  "盗汗": {
+    "type": "Symptom"
+  },
+  "叶酸": {
+    "type": "Drug"
+  },
+  "潮热": {
+    "type": "Symptom"
+  },
+  "闭经": {
+    "type": "Disease"
+  },
+  "眼痒": {
+    "type": "Symptom"
+  },
+  "眼干": {
+    "type": "Symptom"
+  },
+  "眼痛": {
+    "type": "Symptom"
+  },
+  "眼红": {
+    "type": "Symptom"
+  },
+  "畏光": {
+    "type": "Symptom"
+  },
+  "喉镜": {
+    "type": "Check"
+  },
+  "耳鸣": {
+    "type": "Symptom"
+  },
+  "近视": {
+    "type": "Disease"
+  },
+  "龋齿": {
+    "type": "Disease"
+  },
+  "口臭": {
+    "type": "Symptom"
+  },
+  "牙痛": {
+    "type": "Symptom"
+  },
+  "牙片": {
+    "type": "Check"
+  },
+  "唇炎": {
+    "type": "Disease"
+  },
+  "舌炎": {
+    "type": "Disease"
+  },
+  "自责": {
+    "type": "Symptom"
+  },
+  "疲乏": {
+    "type": "Symptom"
+  },
+  "焦虑": {
+    "type": "Symptom"
+  },
+  "早醒": {
+    "type": "Symptom"
+  },
+  "易怒": {
+    "type": "Symptom"
+  },
+  "恐惧": {
+    "type": "Symptom"
+  },
+  "畏寒": {
+    "type": "Symptom"
+  },
+  "风疹": {
+    "type": "Disease"
+  },
+  "伤寒": {
+    "type": "Disease"
+  },
+  "疟疾": {
+    "type": "Disease"
+  },
+  "口渴": {
+    "type": "Symptom",
+    "cn": "Symptom",
+    "source_id": "who-diabetes"
+  },
+  "疲倦": {
+    "type": "Symptom",
+    "cn": "Symptom",
+    "source_id": "who-diabetes"
+  },
+  "流感": {
+    "type": "Disease",
+    "cn": "疾病",
+    "source_id": "who-influenza"
+  },
+  "干咳": {
+    "type": "Symptom",
+    "cn": "Symptom",
+    "source_id": "who-influenza"
+  },
+  "哮喘": {
+    "type": "Disease",
+    "cn": "疾病",
+    "source_id": "who-asthma"
+  },
+  "恐声": {
+    "type": "Symptom",
+    "cn": "Symptom",
+    "source_id": "who-migraine"
+  },
+  "足癣": {
+    "type": "Disease"
+  },
+  "中暑": {
+    "type": "Disease"
+  },
+  "烫伤": {
+    "type": "Disease"
+  },
+  "崴脚": {
+    "type": "Disease"
+  },
+  "腰突": {
+    "type": "Disease"
+  },
+  "贫血": {
+    "type": "Disease"
+  }
+}

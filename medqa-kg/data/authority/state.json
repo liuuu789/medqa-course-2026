@@ -1009,9 +1009,9 @@
   "last_sync": {
     "documents": 13,
     "chunks": 57,
-    "relations_before": 238,
-    "relations_after": 238,
+    "relations_before": 158,
+    "relations_after": 158,
     "relation_delta": 0,
-    "elapsed_ms": 655.12
+    "elapsed_ms": 536.77
   }
 }

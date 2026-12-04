@@ -3,6 +3,22 @@
   "review_note": "作者对照来源核对；未经过临床专家审查",
   "sources": [
     {
+      "id": "who-diarrhoea",
+      "publisher": "世界卫生组织（WHO）",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/diarrhoeal-disease",
+      "title": "腹泻病",
+      "published_at": "2024-03-07",
+      "entity": "腹泻",
+      "aliases": [],
+      "facts": {
+        "drug": {
+          "text": "腹泻时使用口服补液盐补充水分和电解质。腹泻持续、出现血便或脱水征象时，应及时就医。",
+          "values": ["口服补液盐"],
+          "anchors": ["使用口服补液盐", "水和电解质", "出现血便", "脱水征象"]
+        }
+      }
+    },
+    {
       "id": "who-hypertension",
       "publisher": "世界卫生组织（WHO）",
       "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",

@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-04T23:20:00+08:00",
+  "dataset": {
+    "clean_docs": 30450,
+    "triples": 206875
+  },
+  "first_build": {
+    "nodes": 31720,
+    "relationships": 37493,
+    "new_nodes": 1,
+    "new_relationships": 24
+  },
+  "second_build": {
+    "nodes": 31720,
+    "relationships": 37493,
+    "new_nodes": 0,
+    "new_relationships": 0
+  },
+  "idempotent": true,
+  "audit": {
+    "duplicate_disease": [],
+    "duplicate_drug": [],
+    "duplicate_symptom": [],
+    "duplicate_check": [],
+    "duplicate_prevent": [],
+    "garbled_name": [],
+    "isolated_drug": [],
+    "total_nodes": 31720,
+    "total_relationships": 37493
+  },
+  "conclusion": "连续两次 build 后节点与关系数不翻倍，第二次新增 0/0；疾病、药品、症状、检查、预防五类无重复，无乱码名与孤立药品。"
+}

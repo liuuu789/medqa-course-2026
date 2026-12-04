@@ -7,7 +7,7 @@ PASS 模型文件存在
 PASS 训练曲线与指标存在
 PASS PWA manifest/图标存在
 PASS Docker Compose 存在
-PASS GET /health :: {"neo4j": true, "graph_backend": "neo4j", "raw_docs": 30450, "clean_docs": 30450, "triples": 206875, "graph_nodes": 31725, "graph_edges": 37580, "dict_entities"
+PASS GET /health :: {"neo4j": true, "graph_backend": "neo4j", "raw_docs": 30450, "clean_docs": 30450, "triples": 206875, "graph_nodes": 31719, "graph_edges": 37469, "dict_entities"
 PASS 四类演示用例 >= 4 :: 5 条
 PASS 正常问答 status=ok :: 高血压的药品：依那普利、氢氯噻嗪（商品名：双氢克尿噻）、氨氯地平（商品名：络活喜、施慧达）、氯沙坦（商品名：科素亚）。
 
@@ -19,7 +19,7 @@ PASS 原因子图有命中
 PASS 歧义降级 clarify :: clarify
 PASS 高风险降级 safety :: safety
 PASS 缺失降级 empty :: empty
-PASS 知识库统计接口 :: {"runs": 236, "added": 179, "skipped": 45, "failed": 0, "pending": 2, "last_trigger": "api", "last_run": "2026-11-28T14:
+PASS 知识库统计接口 :: {"runs": 316, "added": 224, "skipped": 45, "failed": 0, "pending": 2, "last_trigger": "scheduler", "last_run": "2026-12-
 PASS 图谱体检接口
 PASS 模型指标接口
 PASS 重复同步幂等（第二次新增为 0） :: 第一次新增 0，第二次新增 0

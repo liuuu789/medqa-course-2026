@@ -1,8 +1,9 @@
 {
-  "id": "待填写（学号）",
+  "id": "001",
   "name": "uu",
+  "class": "课程演示",
   "scheme": "B",
-  "submitted_at": "2026-11-19",
-  "repo_url": "",
-  "notes": "课程演示版。学号、仓库地址由提交人补齐，未伪造；本地 .env 与向量卷不进入提交包。"
+  "submitted_at": "2026-12-04T22:35:00+08:00",
+  "repo_url": "https://github.com/liuuu789/medqa-course-2026.git",
+  "notes": "课程演示版。本包不含 .env、模型权重与向量卷；首次启动由 ollama-init 自动拉取 qwen3-embedding:0.6b，bootstrap 重建索引。"
 }

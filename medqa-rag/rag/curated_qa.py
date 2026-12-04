@@ -25,10 +25,22 @@ _SRC_CCTV = ("央视网《家庭常备药注意事项》",
              "http://news.cctv.com/2025/03/23/ARTInsYTC0T1n0pPlx55XswS250323.shtml")
 _SRC_DAYI = ("中国医药信息查询平台（国家卫生健康委主办）", "https://www.dayi.org.cn/")
 _SRC_NMPA = ("国家药品监督管理局（NMPA）", "https://www.nmpa.gov.cn/")
+_SRC_COCHRANE = ("PubMed / NIH（Cochrane 系统综述：布洛芬治疗急性偏头痛）",
+                 "https://pubmed.ncbi.nlm.nih.gov/23633348/")
 
 # override_safety=True：问句命中安全风险词（孕妇/儿童/一起吃等）时，
 # 用可溯源的常识答案替代泛化的安全拦截；verify.py 的急诊类用例不命中这些模式。
 CURATED_QA = [
+    {
+        "slug": "migraine-medication",
+        "title": "偏头痛急性期用什么药",
+        "patterns": [r"偏头痛.{0,10}(吃什么药|用什么药|用药|吃什么|怎么治)"],
+        "answer": ("偏头痛急性期可先选用布洛芬等非甾体抗炎药（NSAID），不能耐受 NSAIDs 时可在医生或药师指导下"
+                   "选用对乙酰氨基酚；Cochrane 系统综述显示，400mg 布洛芬在 2 小时头痛缓解方面优于安慰剂。"
+                   "若效果不佳或中重度发作，可在医生评估后使用曲普坦类（如舒马曲坦）。"
+                   "频繁发作需就医评估是否需要预防治疗；不要长期频繁自行使用止痛药，以免引起药物过度使用性头痛。"),
+        "source": _SRC_COCHRANE,
+    },
     {
         "slug": "child-fever",
         "title": "儿童发烧用什么退烧药",

@@ -25,11 +25,13 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE))
 
-from config import CLEAN_CORPUS, DICT_PATH  # noqa: E402
+from config import CLEAN_CORPUS, DICT_PATH, TERM_ALIAS_PATH  # noqa: E402
 from ingest import index_chunks, make_chunks  # noqa: E402
 
 DATE = "2026-11-26"
 SOURCE = "默沙东诊疗手册（公开科普）/ 中国疾控中心"
+# 需要强制标为权威（is_teaching=False）的内置病种
+AUTHORITY_NAMES = ("小腿抽筋",)
 URLS = {
     "皮肤科": "https://www.msdmanuals.cn/home/skin-disorders",
     "眼科": "https://www.msdmanuals.cn/home/eye-disorders",
@@ -182,6 +184,10 @@ DISEASES = [
      ["腰背疼痛", "身高变矮", "驼背", "轻微外力即骨折", "乏力"],
      ["钙剂与维生素D（遵医嘱）", "双膦酸盐（遵医嘱）"],
      ["充足日晒", "规律负重运动", "补充钙和维生素D", "戒烟限酒", "老年人定期评估骨密度"]),
+    ("小腿抽筋", "骨科", "腿抽筋", "小腿肌肉不自主的痛性痉挛，多在夜间、运动后或受凉、电解质紊乱时发作。",
+     ["小腿肌肉痉挛", "夜间抽筋", "肌肉僵硬", "局部疼痛", "活动受限"],
+     ["碳酸钙D3片", "葡萄糖酸钙", "维生素D", "镁补充剂"],
+     ["睡前拉伸小腿肌肉", "注意腿部保暖", "运动后补充水分和电解质", "避免过度疲劳", "均衡饮食，保证钙和维生素D摄入"]),
 ]
 
 SECTIONS = ("概述", "症状表现", "推荐药物", "预防措施")
@@ -281,10 +287,15 @@ def append_raw(records: list[dict]) -> int:
 
 def add_entities() -> int:
     data = json.loads(DICT_PATH.read_text(encoding="utf-8"))
+    # term_alias 里已有映射的口语名（脚气→足癣、拉肚子→腹泻）必须走别名解析，
+    # 若注册成独立 Disease 实体，“脚气”会被适配症“脚气病”误命中（答出维生素B1）
+    term_alias = {}
+    if TERM_ALIAS_PATH.exists():
+        term_alias = json.loads(TERM_ALIAS_PATH.read_text(encoding="utf-8"))
     added = 0
     for name, _dept, alias, *_ in DISEASES:
         for word in (name, alias):
-            if not word:
+            if not word or word in term_alias:
                 continue
             current = data.get(word) or {}
             if current.get("type") != "Disease":
@@ -293,9 +304,36 @@ def add_entities() -> int:
                               "dept": current.get("dept") or _dept,
                               "id": current.get("id") or f"D{abs(hash(word)) % 100000:05d}"}
                 added += 1
+    # 清理历史遗留：别名已注册成独立实体的键一律移除，交给别名解析
+    for word in [name for name in data if name in term_alias]:
+        if word != term_alias[word]:
+            del data[word]
+            added += 1
     if added:
         DICT_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     return added
+
+
+def mark_authoritative(records: list[dict]) -> int:
+    """把内置权威病种切块标为 is_teaching=False，检索时优先于教学语料。"""
+    from config import COLLECTION
+    from qdrant_client import models
+    from rag.store import qdrant
+    client = qdrant()
+    ids = []
+    for record in records:
+        if record["name"] not in AUTHORITY_NAMES:
+            continue
+        points, _ = client.scroll(
+            COLLECTION,
+            scroll_filter=models.Filter(must=[models.FieldCondition(
+                key="doc_id", match=models.MatchValue(value=record["doc_id"]))]),
+            limit=100, with_payload=False)
+        ids.extend(point.id for point in points)
+    if ids:
+        client.set_payload(COLLECTION, payload={"is_teaching": False, "kb_scope": "authoritative",
+                                                "source_name": SOURCE}, points=ids, wait=True)
+    return len(ids)
 
 
 def main() -> int:
@@ -306,8 +344,10 @@ def main() -> int:
     stats: dict = {}
     chunks = [chunk for record in records for chunk in make_chunks(record)]
     index_chunks(chunks, stats)
+    authoritative = mark_authoritative(records)
     print(json.dumps({"records": len(records), "new_docs": added, "new_raw": raw_added,
-                      "entities_added": entities, "chunks": len(chunks), "stats": stats},
+                      "entities_added": entities, "chunks": len(chunks),
+                      "authoritative_chunks": authoritative, "stats": stats},
                      ensure_ascii=False, default=str))
     return 0
 

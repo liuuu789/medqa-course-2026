@@ -1,9 +1,9 @@
 {
   "id": "001",
   "name": "uu",
-  "class": "待填写",
+  "class": "课程演示",
   "scheme": "A",
-  "submitted_at": "2026-11-25T21:30:00+08:00",
-  "repo_url": "",
-  "notes": "课程演示版。本包不含 .env、模型权重与数据库卷；首次启动由 bootstrap 调 train.py 生成 NER/意图模型。repo_url 与学号由提交人补齐。"
+  "submitted_at": "2026-12-04T23:10:00+08:00",
+  "repo_url": "https://github.com/liuuu789/medqa-course-2026.git",
+  "notes": "课程演示版。本包不含 .env、模型权重与数据库卷；首次启动由 bootstrap 建库、训练 NER/意图模型并重建图谱。"
 }

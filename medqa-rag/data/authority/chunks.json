@@ -1,5 +1,33 @@
 [
   {
+    "source_id": "who-diarrhoea",
+    "doc_id": "2bdb33b59a94c942f4b3ed2b3d3aabac",
+    "name": "腹泻",
+    "title": "腹泻病",
+    "url": "https://www.who.int/zh/news-room/fact-sheets/detail/diarrhoeal-disease",
+    "source": "世界卫生组织（WHO）",
+    "publisher": "世界卫生组织（WHO）",
+    "author": "未知",
+    "published_at": "2024-03-07",
+    "retrieved_at": "2026-12-03T14:58:47.058140+00:00",
+    "source_hash": "b9161fec7b55efe813c91393991786c9b5684a26d784236f757debeed2981a76",
+    "content_hash": "ccfaa12521fdadaebceb440f11b536bf9af0abefef78145dd848bbe0ce5bab5b",
+    "review_status": "source_checked",
+    "reviewed_by": "assistant_source_alignment",
+    "clinical_review": "not_performed",
+    "license_reference": "https://www.who.int/about/policies/publishing/copyright",
+    "chunk_id": "ccfaa12521fdadaebceb440f11b536bf",
+    "section": "药物资料",
+    "text": "腹泻｜药物资料｜腹泻时使用口服补液盐补充水分和电解质。腹泻持续、出现血便或脱水征象时，应及时就医。",
+    "entities": [
+      "腹泻",
+      "口服补液盐"
+    ],
+    "kb_scope": "authoritative",
+    "published_year": "2024",
+    "doi_or_url": "https://www.who.int/zh/news-room/fact-sheets/detail/diarrhoeal-disease"
+  },
+  {
     "source_id": "who-hypertension",
     "doc_id": "9fd1c8f1df2d6df9a8df44add1cc3dee",
     "name": "高血压",

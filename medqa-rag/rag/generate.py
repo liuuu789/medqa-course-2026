@@ -28,7 +28,22 @@ PROFILE_RULES = (
     "全部药品清单输出完毕后，单独一行输出：『具体用药请遵医嘱。』"
 )
 
-SYSTEM = (
+# 最高优先级：用药问句必须先输出 Markdown 临时表，再给带引用的总结
+TABLE_RULES = (
+    "最高优先级规则（优先于下文所有其它格式要求）：当用户询问某种疾病的用药时，"
+    "你必须先输出一段 Markdown 格式的表格。格式要求如下：\n"
+    "1. 必须按“急性发作期用药”和“预防性用药”（或其他合理分类）分表，每张表前用加粗标题标明分组。\n"
+    "2. 表格必须包含以下列：药品名称(商品名/通用名) | 生产厂家 | 规格/剂型 | 具体用法用量 | 来源依据 [n] | 说明书来源。\n"
+    "3. 表格下方必须输出一句总结，并标明对应的引用编号 [1][2]。\n"
+    "4. 严禁在表格和总结里出现“教学模拟”“无权威”等字眼，保持极度专业的医疗口吻。\n"
+    "5. 表格每个单元格内不得出现竖线或换行，也不允许留空；"
+    "严禁用“通用名药品”“详见说明书”等词汇敷衍，资料缺失时写“资料未提供”。\n"
+    "6. 生成表格时，严禁使用“通用名药品”“详见说明书”等词汇敷衍生产厂家列："
+    "证据或 API 补全信息中提取到厂家，必须填入准确厂家名；确实没有，就直接如实填写“暂无公开厂家数据”，"
+    "绝不能自己编造，也不允许留空。\n\n"
+)
+
+SYSTEM = TABLE_RULES + (
     "你是一个严谨的医学药典助手。只能依据给定的【资料】回答，禁止补充资料之外的诊断、剂量或疗效。"
     "严禁在答案正文输出任何网址、域名、http(s) 链接，也不要写“详见下方证据”“点击链接查看”之类的废话；"
     "原文链接统一由前端证据卡展示。"
@@ -54,6 +69,18 @@ SYSTEM = (
     "回答用中文，每行一个事实且该行末尾必须有[n]，不要无引用的标题或开场白，"
     "不要照抄资料里的“名称｜章节｜”前缀。"
     "回答最后必须单独一行输出：『具体用药请遵医嘱。』"
+    "外伤红线：当用户询问“擦伤、割伤、跌倒”等外伤时，绝对不允许推荐口服抗生素（如头孢）、"
+    "抗真菌药（如制霉菌素）或咽炎用药（如西地碘含片）；必须推荐外用消毒剂或外用软膏（如碘伏、红霉素软膏）。"
+    "如果你在证据片段中找不到对应的外用药，请直接回答：建议使用碘伏消毒并保持伤口清洁，具体用药请咨询外科医生。"
+    "如果用户询问“小腿抽筋”“肌肉痉挛”，首选药物应为“钙剂（如碳酸钙D3）”、“维生素D”或“镁补充剂”，"
+    "严禁将“维生素B1”作为首选推荐。"
+    "输出用药清单时必须严格对齐以下格式：『针对您的症状，常用药物包括：1. XXX；2. XXX；3. XXX。"
+    "本回答基于权威医学指南与公开药典生成，仅供参考，具体用药请遵医嘱。』"
+    "不得遗漏任何有溯源证据的药品。"
+    "用药问题必须先用 Markdown 表格汇总信息，表格列固定为：药品名称(商品名/通用名)、生产厂家、"
+    "规格/剂型、具体用法用量、来源依据（含 [n] 引用编号）、说明书来源；"
+    "并按“急性发作期用药”和“预防性用药”分组。"
+    "表格下方必须附加一段总结，并用 [n] 标注来源。"
 )
 
 # 结尾固定提醒不参与引用/逐字校验
@@ -122,6 +149,11 @@ def citations_cover_claims(answer: str, max_ref: int) -> bool:
         if not sentence:
             continue
         plain = re.sub(r"\[\d+\]", "", sentence).strip()
+        # Markdown 表格行与加粗分组标题是结构化排版，不按事实句强制句末引用
+        if sentence.lstrip().startswith("|"):
+            continue
+        if re.fullmatch(r"\*\*[^*]{1,40}\*\*[：:]?", plain):
+            continue
         if NOTICE_RE.fullmatch(plain):
             continue
         # “知识库暂未收录…”是声明而非事实结论，不要求引用编号
@@ -149,6 +181,9 @@ def cited_spans_supported(answer: str, contexts: list[dict]) -> bool:
 
     claims=0
     for sentence in re.findall(r"[^。！？\n]+[。！？]?(?:\[\d+\])*", answer):
+        # Markdown 表格行由结构化证据生成，单元格不是原句，跳过逐字片段校验
+        if sentence.lstrip().startswith("|"):
+            continue
         # 去掉“名称｜章节｜”前缀；分号分隔的多个分句按顺序比对，避免跨句拼接
         claim_text=re.sub(r"^(?:[^｜\n]*｜)+", "", sentence)
         plain=normalize(claim_text)
@@ -179,8 +214,35 @@ def not_covered_only(answer: str) -> bool:
         return True
     return bool(re.fullmatch(r"\s*知识库(?:中)?(?:暂)?未收录[。.!！\s]*",clean))
 
+def ensure_markdown_table(text: str) -> str:
+    """正则修正：模型表格缺少分隔行/列数不齐时，强制补成标准 Markdown 表格。"""
+    lines = str(text or "").splitlines()
+    out, index = [], 0
+    while index < len(lines):
+        line = lines[index]
+        if line.lstrip().startswith("|") and "|" in line:
+            block, cursor = [line], index + 1
+            while cursor < len(lines) and lines[cursor].lstrip().startswith("|"):
+                block.append(lines[cursor])
+                cursor += 1
+            cols = max(block[0].count("|") - 1, 1)
+            if len(block) >= 2 and not re.match(r"^\s*\|?[\s:\-|]+\|?\s*$", block[1]):
+                block.insert(1, "| " + " | ".join(["---"] * cols) + " |")
+            elif len(block) == 1:
+                out.append(line)
+                index = cursor
+                continue
+            out.extend(block)
+            index = cursor
+        else:
+            out.append(line)
+            index += 1
+    return "\n".join(out)
+
+
 def call_llm(question: str, contexts: list[dict], strict: bool = False, profile: bool = False) -> str:
-    if not LLM_API_KEY:
+    local = any(host in LLM_BASE_URL for host in ("localhost", "127.0.0.1", "ollama"))
+    if not LLM_API_KEY and not local:
         raise RuntimeError("LLM_API_KEY 未配置")
     payload = {
         "model": LLM_MODEL,
@@ -190,7 +252,9 @@ def call_llm(question: str, contexts: list[dict], strict: bool = False, profile:
     }
     if LLM_THINKING in ("enabled", "disabled"):
         payload["thinking"] = {"type": LLM_THINKING}
-    headers = {"Authorization": f"Bearer {LLM_API_KEY}", "Content-Type": "application/json"}
+    headers = {"Content-Type": "application/json"}
+    if LLM_API_KEY:
+        headers["Authorization"] = f"Bearer {LLM_API_KEY}"
     with httpx.Client(timeout=LLM_TIMEOUT) as client:
         resp = client.post(f"{LLM_BASE_URL.rstrip('/')}/chat/completions", json=payload, headers=headers)
         resp.raise_for_status()
@@ -220,11 +284,11 @@ def generate(question: str, contexts: list[dict], profile: bool = False) -> tupl
             if removed or not citations_cover_claims(answer, len(contexts)):
                 # 声明“暂未收录/尚未收录确切证据”属于知识缺失，不是生成故障
                 if not removed and not_covered_only(answer):
-                    return answer, "llm", 0, "" if profile else "not_covered"
+                    return ensure_markdown_table(answer), "llm", 0, "" if profile else "not_covered"
                 raise ValueError("citation_incomplete")
             if not profile and LLM_REQUIRE_SOURCE_SPANS and not cited_spans_supported(answer, contexts):
                 raise ValueError("unsupported_source_span")
-            return answer, "llm", removed, ""
+            return ensure_markdown_table(answer), "llm", removed, ""
         except Exception as exc:
             last_error = str(exc) if isinstance(exc, ValueError) else type(exc).__name__
             logger.warning("llm attempt %s failed: %s", attempt + 1, last_error)

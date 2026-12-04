@@ -17,7 +17,7 @@ import uuid
 
 from clean import clean_text
 from config import COLLECTION, INBOX_DIR
-from rag.drug_fallback import DRUGS, MIGRAINE_EVIDENCE_SOURCES
+from rag.drug_fallback import DRUGS, DRUG_USAGE, MIGRAINE_EVIDENCE_SOURCES
 from rag.embed import embed_documents
 from rag.ingest import (DRUG_FIELD_LABELS, DRUG_PROFILE_FIELDS, MISSING,
                         extract_drug_fields, payload_metadata)
@@ -29,8 +29,12 @@ EVIDENCE_SECTION = "药品证据"
 
 def build_payload(drug: dict, existing_chunk_id: str = "") -> dict:
     """组装与 inbox 药品档案同构的 payload；复用旧 chunk_id 原地更新，避免重复卡。"""
+    usage = DRUG_USAGE.get(drug["drug_name"], {})
+    usage_text = usage.get("usage", "未收录")
+    precaution_text = usage.get("precautions", "未收录")
     profile = "；".join(f"{DRUG_FIELD_LABELS[key]}：{drug[key]}" for key in DRUG_PROFILE_FIELDS)
-    text = clean_text(f"{drug['display_name']}｜药品档案｜{profile}")
+    text = clean_text(f"{drug['display_name']}｜药品档案｜{profile}；"
+                      f"用法用量：{usage_text}；注意事项：{precaution_text}")
     digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
     chunk_id = existing_chunk_id or digest[:32]
     metadata = payload_metadata(source=drug["authoritative_source"], author=drug["inventor"],
@@ -43,6 +47,7 @@ def build_payload(drug: dict, existing_chunk_id: str = "") -> dict:
         "source_name": drug["authoritative_source"],
         "date": drug["approval_date"], "entities": [drug["drug_name"]],
         "source_url": drug["evidence_url"], "source_urls": drug["source_urls"],
+        "usage": usage_text, "precautions": precaution_text,
         "content_hash": digest[:16], **metadata, **drug, "text": text,
     }
 

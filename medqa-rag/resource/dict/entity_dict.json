@@ -1522,6 +1522,12 @@
   "鼻窦感染": {
     "type": "Disease"
   },
+  "小腿抽筋": {
+    "type": "Disease",
+    "cn": "疾病",
+    "dept": "骨科",
+    "id": "D19023"
+  },
   "血常规": {
     "type": "Check"
   },
@@ -1904,6 +1910,12 @@
   "骨折后": {
     "type": "Disease"
   },
+  "腿抽筋": {
+    "type": "Disease",
+    "cn": "疾病",
+    "dept": "骨科",
+    "id": "D48576"
+  },
   "发热": {
     "type": "Symptom"
   },
@@ -1985,8 +1997,7 @@
   "腹泻": {
     "type": "Disease",
     "cn": "疾病",
-    "dept": "消化内科",
-    "id": "D63415"
+    "source_id": "who-diarrhoea"
   },
   "腹胀": {
     "type": "Symptom"

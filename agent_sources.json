@@ -1,0 +1,75 @@
+[
+  {
+    "id": "migraine-acute",
+    "kind": "guideline",
+    "layout": "adult_oral_dose_table",
+    "title": "中国偏头痛诊治指南（2022版）",
+    "url": "https://www.ddzxhospital.com/library/up_f/file/20240703/202407030914240190.pdf#page=7",
+    "disease": "偏头痛",
+    "section": "成人急性期",
+    "published_at": "2022-12",
+    "anchors": ["偏头痛", "药物治疗推荐"],
+    "drugs": ["布洛芬", "对乙酰氨基酚", "萘普生"],
+    "summary": "指南在成人偏头痛急性发作治疗表中列出这些药物。应结合禁忌证和具体剂型选择。"
+  },
+  {
+    "id": "migraine-prevention",
+    "kind": "guideline",
+    "title": "中国偏头痛诊治指南（2022版）",
+    "url": "https://www.ddzxhospital.com/library/up_f/file/20240703/202407030914240190.pdf",
+    "pages": [9, 10, 11],
+    "disease": "偏头痛",
+    "section": "预防治疗",
+    "published_at": "2022-12",
+    "anchors": ["预防", "托吡酯"],
+    "drugs": ["托吡酯", "美托洛尔", "氟桂利嗪"],
+    "summary": "这些药物出现在偏头痛预防治疗部分，由医生评估后选择。"
+  },
+  {
+    "id": "fenbid-h10900089",
+    "kind": "product",
+    "layout": "catalog_row",
+    "title": "湖北省医疗保障局集采采购产品目录",
+    "url": "https://ybj.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/tzgg_2022/202504/P020250429567047683989.pdf#page=48",
+    "anchors": ["布洛芬缓释胶囊", "国药准字H10900089"],
+    "drug": "布洛芬",
+    "name": "布洛芬缓释胶囊",
+    "brand_name": "芬必得",
+    "registration_id": "国药准字H10900089",
+    "fields": {"manufacturer": "中美天津史克制药有限公司", "dosage_form": "0.3g"},
+    "summary": "同一批准文号对应目录中的厂家和规格。"
+  },
+  {
+    "id": "ibuprofen-saline-h20254539",
+    "kind": "product",
+    "title": "国家医保局公示的布洛芬氯化钠注射液申报资料",
+    "url": "https://www.nhsa.gov.cn/attach/Ypsnsp2025/YPSW202500252/YPSW202500252.pdf#page=2",
+    "anchors": ["布洛芬氯化钠注射液", "H20254539", "中国大陆首次上市时间", "2025-06"],
+    "drug": "布洛芬",
+    "name": "布洛芬氯化钠注射液",
+    "registration_id": "国药准字H20254539",
+    "fields": {"launch_date": "2025-06"},
+    "summary": "企业申报材料公示了该注册产品的中国大陆首次上市月份。"
+  },
+  {
+    "id": "loratadine-dayi",
+    "kind": "manual",
+    "title": "中国医药信息查询平台氯雷他定药物资料",
+    "url": "https://www.dayi.org.cn/drug/1151949",
+    "anchors": ["氯雷他定", "过敏性鼻炎", "荨麻疹", "用法用量"],
+    "conditions": ["过敏性鼻炎", "荨麻疹"],
+    "drug": "氯雷他定",
+    "name": "氯雷他定",
+    "fields": {"usage": "口服"},
+    "summary": "该资料覆盖多个剂型，适应证、剂量及适用年龄以具体制剂说明书为准。"
+  },
+  {
+    "id": "nhs-leg-cramps",
+    "kind": "guidance",
+    "title": "英国国民医疗服务体系（NHS）腿部抽筋资料",
+    "url": "https://www.nhs.uk/conditions/leg-cramps/",
+    "disease": "小腿抽筋",
+    "anchors": ["Leg cramps", "stretching", "depending on the cause"],
+    "summary": "可先尝试轻柔拉伸。反复发作、伴肿胀或麻木时，应先就医明确原因，再根据病因处理。"
+  }
+]

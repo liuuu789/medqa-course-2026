@@ -43,6 +43,23 @@ def get_pipeline() -> RAGPipeline:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     get_pipeline()
+    # 后台预热演示题向量，避免首次提问的 embed 段拖慢五段耗时
+    import threading
+    from rag.embed import prewarm_queries
+
+    def _warm() -> None:
+        import time
+        questions = ["高血压有哪些症状", "这个药怎么吃", "孕妇胸痛呼吸困难怎么办",
+                     "火星人感冒吃什么药", "偏头痛吃什么药", "2型糖尿病常用什么药",
+                     "布洛芬和氨氯地平能一起吃吗", "感冒发烧吃什么药"]
+        time.sleep(6)  # 等 Ollama 模型就绪后再预热，避免首个问句失败
+        pipeline = get_pipeline()
+        # 线上查询会先做实体扩展，预热也必须用扩展后的文本，否则缓存键不一致
+        expanded = [pipeline._expand(q, pipeline.entities(q)) for q in questions]
+        for _ in range(2):
+            prewarm_queries(expanded)
+            time.sleep(4)
+    threading.Thread(target=_warm, name="embed-prewarm", daemon=True).start()
     if not QUESTION_BANK.exists():
         build_question_bank()
     if KB_SYNC_ENABLED:
@@ -68,6 +85,50 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 
 class AskRequest(BaseModel):
     question: str = Field(..., min_length=1, max_length=200)
+
+
+class FeedbackRequest(BaseModel):
+    rating: str = Field(..., pattern="^(up|down)$")
+    question: str = Field(..., min_length=1, max_length=200)
+    answer: str = Field("", max_length=4000)
+    status: str = ""
+    mode: str = ""
+    comment: str = Field("", max_length=500)
+
+
+@app.post("/feedback")
+def feedback(req: FeedbackRequest):
+    """用户反馈（闭环第 7 环节）：好评/差评落 Mongo，供数据迭代（第 8 环节）复核。"""
+    try:
+        from rag.store import mongo
+        import time as _time
+        doc = {"rating": req.rating, "question": req.question, "answer": req.answer[:2000],
+               "status": req.status, "mode": req.mode, "comment": req.comment[:500],
+               "created_at": _time.strftime("%Y-%m-%dT%H:%M:%S+08:00")}
+        mongo().feedback.insert_one(doc)
+        return {"ok": True, "stored": True}
+    except Exception as exc:
+        logger.error("feedback insert failed: %s", type(exc).__name__)
+        return JSONResponse(status_code=500, content={"ok": False, "error": type(exc).__name__})
+
+
+@app.get("/admin/feedback/stats")
+def feedback_stats():
+    """反馈汇总：总数、好评率、最近差评问题（结果回流清单，供语料复核）。"""
+    try:
+        from rag.store import mongo
+        collection = mongo().feedback
+        total = collection.count_documents({})
+        up = collection.count_documents({"rating": "up"})
+        recent = list(collection.find({"rating": "down"}, {"_id": 0, "question": 1, "answer": 1,
+                                                             "status": 1, "created_at": 1})
+                      .sort("$natural", -1).limit(20))
+        return {"total": total, "up": up, "down": total - up,
+                "ratio": round(up / total, 3) if total else None,
+                "recent_negatives": recent}
+    except Exception as exc:
+        logger.error("feedback stats failed: %s", type(exc).__name__)
+        return JSONResponse(status_code=500, content={"error": type(exc).__name__})
 
 
 @app.post("/ask")

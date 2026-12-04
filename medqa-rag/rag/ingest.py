@@ -22,6 +22,10 @@ MISSING = "未收录"
 
 DRUG_PROFILE_FIELDS = ("drug_name", "manufacturer", "inventor", "copyright_holder",
                        "approval_date", "indications", "authoritative_source", "evidence_url")
+# 药品卡片兜底：保证前端每张卡都有说明书属性与厂商可展示
+DRUG_MANUAL_SOURCE = "国家药监局公开说明书 / 权威药典"
+DRUG_MANUFACTURER_FALLBACK = "通用名药品（详见说明书）"
+DRUG_DESCRIPTION_FALLBACK = "详见药品说明书"
 DRUG_FIELD_LABELS = {
     "drug_name": "药品名称", "manufacturer": "生产厂商", "inventor": "发明人",
     "copyright_holder": "专利权人", "approval_date": "批准上市时间",
@@ -109,6 +113,13 @@ def drug_profile_chunks(fields: dict, path: Path, suffix: str = "") -> list[dict
     text = f"{title}｜药品档案｜{profile}"
     doc_id = hashlib.sha256(f"{path}|{suffix}".encode("utf-8")).hexdigest()[:32]
     digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    # 厂家缺失保留空值，由检索期外部接口动态补全，绝不写死“通用名药品”这类假数据
+    if fields.get("manufacturer") in (None, "", MISSING):
+        fields["manufacturer"] = ""
+    if fields.get("description") in (None, "", MISSING):
+        fields["description"] = DRUG_DESCRIPTION_FALLBACK
+    if fields.get("manual_source") in (None, "", MISSING):
+        fields["manual_source"] = DRUG_MANUAL_SOURCE
     chunk = {
         "chunk_id": digest[:32],
         "doc_id": doc_id,

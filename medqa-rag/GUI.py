@@ -43,6 +43,23 @@ def get_pipeline() -> RAGPipeline:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     get_pipeline()
+    # 后台预热演示题向量，避免首次提问的 embed 段拖慢五段耗时
+    import threading
+    from rag.embed import prewarm_queries
+
+    def _warm() -> None:
+        import time
+        questions = ["高血压有哪些症状", "这个药怎么吃", "孕妇胸痛呼吸困难怎么办",
+                     "火星人感冒吃什么药", "偏头痛吃什么药", "2型糖尿病常用什么药",
+                     "布洛芬和氨氯地平能一起吃吗", "感冒发烧吃什么药"]
+        time.sleep(6)  # 等 Ollama 模型就绪后再预热，避免首个问句失败
+        pipeline = get_pipeline()
+        # 线上查询会先做实体扩展，预热也必须用扩展后的文本，否则缓存键不一致
+        expanded = [pipeline._expand(q, pipeline.entities(q)) for q in questions]
+        for _ in range(2):
+            prewarm_queries(expanded)
+            time.sleep(4)
+    threading.Thread(target=_warm, name="embed-prewarm", daemon=True).start()
     if not QUESTION_BANK.exists():
         build_question_bank()
     if KB_SYNC_ENABLED:

@@ -1,0 +1,614 @@
+2026-11-13 22:44:48,727 ERROR sync failed: localhost:27017: [WinError 10061] 由于目标计算机积极拒绝，无法连接。 (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 3.0s, Topology Description: <TopologyDescription id: 6af7225d8ff909c9f1ef8993, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [WinError 10061] 由于目标计算机积极拒绝，无法连接。 (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+Traceback (most recent call last):
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\kb\auto_add.py", line 94, in sync_once
+    db = get_mongo()
+         ^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\kb\auto_add.py", line 39, in get_mongo
+    client.admin.command("ping")
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\_csot.py", line 126, in csot_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\database.py", line 946, in command
+    return self._client._retryable_read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2116, in _retryable_read
+    return self._retry_internal(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\_csot.py", line 126, in csot_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2077, in _retry_internal
+    ).run()
+      ^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2947, in run
+    res = self._read() if self._is_read else self._write()
+          ^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 3175, in _read
+    self._server = self._get_server()
+                   ^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 3120, in _get_server
+    return self._client._select_server(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 1917, in _select_server
+    server = topology.select_server(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\topology.py", line 357, in select_server
+    server = self._select_server(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\topology.py", line 331, in _select_server
+    servers = self.select_servers(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\topology.py", line 249, in select_servers
+    server_descriptions = self._select_servers_loop(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\topology.py", line 297, in _select_servers_loop
+    raise ServerSelectionTimeoutError(
+pymongo.errors.ServerSelectionTimeoutError: localhost:27017: [WinError 10061] 由于目标计算机积极拒绝，无法连接。 (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 3.0s, Topology Description: <TopologyDescription id: 6af7225d8ff909c9f1ef8993, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [WinError 10061] 由于目标计算机积极拒绝，无法连接。 (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+2026-11-13 23:04:48,737 ERROR sync failed: localhost:27017: [WinError 10061] 由于目标计算机积极拒绝，无法连接。 (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 3.0s, Topology Description: <TopologyDescription id: 6af7270d8ff909c9f1ef8994, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [WinError 10061] 由于目标计算机积极拒绝，无法连接。 (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+Traceback (most recent call last):
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\kb\auto_add.py", line 94, in sync_once
+    db = get_mongo()
+         ^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\kb\auto_add.py", line 39, in get_mongo
+    client.admin.command("ping")
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\_csot.py", line 126, in csot_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\database.py", line 946, in command
+    return self._client._retryable_read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2116, in _retryable_read
+    return self._retry_internal(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\_csot.py", line 126, in csot_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2077, in _retry_internal
+    ).run()
+      ^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2947, in run
+    res = self._read() if self._is_read else self._write()
+          ^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 3175, in _read
+    self._server = self._get_server()
+                   ^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 3120, in _get_server
+    return self._client._select_server(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 1917, in _select_server
+    server = topology.select_server(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\topology.py", line 357, in select_server
+    server = self._select_server(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\topology.py", line 331, in _select_server
+    servers = self.select_servers(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\topology.py", line 249, in select_servers
+    server_descriptions = self._select_servers_loop(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\topology.py", line 297, in _select_servers_loop
+    raise ServerSelectionTimeoutError(
+pymongo.errors.ServerSelectionTimeoutError: localhost:27017: [WinError 10061] 由于目标计算机积极拒绝，无法连接。 (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 3.0s, Topology Description: <TopologyDescription id: 6af7270d8ff909c9f1ef8994, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [WinError 10061] 由于目标计算机积极拒绝，无法连接。 (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+2026-11-16 09:15:47,141 ERROR sync failed: localhost:27017: [WinError 10061] 由于目标计算机积极拒绝，无法连接。 (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 3.0s, Topology Description: <TopologyDescription id: 6afa594082f2eb0e2075b8c9, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [WinError 10061] 由于目标计算机积极拒绝，无法连接。 (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+Traceback (most recent call last):
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\kb\auto_add.py", line 94, in sync_once
+    db = get_mongo()
+         ^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\kb\auto_add.py", line 39, in get_mongo
+    client.admin.command("ping")
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\_csot.py", line 126, in csot_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\database.py", line 946, in command
+    return self._client._retryable_read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2116, in _retryable_read
+    return self._retry_internal(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\_csot.py", line 126, in csot_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2077, in _retry_internal
+    ).run()
+      ^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2947, in run
+    res = self._read() if self._is_read else self._write()
+          ^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 3175, in _read
+    self._server = self._get_server()
+                   ^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 3120, in _get_server
+    return self._client._select_server(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 1917, in _select_server
+    server = topology.select_server(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\topology.py", line 357, in select_server
+    server = self._select_server(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\topology.py", line 331, in _select_server
+    servers = self.select_servers(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\topology.py", line 249, in select_servers
+    server_descriptions = self._select_servers_loop(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\topology.py", line 297, in _select_servers_loop
+    raise ServerSelectionTimeoutError(
+pymongo.errors.ServerSelectionTimeoutError: localhost:27017: [WinError 10061] 由于目标计算机积极拒绝，无法连接。 (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 3.0s, Topology Description: <TopologyDescription id: 6afa594082f2eb0e2075b8c9, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [WinError 10061] 由于目标计算机积极拒绝，无法连接。 (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+2026-11-16 09:25:47,195 ERROR sync failed: localhost:27017: [WinError 10061] 由于目标计算机积极拒绝，无法连接。 (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 3.0s, Topology Description: <TopologyDescription id: 6afa5b9882f2eb0e2075b8cb, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [WinError 10061] 由于目标计算机积极拒绝，无法连接。 (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+Traceback (most recent call last):
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\kb\auto_add.py", line 94, in sync_once
+    db = get_mongo()
+         ^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\kb\auto_add.py", line 39, in get_mongo
+    client.admin.command("ping")
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\_csot.py", line 126, in csot_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\database.py", line 946, in command
+    return self._client._retryable_read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2116, in _retryable_read
+    return self._retry_internal(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\_csot.py", line 126, in csot_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2077, in _retry_internal
+    ).run()
+      ^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2947, in run
+    res = self._read() if self._is_read else self._write()
+          ^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 3175, in _read
+    self._server = self._get_server()
+                   ^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 3120, in _get_server
+    return self._client._select_server(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 1917, in _select_server
+    server = topology.select_server(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\topology.py", line 357, in select_server
+    server = self._select_server(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\topology.py", line 331, in _select_server
+    servers = self.select_servers(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\topology.py", line 249, in select_servers
+    server_descriptions = self._select_servers_loop(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\topology.py", line 297, in _select_servers_loop
+    raise ServerSelectionTimeoutError(
+pymongo.errors.ServerSelectionTimeoutError: localhost:27017: [WinError 10061] 由于目标计算机积极拒绝，无法连接。 (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 3.0s, Topology Description: <TopologyDescription id: 6afa5b9882f2eb0e2075b8cb, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [WinError 10061] 由于目标计算机积极拒绝，无法连接。 (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+2026-11-16 09:35:47,565 ERROR sync failed: localhost:27017: [WinError 10061] 由于目标计算机积极拒绝，无法连接。 (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 3.0s, Topology Description: <TopologyDescription id: 6afa5df082f2eb0e2075b8cc, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [WinError 10061] 由于目标计算机积极拒绝，无法连接。 (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+Traceback (most recent call last):
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\kb\auto_add.py", line 94, in sync_once
+    db = get_mongo()
+         ^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\kb\auto_add.py", line 39, in get_mongo
+    client.admin.command("ping")
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\_csot.py", line 126, in csot_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\database.py", line 946, in command
+    return self._client._retryable_read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2116, in _retryable_read
+    return self._retry_internal(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\_csot.py", line 126, in csot_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2077, in _retry_internal
+    ).run()
+      ^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2947, in run
+    res = self._read() if self._is_read else self._write()
+          ^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 3175, in _read
+    self._server = self._get_server()
+                   ^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 3120, in _get_server
+    return self._client._select_server(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 1917, in _select_server
+    server = topology.select_server(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\topology.py", line 357, in select_server
+    server = self._select_server(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\topology.py", line 331, in _select_server
+    servers = self.select_servers(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\topology.py", line 249, in select_servers
+    server_descriptions = self._select_servers_loop(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\东软面向对象\python\第6章_基于数据挖掘的医药问答系统\medqa-kg\.venv\Lib\site-packages\pymongo\synchronous\topology.py", line 297, in _select_servers_loop
+    raise ServerSelectionTimeoutError(
+pymongo.errors.ServerSelectionTimeoutError: localhost:27017: [WinError 10061] 由于目标计算机积极拒绝，无法连接。 (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 3.0s, Topology Description: <TopologyDescription id: 6afa5df082f2eb0e2075b8cc, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [WinError 10061] 由于目标计算机积极拒绝，无法连接。 (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+2026-11-16 09:52:53,194 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 6, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-16 09:52:50', 'last_trigger': 'scheduler'}}
+2026-11-16 10:02:53,747 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 7, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-16 10:02:50', 'last_trigger': 'scheduler'}}
+2026-11-16 10:12:51,802 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 8, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-16 10:12:50', 'last_trigger': 'scheduler'}}
+2026-11-16 10:22:52,076 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 9, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-16 10:22:50', 'last_trigger': 'scheduler'}}
+2026-11-16 10:33:00,169 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 10, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-16 10:32:50', 'last_trigger': 'scheduler'}}
+2026-11-16 10:42:54,551 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 11, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-16 10:42:51', 'last_trigger': 'scheduler'}}
+2026-11-16 10:52:52,104 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 12, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-16 10:52:50', 'last_trigger': 'scheduler'}}
+2026-11-16 11:02:52,019 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 13, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-16 11:02:50', 'last_trigger': 'scheduler'}}
+2026-11-16 11:13:05,511 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 14, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-16 11:12:51', 'last_trigger': 'scheduler'}}
+2026-11-16 11:22:57,482 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 15, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-16 11:22:50', 'last_trigger': 'scheduler'}}
+2026-11-16 11:32:52,078 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 16, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-16 11:32:50', 'last_trigger': 'scheduler'}}
+2026-11-16 11:42:51,693 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 17, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-16 11:42:50', 'last_trigger': 'scheduler'}}
+2026-11-16 11:52:51,407 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 18, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-16 11:52:50', 'last_trigger': 'scheduler'}}
+2026-11-16 22:32:51,596 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 19, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-16 22:32:50', 'last_trigger': 'scheduler'}}
+2026-11-16 22:42:51,671 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 20, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-16 22:42:50', 'last_trigger': 'scheduler'}}
+2026-11-16 22:52:51,578 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 21, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-16 22:52:50', 'last_trigger': 'scheduler'}}
+2026-11-16 23:02:51,599 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 22, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-16 23:02:50', 'last_trigger': 'scheduler'}}
+2026-11-16 23:12:51,640 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 23, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-16 23:12:50', 'last_trigger': 'scheduler'}}
+2026-11-16 23:22:52,191 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 24, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-16 23:22:50', 'last_trigger': 'scheduler'}}
+2026-11-16 23:32:51,617 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 25, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-16 23:32:50', 'last_trigger': 'scheduler'}}
+2026-11-16 23:42:53,133 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 26, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-16 23:42:50', 'last_trigger': 'scheduler'}}
+2026-11-16 23:52:51,589 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 27, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-16 23:52:50', 'last_trigger': 'scheduler'}}
+2026-11-17 11:20:59,286 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 28, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-17 11:20:57', 'last_trigger': 'scheduler'}}
+2026-11-17 11:30:59,002 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 29, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-17 11:30:57', 'last_trigger': 'scheduler'}}
+2026-11-17 11:40:59,065 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 30, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-17 11:40:57', 'last_trigger': 'scheduler'}}
+2026-11-17 11:50:59,140 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 31, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-17 11:50:57', 'last_trigger': 'scheduler'}}
+2026-11-17 18:20:59,083 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 32, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-17 18:20:57', 'last_trigger': 'scheduler'}}
+2026-11-17 19:30:59,068 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 33, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-17 19:30:57', 'last_trigger': 'scheduler'}}
+2026-11-17 19:50:58,911 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 34, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-17 19:50:57', 'last_trigger': 'scheduler'}}
+2026-11-17 20:30:58,913 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 35, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-17 20:30:57', 'last_trigger': 'scheduler'}}
+2026-11-17 20:40:59,985 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 36, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-17 20:40:57', 'last_trigger': 'scheduler'}}
+2026-11-17 20:50:58,880 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 37, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-17 20:50:57', 'last_trigger': 'scheduler'}}
+2026-11-17 21:10:59,399 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 38, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-17 21:10:57', 'last_trigger': 'scheduler'}}
+2026-11-17 21:20:59,074 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 39, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-17 21:20:57', 'last_trigger': 'scheduler'}}
+2026-11-17 21:31:00,149 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 40, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-17 21:30:57', 'last_trigger': 'scheduler'}}
+2026-11-17 22:01:00,293 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 41, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-17 22:00:57', 'last_trigger': 'scheduler'}}
+2026-11-17 22:30:58,998 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 42, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-17 22:30:57', 'last_trigger': 'scheduler'}}
+2026-11-17 22:50:58,933 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 43, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-17 22:50:57', 'last_trigger': 'scheduler'}}
+2026-11-17 23:00:58,852 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 44, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-17 23:00:57', 'last_trigger': 'scheduler'}}
+2026-11-17 23:11:02,440 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 45, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-17 23:10:57', 'last_trigger': 'scheduler'}}
+2026-11-17 23:20:59,057 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 46, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-17 23:20:57', 'last_trigger': 'scheduler'}}
+2026-11-17 23:30:59,117 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 47, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-17 23:30:57', 'last_trigger': 'scheduler'}}
+2026-11-17 23:41:01,464 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 48, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-17 23:40:57', 'last_trigger': 'scheduler'}}
+2026-11-17 23:50:58,965 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 49, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-17 23:50:57', 'last_trigger': 'scheduler'}}
+2026-11-18 00:00:59,259 INFO sync {'trigger': 'scheduler', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 5944, 'stats': {'runs': 50, 'added': 0, 'skipped': 0, 'failed': 5, 'pending': 0, 'last_run': '2026-11-18 00:00:57', 'last_trigger': 'scheduler'}}
+2026-11-19 11:08:31,868 INFO sync {'trigger': 'test', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 1, 'question_bank': 0, 'stats': {'runs': 1, 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 1, 'last_run': '2026-11-19 11:08:31', 'last_trigger': 'test'}}
+2026-11-19 11:08:31,869 INFO sync scanned=1 added=0 skipped=0 failed=0 elapsed_ms=77.44
+2026-11-19 11:08:31,871 INFO sync {'trigger': 'review', 'added': 1, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 0, 'stats': {'runs': 2, 'added': 1, 'skipped': 0, 'failed': 0, 'pending': 0, 'last_run': '2026-11-19 11:08:31', 'last_trigger': 'review'}}
+2026-11-19 11:08:31,872 INFO sync scanned=1 added=1 skipped=0 failed=0 elapsed_ms=2.25
+2026-11-19 11:08:31,873 INFO sync {'trigger': 'repeat', 'added': 0, 'skipped': 1, 'failed': 0, 'pending': 0, 'question_bank': 0, 'stats': {'runs': 3, 'added': 1, 'skipped': 1, 'failed': 0, 'pending': 0, 'last_run': '2026-11-19 11:08:31', 'last_trigger': 'repeat'}}
+2026-11-19 11:08:31,873 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=1.62
+2026-11-19 11:27:12,071 INFO sync {'trigger': 'test', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 1, 'question_bank': 0, 'stats': {'runs': 1, 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 1, 'last_run': '2026-11-19 11:27:11', 'last_trigger': 'test'}}
+2026-11-19 11:27:12,071 INFO sync scanned=1 added=0 skipped=0 failed=0 elapsed_ms=88.26
+2026-11-19 11:27:12,074 INFO sync {'trigger': 'review', 'added': 1, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 0, 'stats': {'runs': 2, 'added': 1, 'skipped': 0, 'failed': 0, 'pending': 0, 'last_run': '2026-11-19 11:27:12', 'last_trigger': 'review'}}
+2026-11-19 11:27:12,074 INFO sync scanned=1 added=1 skipped=0 failed=0 elapsed_ms=2.27
+2026-11-19 11:27:12,075 INFO sync {'trigger': 'repeat', 'added': 0, 'skipped': 1, 'failed': 0, 'pending': 0, 'question_bank': 0, 'stats': {'runs': 3, 'added': 1, 'skipped': 1, 'failed': 0, 'pending': 0, 'last_run': '2026-11-19 11:27:12', 'last_trigger': 'repeat'}}
+2026-11-19 11:27:12,076 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=1.43
+2026-11-19 11:33:28,349 INFO sync {'trigger': 'test', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 1, 'question_bank': 0, 'stats': {'runs': 1, 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 1, 'last_run': '2026-11-19 11:33:28', 'last_trigger': 'test'}}
+2026-11-19 11:33:28,350 INFO sync scanned=1 added=0 skipped=0 failed=0 elapsed_ms=235.31
+2026-11-19 11:33:28,355 INFO sync {'trigger': 'review', 'added': 1, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 0, 'stats': {'runs': 2, 'added': 1, 'skipped': 0, 'failed': 0, 'pending': 0, 'last_run': '2026-11-19 11:33:28', 'last_trigger': 'review'}}
+2026-11-19 11:33:28,355 INFO sync scanned=1 added=1 skipped=0 failed=0 elapsed_ms=5.29
+2026-11-19 11:33:28,361 INFO sync {'trigger': 'repeat', 'added': 0, 'skipped': 1, 'failed': 0, 'pending': 0, 'question_bank': 0, 'stats': {'runs': 3, 'added': 1, 'skipped': 1, 'failed': 0, 'pending': 0, 'last_run': '2026-11-19 11:33:28', 'last_trigger': 'repeat'}}
+2026-11-19 11:33:28,361 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=5.61
+2026-11-19 14:10:23,378 INFO sync {'trigger': 'test', 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 1, 'question_bank': 0, 'stats': {'runs': 1, 'added': 0, 'skipped': 0, 'failed': 0, 'pending': 1, 'last_run': '2026-11-19 14:10:23', 'last_trigger': 'test'}}
+2026-11-19 14:10:23,379 INFO sync scanned=1 added=0 skipped=0 failed=0 elapsed_ms=223.35
+2026-11-19 14:10:23,385 INFO sync {'trigger': 'review', 'added': 1, 'skipped': 0, 'failed': 0, 'pending': 0, 'question_bank': 0, 'stats': {'runs': 2, 'added': 1, 'skipped': 0, 'failed': 0, 'pending': 0, 'last_run': '2026-11-19 14:10:23', 'last_trigger': 'review'}}
+2026-11-19 14:10:23,385 INFO sync scanned=1 added=1 skipped=0 failed=0 elapsed_ms=5.93
+2026-11-19 14:10:23,389 INFO sync {'trigger': 'repeat', 'added': 0, 'skipped': 1, 'failed': 0, 'pending': 0, 'question_bank': 0, 'stats': {'runs': 3, 'added': 1, 'skipped': 1, 'failed': 0, 'pending': 0, 'last_run': '2026-11-19 14:10:23', 'last_trigger': 'repeat'}}
+2026-11-19 14:10:23,389 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=3.68
+2026-11-19 14:11:44,556 INFO sync scanned=0 added=0 skipped=0 failed=0 elapsed_ms=3059.13
+2026-11-19 14:18:56,672 INFO sync scanned=0 added=0 skipped=0 failed=0 elapsed_ms=2431.81
+2026-11-19 14:19:54,945 INFO sync scanned=1 added=0 skipped=0 failed=0 elapsed_ms=2328.46
+2026-11-19 14:19:57,254 INFO sync scanned=1 added=0 skipped=0 failed=0 elapsed_ms=3430.84
+2026-11-19 14:20:00,838 INFO sync scanned=1 added=9 skipped=0 failed=0 elapsed_ms=5609.39
+2026-11-19 14:20:03,060 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=2804.66
+2026-11-19 14:20:05,661 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=4681.93
+2026-11-19 14:28:29,744 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=3586.34
+2026-11-19 14:38:28,491 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=2391.26
+2026-11-19 14:48:28,540 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=2437.78
+2026-11-19 14:49:46,926 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=5380.58
+2026-11-19 14:52:13,456 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=3296.92
+2026-11-19 15:02:12,725 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=2556.41
+2026-11-19 15:09:29,972 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=2870.17
+2026-11-19 15:15:00,079 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=4478.32
+2026-11-19 15:24:57,873 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=2361.09
+2026-11-19 15:31:02,958 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=3000.71
+2026-11-19 15:33:07,408 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=2885.09
+2026-11-19 15:35:13,218 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=3664.6
+2026-11-19 15:45:12,622 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=3081.83
+2026-11-19 15:46:19,083 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=3611.87
+2026-11-19 15:56:17,878 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=2425.17
+2026-11-19 16:06:17,838 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=2393.54
+2026-11-19 16:16:17,807 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=2354.09
+2026-11-19 18:32:21,897 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=2800.54
+2026-11-19 18:33:50,773 INFO sync scanned=1 added=16 skipped=1 failed=0 elapsed_ms=4363.31
+2026-11-19 18:35:25,622 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=2969.47
+2026-11-19 18:36:49,351 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=2805.77
+2026-11-19 18:40:21,800 INFO sync scanned=1 added=0 skipped=1 failed=0 elapsed_ms=2852.55
+2026-11-19 18:45:47,875 INFO sync trigger=watcher scanned=1 added=0 skipped=1 failed=0 elapsed_ms=2918.58
+2026-11-19 18:45:56,265 INFO sync trigger=watcher scanned=2 added=0 skipped=1 failed=0 elapsed_ms=2364.78
+2026-11-19 18:46:00,286 INFO sync trigger=review scanned=2 added=0 skipped=1 failed=0 elapsed_ms=3545.56
+2026-11-19 18:46:02,759 INFO sync trigger=api scanned=2 added=0 skipped=2 failed=0 elapsed_ms=2373.82
+2026-11-19 18:46:05,131 INFO sync trigger=api scanned=2 added=0 skipped=2 failed=0 elapsed_ms=2355.0
+2026-11-19 18:46:07,756 INFO sync trigger=watcher scanned=1 added=0 skipped=1 failed=0 elapsed_ms=2450.91
+2026-11-19 18:46:13,626 INFO sync trigger=api scanned=1 added=0 skipped=1 failed=0 elapsed_ms=2457.78
+2026-11-19 18:47:25,513 INFO sync trigger=watcher scanned=2 added=0 skipped=1 failed=0 elapsed_ms=2391.37
+2026-11-19 18:47:30,620 INFO sync trigger=review scanned=2 added=8 skipped=1 failed=0 elapsed_ms=4956.43
+2026-11-19 18:47:33,011 INFO sync trigger=watcher scanned=2 added=0 skipped=2 failed=0 elapsed_ms=4476.05
+2026-11-19 18:47:35,484 INFO sync trigger=api scanned=2 added=0 skipped=2 failed=0 elapsed_ms=4620.57
+2026-11-19 18:47:37,919 INFO sync trigger=api scanned=2 added=0 skipped=2 failed=0 elapsed_ms=2432.39
+2026-11-19 18:55:47,472 INFO sync trigger=scheduler scanned=2 added=0 skipped=2 failed=0 elapsed_ms=2523.78
+2026-11-19 19:05:47,389 INFO sync trigger=scheduler scanned=2 added=0 skipped=2 failed=0 elapsed_ms=2434.59
+2026-11-19 11:35:00,319 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=612.43
+2026-11-19 11:43:06,531 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1400.37
+2026-11-19 11:50:39,200 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=602.09
+2026-11-19 12:00:39,102 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=530.02
+2026-11-19 13:30:40,733 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=2157.06
+2026-11-19 14:20:40,392 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1816.31
+2026-11-19 14:34:49,077 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=565.03
+2026-11-20 03:56:47,436 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=602.88
+2026-11-20 06:04:20,910 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=465.28
+2026-11-20 06:14:20,988 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=558.43
+2026-11-20 06:24:21,306 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=892.89
+2026-11-20 06:26:32,273 INFO sync trigger=watcher scanned=2 added=79 skipped=0 failed=0 elapsed_ms=13047.27
+2026-11-20 14:32:17,534 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=4140.03
+2026-11-20 14:39:21,120 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=4204.98
+2026-11-20 06:42:36,496 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=2219.0
+2026-11-20 06:45:13,302 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1864.57
+2026-11-20 06:52:37,164 INFO sync trigger=watcher scanned=2 added=15 skipped=0 failed=0 elapsed_ms=4552.7
+11
+2026-11-20 14:52:38,899 INFO sync trigger=watcher scanned=2 added=15 skipped=0 failed=0 elapsed_ms=6194.3
+2026-11-20 14:58:31,792 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=3146.31
+2026-11-20 14:59:35,253 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=2590.88
+2026-11-20 15:01:10,367 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=2206.95
+2026-11-20 15:09:35,285 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=2661.77
+2026-11-20 15:19:34,957 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=2324.98
+2026-11-20 15:29:53,706 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=2357.0
+2026-11-20 15:30:39,613 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=2356.19
+2026-11-20 15:32:01,326 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=3559.81
+2026-11-20 15:41:59,215 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1524.73
+2026-11-20 15:51:58,946 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1246.21
+2026-11-20 16:01:58,986 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1278.78
+2026-11-23 00:59:29,235 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1248.88
+2026-11-23 01:00:58,437 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1839.64
+2026-11-23 01:10:57,741 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1147.96
+2026-11-23 01:20:57,327 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=755.62
+2026-11-23 01:30:57,626 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1057.57
+2026-11-23 01:41:00,967 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=4396.33
+2026-11-23 01:50:58,576 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=2006.76
+2026-11-23 02:00:59,180 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=2612.07
+2026-11-23 02:20:59,024 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=2454.56
+2026-11-23 02:30:57,987 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1417.83
+2026-11-23 02:50:58,356 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1753.63
+2026-11-23 03:00:58,049 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1477.72
+2026-11-23 03:20:58,041 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1454.53
+2026-11-23 03:30:57,819 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1250.34
+2026-11-25 00:38:03,050 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1769.08
+2026-11-25 01:28:03,111 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1858.74
+2026-11-25 01:48:03,547 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=2270.48
+2026-11-25 01:58:02,475 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1220.42
+2026-11-25 02:38:03,047 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1796.96
+2026-11-25 02:48:02,521 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1269.62
+2026-11-25 02:58:17,746 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=16456.05
+2026-11-25 03:08:07,308 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=6019.72
+2026-11-25 03:39:02,327 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=61054.9
+2026-11-25 03:48:08,910 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=7394.69
+2026-11-25 03:58:06,620 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=5365.59
+2026-11-25 08:48:03,213 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1962.65
+2026-11-25 08:58:02,560 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1309.2
+2026-11-25 10:49:35,424 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1302.67
+2026-11-25 10:49:36,884 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1437.56
+2026-11-25 11:08:04,031 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=2778.39
+2026-11-25 11:38:03,607 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=2355.48
+2026-11-25 11:48:03,114 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1861.68
+2026-11-25 11:58:03,172 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1921.94
+2026-11-25 12:08:08,036 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=6785.16
+2026-11-25 12:18:01,753 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=502.59
+2026-11-25 12:28:04,072 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=2820.26
+2026-11-25 12:35:05,075 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=639.76
+2026-11-25 12:35:18,579 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=544.23
+2026-11-25 12:35:19,281 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=697.65
+2026-11-25 13:15:04,869 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=459.37
+2026-11-25 13:35:05,001 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=591.19
+2026-11-25 13:45:05,523 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1113.17
+2026-11-25 13:55:05,132 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=721.84
+2026-11-25 14:15:05,556 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1145.3
+2026-11-25 14:35:05,026 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=616.26
+2026-11-25 14:45:04,935 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=524.3
+2026-11-26 02:12:57,194 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=9216.19
+2026-11-26 02:20:05,578 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=905.03
+2026-11-26 02:20:43,641 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1066.27
+2026-11-26 02:20:44,424 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=779.17
+2026-11-26 02:30:06,351 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1623.74
+2026-11-26 02:33:24,934 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=682.95
+2026-11-26 02:40:05,272 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=627.0
+2026-11-26 02:50:05,647 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1003.79
+2026-11-26 03:00:05,239 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=595.09
+2026-11-26 03:10:05,357 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=712.89
+2026-11-26 03:13:02,433 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=882.18
+2026-11-26 03:13:29,614 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=715.18
+2026-11-26 03:13:30,342 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=724.6
+2026-11-26 03:23:02,807 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1284.71
+2026-11-26 03:33:02,362 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=839.32
+2026-11-26 03:43:02,029 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=505.55
+2026-11-26 03:53:02,579 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1057.0
+2026-11-26 06:03:02,214 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=690.73
+2026-11-26 06:13:02,205 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=682.22
+2026-11-26 06:23:02,465 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=942.62
+2026-11-26 06:33:03,745 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=2220.37
+2026-11-26 06:43:22,371 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=20822.24
+2026-11-26 06:45:47,383 INFO sync trigger=watcher scanned=2 added=8 skipped=0 failed=0 elapsed_ms=1620.11
+2026-11-26 06:46:45,488 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=709.21
+2026-11-26 06:47:11,674 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=900.92
+2026-11-26 06:47:50,824 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=719.66
+2026-11-26 06:47:51,545 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=715.96
+2026-11-26 06:48:26,695 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=851.37
+2026-11-26 06:48:27,304 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=603.67
+2026-11-26 06:49:32,826 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=763.02
+2026-11-26 06:49:33,469 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=637.09
+2026-11-26 06:50:38,060 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=558.33
+2026-11-26 06:50:38,776 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=711.83
+2026-11-26 06:57:17,089 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=6344.3
+2026-11-26 07:07:17,935 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=7194.43
+2026-11-26 07:17:21,249 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=10493.91
+2026-11-26 07:27:21,146 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=10397.38
+2026-11-26 07:37:11,903 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1162.69
+2026-11-26 07:47:12,561 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1821.92
+2026-11-26 07:57:11,267 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=528.26
+2026-11-26 08:07:16,669 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=5927.02
+2026-11-26 08:17:22,279 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=11483.27
+2026-11-26 08:25:42,421 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1047.32
+2026-11-26 08:35:42,706 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1365.22
+2026-11-26 08:45:42,274 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=933.72
+2026-11-26 08:50:53,340 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=587.33
+2026-11-26 08:50:53,884 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=541.04
+2026-11-26 08:55:41,831 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=491.96
+2026-11-26 09:05:41,954 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=615.19
+2026-11-26 09:15:46,614 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=5273.19
+2026-11-26 09:25:45,014 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=3671.04
+2026-11-26 10:35:42,584 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1242.86
+2026-11-26 10:45:42,027 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=682.77
+2026-11-26 10:55:41,983 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=642.94
+2026-11-26 11:05:41,850 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=508.77
+2026-11-26 11:15:42,072 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=731.79
+2026-11-26 11:25:41,992 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=653.32
+2026-11-26 11:35:41,852 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=511.85
+2026-11-26 11:45:41,781 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=440.6
+2026-11-26 11:55:41,912 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=573.53
+2026-11-28 12:12:55,880 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=7754.76
+2026-11-28 12:22:49,909 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1840.15
+2026-11-28 12:32:49,182 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1117.33
+2026-11-28 12:40:00,804 INFO sync trigger=watcher scanned=2 added=9 skipped=0 failed=0 elapsed_ms=2552.23
+2026-11-28 12:40:17,426 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=852.15
+2026-11-28 12:40:18,600 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1171.23
+2026-11-28 12:40:46,328 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=790.99
+2026-11-28 12:40:47,144 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=812.73
+2026-11-28 13:13:06,120 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=993.95
+2026-11-28 13:13:20,362 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=860.04
+2026-11-28 13:13:21,194 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=828.65
+2026-11-28 13:14:02,308 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=692.57
+2026-11-28 13:14:03,054 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=742.74
+2026-11-28 13:14:21,413 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=883.65
+2026-11-28 13:14:22,029 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=612.62
+2026-11-28 13:15:07,912 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=608.97
+2026-11-28 13:15:08,551 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=636.0
+2026-11-28 13:23:05,616 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=514.62
+2026-11-28 13:26:55,536 INFO sync trigger=watcher scanned=2 added=2 skipped=0 failed=0 elapsed_ms=939.28
+2026-11-28 13:27:20,328 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=932.53
+2026-11-28 13:27:52,536 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=837.7
+2026-11-28 13:28:11,485 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=801.67
+2026-11-28 13:28:12,204 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=715.98
+2026-11-28 13:28:37,683 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=750.05
+2026-11-28 13:28:38,440 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=753.6
+2026-11-28 13:29:08,753 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=667.43
+2026-11-28 13:29:24,066 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=599.8
+2026-11-28 13:29:24,668 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=599.3
+2026-11-28 13:30:07,408 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=687.7
+2026-11-28 13:30:23,307 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=640.72
+2026-11-28 13:30:23,890 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=579.74
+2026-11-28 13:30:50,573 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=628.17
+2026-11-28 13:31:06,359 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=730.74
+2026-11-28 13:31:06,950 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=588.06
+2026-11-28 13:31:39,762 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=683.33
+2026-11-28 13:32:04,686 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=657.1
+2026-11-28 13:32:05,353 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=664.35
+2026-11-28 13:41:39,763 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=707.81
+2026-11-28 13:51:39,738 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=683.54
+2026-11-28 14:01:39,569 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=512.63
+2026-11-28 14:11:40,500 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1445.17
+2026-11-28 14:13:50,110 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=649.2
+2026-11-28 14:13:50,705 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=591.58
+2026-11-28 14:15:09,923 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=655.68
+2026-11-28 14:15:34,594 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=770.17
+2026-11-28 14:15:35,342 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=745.74
+2026-11-28 14:20:02,394 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=541.17
+2026-11-28 14:20:03,187 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=767.79
+2026-11-28 14:21:36,338 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=815.53
+2026-11-28 14:21:36,907 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=566.83
+2026-11-28 14:25:10,088 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=842.76
+2026-11-28 14:28:24,409 INFO sync trigger=watcher scanned=2 added=9 skipped=0 failed=0 elapsed_ms=730.63
+2026-11-28 14:28:52,067 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=742.2
+2026-11-28 14:30:34,251 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=604.68
+2026-11-28 14:36:20,714 INFO sync trigger=watcher scanned=2 added=9 skipped=0 failed=0 elapsed_ms=817.26
+2026-11-28 14:36:40,468 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=774.05
+2026-11-28 14:36:41,192 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=721.24
+2026-11-28 14:37:17,103 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=827.97
+2026-11-28 14:37:17,833 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=726.56
+2026-11-28 15:46:20,535 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=713.4
+2026-12-03 06:01:33,187 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=10329.86
+2026-12-03 06:11:23,555 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=707.32
+2026-12-03 06:21:23,637 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=803.96
+2026-12-03 06:25:55,655 INFO sync trigger=api scanned=2 added=12 skipped=0 failed=0 elapsed_ms=817.91
+2026-12-03 06:25:56,443 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=782.3
+2026-12-03 06:27:36,356 INFO sync trigger=api scanned=2 added=12 skipped=0 failed=0 elapsed_ms=832.21
+2026-12-03 06:27:37,176 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=795.11
+2026-12-03 06:31:23,739 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=906.83
+2026-12-03 06:41:24,338 INFO sync trigger=scheduler scanned=2 added=12 skipped=0 failed=0 elapsed_ms=1501.46
+2026-12-03 06:51:23,731 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=898.31
+2026-12-03 07:01:24,005 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1170.57
+2026-12-03 07:11:23,515 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=682.09
+2026-12-03 07:21:23,669 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=835.65
+2026-12-03 07:31:23,643 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=810.15
+2026-12-03 07:51:35,465 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=12614.31
+2026-12-03 08:01:27,720 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=4843.78
+2026-12-03 08:11:28,035 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=5157.16
+2026-12-03 08:21:23,588 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=754.81
+2026-12-03 08:31:33,773 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=10928.94
+2026-12-03 08:41:23,734 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=897.27
+2026-12-03 08:51:28,029 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=5195.92
+2026-12-03 09:01:24,414 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1581.47
+2026-12-03 09:11:29,019 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=6181.83
+2026-12-03 09:21:33,283 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=10202.93
+2026-12-03 10:41:26,859 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=4025.44
+2026-12-03 10:51:27,256 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=4419.43
+2026-12-03 11:01:52,210 INFO sync trigger=scheduler scanned=2 added=9 skipped=0 failed=0 elapsed_ms=29333.39
+2026-12-03 11:11:32,211 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=12843.55
+2026-12-03 11:13:50,248 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=15464.3
+2026-12-03 11:23:35,976 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1460.56
+2026-12-03 11:33:43,186 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=8664.84
+2026-12-03 11:43:47,340 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=12796.39
+2026-12-03 11:53:37,661 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=3140.0
+2026-12-03 12:03:35,966 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1448.14
+2026-12-03 12:29:46,278 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1408.37
+2026-12-03 12:30:16,451 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1227.25
+2026-12-03 12:30:18,943 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=2486.28
+2026-12-03 12:39:45,594 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=755.19
+2026-12-03 13:09:46,157 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1317.62
+2026-12-03 13:19:46,795 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1955.5
+2026-12-03 13:29:46,199 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1360.31
+2026-12-03 13:39:46,484 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1644.5
+2026-12-03 14:09:46,808 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1968.57
+2026-12-03 14:19:45,678 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=837.7
+2026-12-03 14:29:45,432 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=592.0
+2026-12-03 14:39:45,642 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=798.75
+2026-12-03 14:49:45,459 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=620.26
+2026-12-03 14:59:45,798 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=928.12
+2026-12-03 15:09:45,855 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1015.59
+2026-12-03 15:19:45,484 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=644.46
+2026-12-03 15:29:45,590 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=750.26
+2026-12-03 15:39:48,590 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=3750.7
+2026-12-03 15:49:45,703 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=863.82
+2026-12-03 15:59:46,932 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=2060.55
+2026-12-04 05:56:46,845 INFO sync trigger=watcher scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1425.96
+2026-12-04 06:06:46,153 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=743.52
+2026-12-04 06:16:46,244 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=848.87
+2026-12-04 06:26:46,295 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=899.28
+2026-12-04 06:36:46,172 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=774.63
+2026-12-04 06:46:46,000 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=602.77
+2026-12-04 06:56:46,482 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1081.67
+2026-12-04 07:06:47,185 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1783.77
+2026-12-04 07:16:46,167 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=770.95
+2026-12-04 07:26:47,225 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1827.21
+2026-12-04 13:06:46,498 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=1102.11
+2026-12-04 13:16:46,377 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=979.91
+2026-12-04 13:26:46,263 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=866.12
+2026-12-04 13:36:46,149 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=753.64
+2026-12-04 13:46:46,061 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=665.35
+2026-12-04 13:56:45,950 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=554.07
+2026-12-04 14:16:45,991 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=595.82
+2026-12-04 14:26:46,377 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=981.22
+2026-12-04 14:46:46,077 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=680.66
+2026-12-04 15:02:35,630 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=704.66
+2026-12-04 15:02:36,391 INFO sync trigger=api scanned=2 added=0 skipped=0 failed=0 elapsed_ms=758.82
+2026-12-04 15:16:46,002 INFO sync trigger=scheduler scanned=2 added=0 skipped=0 failed=0 elapsed_ms=606.5

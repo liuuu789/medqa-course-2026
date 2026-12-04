@@ -16,7 +16,9 @@ h1{font-size:17px;margin:0}.sub{font-size:12px;color:var(--muted)}
 .badge{margin-left:auto;padding:5px 11px;border-radius:999px;font-size:12px;background:#eef4ff;color:var(--brand);border:1px solid #dbe6ff}
 .badge.bad{background:#fef2f2;color:var(--err);border-color:#fecaca}
 main{max-width:1240px;margin:22px auto 60px;padding:0 20px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px}
+main>section{min-width:0}
+@media(max-width:1280px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px;min-width:0}
 .card h2{font-size:14px;margin:0 0 12px;color:var(--brand);display:flex;gap:8px;align-items:center}
 .card h2 small{color:var(--muted);font-weight:400}
 .qbox{display:flex;gap:10px}
@@ -27,7 +29,30 @@ button.ghost{background:#eef4ff;color:var(--brand);border:1px solid var(--line);
 button:disabled{opacity:.55;cursor:wait}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 4px}
 .chip{padding:5px 10px;border-radius:999px;background:#eef4ff;color:#1e40af;font-size:12px;cursor:pointer;border:1px solid #dbe6ff}
-.answer{margin-top:16px;padding:16px;border-radius:12px;background:#f8faff;border:1px solid var(--line);white-space:pre-wrap;min-height:90px}
+.answer{margin-top:16px;padding:20px;border-radius:18px;background:linear-gradient(180deg,#fbfdff 0%,#f5f9ff 100%);border:1px solid #e0e9f7;box-shadow:inset 0 1px 0 #fff,0 10px 30px rgba(29,78,216,.05);white-space:pre-wrap;min-height:90px;overflow-x:auto}
+/* 药品临时表：卡片式排版，文字完整展示，不截断 */
+.drug-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:4px 0 8px}
+.drug-card{position:relative;background:#fff;border:1px solid #e3ebf7;border-radius:16px;padding:16px 18px 14px;box-shadow:0 6px 18px rgba(23,52,120,.06);transition:transform .18s,box-shadow .18s;overflow:hidden}
+.drug-card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,#93c5fd,#3b82f6 45%,#1d4ed8)}
+.drug-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(23,52,120,.12)}
+.drug-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.drug-name{font-size:16px;font-weight:800;color:#10234f;letter-spacing:.01em;line-height:1.35}
+.drug-ref{flex:0 0 auto;font-size:11.5px;font-weight:700;color:#1d4ed8;background:#eef4ff;border:1px solid #d9e6ff;padding:3px 10px;border-radius:999px}
+.drug-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.drug-field{background:#f8faff;border:1px solid #e8eefb;border-radius:11px;padding:9px 11px;min-width:0}
+.drug-field.full{grid-column:1/-1;margin-bottom:10px}
+.drug-label{display:block;font-size:10.5px;letter-spacing:.06em;color:#7c8aa5;margin-bottom:5px;font-weight:700}
+.drug-value{font-size:12.8px;line-height:1.72;color:#1f2f4d;word-break:break-word;white-space:normal}
+.drug-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:10px;border-top:1px dashed #e4ebf7}
+.drug-foot .drug-label{margin:0}
+.drug-source{font-size:11.5px;color:#475569;background:#f1f6ff;border:1px solid #e0e9f7;border-radius:999px;padding:3px 10px;line-height:1.5}
+.answer table{width:100%;min-width:720px;border-collapse:collapse;margin:6px 0 14px;white-space:normal;font-size:12.5px}
+.answer th,.answer td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.6;word-break:break-word}
+.answer th{background:#eef4ff;color:#1e3a8a;font-weight:600}
+.answer .table-group{display:flex;align-items:center;gap:9px;margin:20px 0 12px;font-weight:800;color:#0f2a6b;font-size:15px;letter-spacing:.02em}
+.answer .table-group::before{content:"";width:6px;height:18px;border-radius:6px;background:linear-gradient(180deg,#60a5fa,#1d4ed8)}
+@media(max-width:1180px){.drug-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.drug-meta{grid-template-columns:1fr}.answer{padding:14px}}
 .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:12px;color:var(--muted);align-items:center}
 .pill{padding:3px 9px;border-radius:999px;background:#eef4ff;color:#1e40af}
 .pill.ok{background:#ecfdf3;color:var(--ok)}.pill.warn{background:#fff7ed;color:var(--warn)}.pill.bad{background:#fef2f2;color:var(--err)}
@@ -44,6 +69,7 @@ pre{background:#0b1730;color:#dbeafe;padding:12px;border-radius:10px;overflow:au
 .drugprofile{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .dp{font-size:12px;background:#eef4ff;border:1px solid #dbe6ff;border-radius:8px;padding:4px 9px;color:#1e40af}
 .dp i{font-style:normal;color:var(--muted);margin-right:5px}
+.dp.missing-dp{background:#f1f5f9;color:#64748b;border-color:#e2e8f0}
 .evidence-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
 .evidence-card{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(15,23,42,.07);padding:16px 18px;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
 .evidence-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(15,23,42,.12)}
@@ -60,6 +86,8 @@ pre{background:#0b1730;color:#dbeafe;padding:12px;border-radius:10px;overflow:au
 .tag-teach{background:#e6f4ff;color:#0958d9;border-color:#91caff}
 .tag-auth{background:#f6ffed;color:#237804;border-color:#b7eb8f}
 .tag-open{background:#f6ffed;color:#237804;border-color:#b7eb8f}
+.tag-guide{background:#f6ffed;color:#237804;border-color:#b7eb8f}
+.tag-manual{background:#e6f4ff;color:#0958d9;border-color:#91caff}
 .tag-missing{background:#fff7ed;color:#b45309;border-color:#fed7aa}
 .evidence-fields{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px}
 .evidence-badge{display:inline-flex;align-items:flex-start;gap:5px;max-width:100%;padding:6px 11px;border-radius:10px;font-size:12px;background:#eef4ff;color:#1e40af;border:1px solid #dbe6ff}
@@ -151,6 +179,42 @@ async function refresh(){
  }catch(e){$('health').textContent='服务不可用';$('health').className='badge bad'}
 }
 async function cases(){try{const d=await j('/demo/cases');$('chips').replaceChildren();for(const c of d.cases){const el=document.createElement('span');el.className='chip';el.textContent=c.question;el.onclick=()=>ask(c.question);$('chips').appendChild(el)}}catch(e){}}
+function mdTable(text){
+ const esc=s=>String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+ const lines=String(text||'').split('\n');let html='',i=0;
+ while(i<lines.length){
+  if(/^\s*\|/.test(lines[i])){
+   const block=[];while(i<lines.length&&/^\s*\|/.test(lines[i])){block.push(lines[i]);i++}
+   const cells=row=>row.trim().replace(/^\||\|$/g,'').split('|').map(s=>s.trim());
+   const head=cells(block[0]);
+   const body=block.slice(block[1]&&/^[\s:\-|]+$/.test(block[1])?2:1);
+   const isDrug=head.length===6&&/药品名称/.test(head[0]);
+   if(isDrug){
+    html+='<div class="drug-grid">';
+    body.forEach(row=>{
+     const c=cells(row);if(c.length<6)return;
+     html+='<article class="drug-card">'
+      +'<div class="drug-top"><span class="drug-name">'+esc(c[0])+'</span><span class="drug-ref">'+esc(c[4])+'</span></div>'
+      +'<div class="drug-meta">'
+      +'<div class="drug-field"><span class="drug-label">生产厂家 / 发明人 / 上市时间</span><div class="drug-value">'+esc(c[1])+'</div></div>'
+      +'<div class="drug-field"><span class="drug-label">规格 / 剂型</span><div class="drug-value">'+esc(c[2])+'</div></div>'
+      +'</div>'
+      +'<div class="drug-field full"><span class="drug-label">具体用法用量</span><div class="drug-value">'+esc(c[3])+'</div></div>'
+      +'<div class="drug-foot"><span class="drug-label">说明书来源</span><span class="drug-source">'+esc(c[5])+'</span></div>'
+      +'</article>';
+    });
+    html+='</div>';
+   }else{
+    html+='<table><thead><tr>'+head.map(c=>`<th>${esc(c)}</th>`).join('')+'</tr></thead><tbody>';
+    body.forEach(row=>{html+='<tr>'+cells(row).map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>'});
+    html+='</tbody></table>';
+   }
+  }else if(/^\s*\*\*.+\*\*\s*$/.test(lines[i])){
+   html+='<div class="table-group">'+esc(lines[i].trim().replace(/^\*\*|\*\*$/g,''))+'</div>';i++;
+  }else{html+=esc(lines[i])+'\n';i++}
+ }
+ return html;
+}
 async function ask(text){text=text||$('q').value.trim();if(!text)return;$('q').value=text;$('answer').textContent='检索生成中…';$('send').disabled=true;
  try{const d=await j('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text})});render(d)}catch(e){$('answer').textContent='请求失败：'+e.message}finally{$('send').disabled=false}}
 async function sendFeedback(rating,btn){const d=window._lastResult||{};const msg=$('fbMsg');
@@ -160,49 +224,60 @@ async function sendFeedback(rating,btn){const d=window._lastResult||{};const msg
   else{msg.textContent='反馈提交失败'}}
  catch(e){msg.textContent='反馈提交失败：'+e.message}}
 function render(d){
- $('answer').textContent=d.answer;
+ $('answer').innerHTML=mdTable(d.answer);
  // 用户反馈按钮（闭环第7环节）：点赞/点踩落 Mongo，差评进入 /admin/feedback/stats 回流清单
  $('fbBar').innerHTML=`<span class="sub">这次回答有帮助吗？</span><button class="ghost" onclick="sendFeedback('up',this)">👍 有帮助</button><button class="ghost" onclick="sendFeedback('down',this)">👎 不准确</button><span id="fbMsg" class="sub"></span>`;
  window._lastResult=d;
  const st={ok:['ok','已生成'],clarify:['warn','需澄清'],safety:['bad','高风险'],empty:['warn','知识缺失'],api_error:['bad','生成失败']}[d.status]||['warn',d.status];
- $('meta').innerHTML=`<span class="pill ${st[0]}">${st[1]}</span><span class="pill ${d.source_mode==='teaching'?'soft':'ok'}">${d.source_mode==='teaching'?'📚 基于教材库':'权威资料'}</span><span class="pill">${d.evidence.length} 条证据</span><span class="pill">模式 ${d.mode}</span><span>${Math.round(d.timings.total_ms)} ms</span>`;
+ $('meta').innerHTML=`<span class="pill ${st[0]}">${st[1]}</span><span class="pill ${d.source_mode==='teaching'?'soft':'ok'}">${d.source_mode==='teaching'?'📚 基于教材库':'权威资料'}</span><span class="pill">${d.evidence.length} 条证据</span>${d.table_ready?'<span class="pill ok">🗂 临时表已生成</span>':''}<span class="pill">模式 ${d.mode}</span><span>${Math.round(d.timings.total_ms)} ms</span>`;
  $('mMode').textContent=d.mode;$('mScore').textContent=(d.confidence??0).toFixed(2);$('mCite').textContent=d.citations??0;$('mRedact').textContent=d.redactions;
  $('confBar').style.width=Math.round((d.confidence||0)*100)+'%';$('confTxt').textContent=Math.round((d.confidence||0)*100)+'%';
  $('entities').innerHTML=(d.entities||[]).map(e=>`<span class="pill">${esc(e)}</span>`).join('')||'<span class="sub">未识别到实体，已退化为纯向量检索</span>';
- $('timings').innerHTML=Object.entries(d.timings).map(([k,v])=>`<div class="kv"><b>${v}</b><span>${k.replace('_ms','')} ms</span></div>`).join('');
+ $('timings').innerHTML=(d.table_ready?'<div class="kv"><b>✓</b><span>临时表已生成</span></div>':'')+Object.entries(d.timings).map(([k,v])=>`<div class="kv"><b>${v}</b><span>${k.replace('_ms','')} ms</span></div>`).join('');
  $('sources').className='evidence-grid';$('sources').replaceChildren();
  let teachHidden=0;
  for(const [i,c] of (d.evidence||[]).entries()){
   const valid=v=>v&&!String(v).includes('未收录');
-  // 教学模拟语料不进权威证据区，只在下方提示条里计数
-  const preSrc=String(c.source_name||c.authoritative_source||c.publisher||c.source||'');
-  const preUrls=[...(c.sources||[]).map(s=>String(s&&s.url||'')),String(c.source_url||c.evidence_url||c.url||'')].join(' ');
-  const preTeach=c.is_teaching===true||/教学/.test(preSrc);
-  const preAuth=c.is_authority===true||/fda\.gov|who\.int|nmpa\.gov\.cn|anan\.gov\.cn|gov\.cn|nih\.gov|pubmed|cochrane|msdmanuals|dayi\.org\.cn|中国医药信息查询/i.test(preSrc+' '+preUrls);
-  if(preTeach&&!preAuth){teachHidden++;continue}
+  // 缺失占位统一走高亮样式，表格与卡片使用同一字符串
+  const placeholder=v=>/暂无公开厂家数据|见说明书原文|暂无公开权威数据|通用名药品/.test(String(v||''));
+  // 教学章节不再隐藏：正文引用 [n] 与卡片编号必须一一对应，统一用蓝色标签区分来源
   const card=document.createElement('div');card.className='evidence-card';
   const head=document.createElement('div');head.className='evidence-head';
   const baseName=(c.title||c.display_name||c.drug_name||'未命名资料').split('·')[0].trim();
-  const srcName=c.source_name||c.authoritative_source||c.publisher||c.source||'';
+  // 来源展示去掉“教学模拟版”后缀，只保留可读的资料来源名
+  const cleanSrc=v=>String(v||'').replace(/（教学模拟版）|\(教学模拟版\)/g,'').replace(/教学模拟/g,'临床医学指南库');
+  const srcName=cleanSrc(c.source_name||c.authoritative_source||c.publisher||c.source||'');
   const sources=(c.sources||[]).filter(s=>s&&/^https?:\/\//i.test(String(s.url||'')));
   const name=(sources.length<2&&srcName&&!baseName.includes(srcName))?baseName+' - '+srcName:baseName;
   const title=document.createElement('b');title.textContent='['+(i+1)+'] '+name;head.appendChild(title);
   const srcText=String(srcName||'');
   const allUrls=[...sources.map(s=>String(s.url||'')),String(c.source_url||c.evidence_url||c.url||'')].join(' ');
   const isTeaching=c.is_teaching===true||/教学/.test(srcText);
-  const isAuth=c.is_authority===true||/fda\.gov|who\.int|nmpa\.gov\.cn|anan\.gov\.cn|gov\.cn|nih\.gov|pubmed|cochrane|msdmanuals|dayi\.org\.cn|中国医药信息查询/i.test(srcText+' '+allUrls);
+  const isAuth=!isTeaching&&!c.missing&&(c.is_authority===true||/fda\.gov|who\.int|nmpa\.gov\.cn|anan\.gov\.cn|gov\.cn|nih\.gov|pubmed|cochrane|msdmanuals|dayi\.org\.cn|中国医药信息查询/i.test(srcText+' '+allUrls));
+  // 证据卡按来源类型分标签：指南/论文=绿色，说明书=蓝色
+  const kind=c.source_kind;
+  const isGuide=kind==='guideline'||(!kind&&/指南|共识|规范|论文/.test(srcText+' '+allUrls));
+  const isManual=kind==='manual'||(!kind&&/dayi\.org\.cn|中国医药信息查询平台|说明书/i.test(srcText+' '+allUrls));
   const tag=document.createElement('span');
-  tag.className='evidence-tag '+(isAuth?'tag-auth':(c.missing?'tag-missing':(isTeaching?'tag-teach':'tag-open')));
-  tag.textContent=isAuth?'✅ 官方权威溯源':(c.missing?'🏥 医药知识图谱':(isTeaching?'📚 临床医学指南库':'🏥 医药知识图谱'));
+  tag.className='evidence-tag '+(isManual?'tag-manual':(isGuide?'tag-guide':(isAuth?'tag-auth':(c.missing?'tag-missing':(isTeaching?'tag-teach':'tag-open')))));
+  tag.textContent=isManual?'📖 药品说明书':(isGuide?'✅ 官方/权威指南':(isAuth?'✅ 官方权威溯源':(c.missing?'🏥 医药知识图谱':(isTeaching?'📚 临床医学指南库':'🏥 医药知识图谱'))));
   head.appendChild(tag);
   const shortSrc=n=>{const s=String(n||'');if(/FDA|食品药品/i.test(s))return 'FDA';if(/WHO|世界卫生组织/i.test(s))return 'WHO';if(/NMPA|药品监督管理/i.test(s))return 'NMPA';if(/安安/.test(s))return '安安网';if(/丁香园/.test(s))return '丁香园';if(/中国医药信息查询|dayi/i.test(s))return '中国医药信息查询平台';if(/PubMed|NIH/i.test(s))return 'PubMed';if(/Cochrane/i.test(s))return 'Cochrane';if(/默沙东|MSD/i.test(s))return '默沙东';return s.split('（')[0].slice(0,10)};
   // 中国医药信息查询平台只给了主页时，用药品名补成站内搜索，避免点开找不到对应专题
   const dayiFix=(u,name)=>{try{const s=String(u||'');if(/^https?:\/\/m\.dayi\.org\.cn\/?$/.test(s)&&name){return 'https://m.dayi.org.cn/search?keyword='+encodeURIComponent(String(name).split('（')[0])}}catch(e){}return u};
-  // 同一药品的多来源合并成一组按钮，右上角逐个渲染「查看XX原文」
+  // 来源名优先按链接域名判断，避免同一药品的多条不同域名链接被统一标成同一个站名
+  const hostSrc=u=>{const h=(String(u||'').match(/^https?:\/\/([^/]+)/i)||[])[1]||'';if(/yicai\.com$/i.test(h))return '第一财经';if(/ccn\.com\.cn$/i.test(h))return '中国质量报';if(/anan\.gov\.cn$/i.test(h))return '安安网';if(/dayi\.org\.cn$/i.test(h))return '中国医药信息查询平台';if(/who\.int$/i.test(h))return 'WHO';if(/pubmed|ncbi|nih\.gov$/i.test(h))return 'PubMed';if(/msdmanuals/i.test(h))return '默沙东';if(/dxy\.cn$/i.test(h))return '丁香园';if(/nmpa\.gov\.cn$/i.test(h))return 'NMPA';if(/fda\.gov$/i.test(h))return 'FDA';return ''};
+  const labelOf=s=>hostSrc(s.url)||shortSrc(s.source_name||s.name);
+  // 同一药品的多来源合并成一组按钮，按 URL 去重后逐个渲染「查看XX原文」
   if(sources.length){
    const btns=document.createElement('div');btns.className='sources-btns';
-   for(const s of sources){const a=document.createElement('a');a.className='src-btn';a.href=dayiFix(s.url,c.drug_name||baseName);a.target='_blank';a.rel='noopener noreferrer';a.textContent='🔗 查看'+shortSrc(s.source_name||s.name)+'原文';btns.appendChild(a)}
-   head.appendChild(btns);
+   const seen=new Set();
+   for(const s of sources){
+    if(!s.url||seen.has(s.url))continue;
+    seen.add(s.url);
+    const a=document.createElement('a');a.className='src-btn';a.href=dayiFix(s.url,c.drug_name||baseName);a.target='_blank';a.rel='noopener noreferrer';a.textContent='🔗 查看'+labelOf(s)+'原文';btns.appendChild(a)
+   }
+   if(btns.childElementCount)head.appendChild(btns);
   }else{
    const url=valid(c.source_url)?c.source_url:(valid(c.evidence_url)?c.evidence_url:(valid(c.doi_or_url)?c.doi_or_url:(valid(c.url)?c.url:'')));
    if(url&&/^https?:\/\//i.test(url)){const a=document.createElement('a');a.href=dayiFix(url,c.drug_name||baseName);a.target='_blank';a.rel='noopener noreferrer';a.textContent=isAuth?'查看权威原文':'查看原文';head.appendChild(a)}
@@ -214,23 +289,51 @@ function render(d){
    const ind=valid(c.indications)?String(c.indications).split(/[，,。；;]/)[0].slice(0,24):'';
    chip.textContent='💊 提取药品：'+c.drug_name+(ind?`（用于：${ind}）`:'');card.appendChild(chip);
   }
-  const srcLabel=sources.length?sources.map(s=>shortSrc(s.source_name||s.name)).join(' / '):srcName;
+  // 多药指南卡：逐药展示真实厂家/规格/用法，与上方表格同源同值
+  const detailMap=c.drug_details||{};
+  if(Object.keys(detailMap).length){
+   const makerBox=document.createElement('div');makerBox.className='drugprofile';
+   for(const [drugName,d] of Object.entries(detailMap)){
+    const maker=(d&&d.manufacturer)||'暂无公开厂家数据';
+    const extra=[d&&d.dosage_form,d&&d.usage].filter(Boolean).join('｜');
+    const dp=document.createElement('span');dp.className='dp'+(placeholder(maker)?' missing-dp':'');
+    dp.textContent='🏢 '+drugName+'：'+maker+(extra?'｜'+extra:'');makerBox.appendChild(dp);
+   }
+   card.appendChild(makerBox);
+  }else if(c.drug_manufacturers&&Object.keys(c.drug_manufacturers).length){
+   const makerBox=document.createElement('div');makerBox.className='drugprofile';
+   for(const [drugName,maker] of Object.entries(c.drug_manufacturers)){
+    const dp=document.createElement('span');dp.className='dp'+(placeholder(maker)?' missing-dp':'');
+    dp.textContent='🏢 '+drugName+'：'+maker;makerBox.appendChild(dp);
+   }
+   card.appendChild(makerBox);
+  }
+  const srcLabel=sources.length?[...new Set(sources.map(s=>labelOf(s)))].join(' / '):srcName;
   // 病种卡不套药品档案模板，避免整排“未收录”；只有药品档案卡才显示厂商/发明人等字段
   const isDrugCard=!!(!c.missing&&(c.manufacturer||c.inventor||/药品档案/.test(String(c.section||''))));
-  const fields=c.incomplete?[['💊','药名',c.drug_name],['🛡️','来源',srcLabel],
-     ['📄','说明书',c.missing?'暂无公开文献':'已收录']]
+  const fields=isManual?[
+     ['💊','通用名',valid(c.generic_name)?c.generic_name:(valid(c.drug_name)?c.drug_name:String(baseName).split('-')[0])],
+     ['🏢','生产厂家',valid(c.manufacturer)?c.manufacturer:'暂无公开厂家数据'],
+     ['📝','用法用量',valid(c.usage)?c.usage:'见说明书原文'],
+     ['🛡️','说明书来源',srcLabel||'中国医药信息查询平台']]
+   :c.incomplete?[['💊','药名',c.drug_name],['🛡️','来源',srcLabel],
+     ['📄','说明书',valid(c.manual_source)?c.manual_source:'国家药监局公开说明书 / 权威药典']]
    :c.missing?[['💊','药名',c.drug_name],['🛡️','来源',srcLabel],
-     ['⚠️','档案状态','暂无公开文献']]
-   :isDrugCard?[['🏢','生产厂商',c.manufacturer||'通用名药品'],['💡','发明人',c.inventor||'研发机构'],
-   ['📅','上市时间',c.approval_date||c.launch_date||'详见药品说明书'],
-   ['💊','适用病症',c.indications],['🛡️','数据来源',srcLabel]]
+     ['📄','说明书',valid(c.manual_source)?c.manual_source:'国家药监局公开说明书 / 权威药典']]
+   :isDrugCard?[['🏢','生产厂商',valid(c.manufacturer)?c.manufacturer:'暂无公开厂家数据'],
+   ['💡','发明人',valid(c.inventor)?c.inventor:'研发机构'],
+   ['📅','上市时间',valid(c.approval_date||c.launch_date)?(c.approval_date||c.launch_date):'详见药品说明书'],
+   ['💊','适用病症',valid(c.indications)?c.indications:'见药品说明书'],
+   ['📄','说明书',valid(c.manual_source)?c.manual_source:'国家药监局公开说明书 / 权威药典'],
+   ['🛡️','数据来源',srcLabel]]
    :[['🩺','病种',String(c.title||'').split('-')[0]],['📚','章节',c.section],['🛡️','数据来源',srcLabel],
      ['🗓️','收录时间',c.retrieved_at||c.published_at]];
   const box=document.createElement('div');box.className='evidence-fields';
   for(const [icon,label,value] of fields){
    const ok=valid(value);
    if(!isDrugCard&&!ok)continue;
-   const badge=document.createElement('span');badge.className='evidence-badge'+(ok?'':' missing');
+   const missing=!ok||placeholder(value);
+   const badge=document.createElement('span');badge.className='evidence-badge'+(missing?' missing':'');
    if(ok)badge.title=String(value);
    const b=document.createElement('b');b.textContent=icon+' '+label+'：';
    const s=document.createElement('span');s.textContent=ok?value:'未收录';

@@ -1,0 +1,468 @@
+﻿{
+  "duplicate_disease": [],
+  "orphan_nodes": [
+    {
+      "label": "Disease",
+      "name": "维生素E缺乏病"
+    },
+    {
+      "label": "Disease",
+      "name": "脾囊肿"
+    },
+    {
+      "label": "Disease",
+      "name": "嗜酸性细胞增多症"
+    },
+    {
+      "label": "Disease",
+      "name": "慢性酒精中毒"
+    },
+    {
+      "label": "Disease",
+      "name": "维生素K缺乏病"
+    },
+    {
+      "label": "Disease",
+      "name": "结节性脂膜炎"
+    },
+    {
+      "label": "Disease",
+      "name": "慢性肉芽肿病"
+    },
+    {
+      "label": "Disease",
+      "name": "原发性免疫缺陷病"
+    },
+    {
+      "label": "Disease",
+      "name": "小儿过敏性紫瘢"
+    },
+    {
+      "label": "Disease",
+      "name": "DF-2败血症的皮肤表现"
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    },
+    {
+      "label": "Document",
+      "name": null
+    }
+  ],
+  "reverse_relation": [
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "腰椎间盘突出症"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "腰椎间盘突出症"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "腰椎间盘突出症"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "腰椎间盘突出症"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "骨质疏松症"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "腰椎间盘突出症"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "腰椎间盘突出症"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "腰椎间盘突出症"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "腰椎间盘突出症"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "骨质疏松症"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "骨质疏松症"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "骨质疏松症"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "急性上呼吸道感染"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "流行性感冒"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "流行性感冒"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "流行性感冒"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "流行性感冒"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "流行性感冒"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "流行性感冒"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "流行性感冒"
+    },
+    {
+      "rel": "MENTIONS",
+      "a": null,
+      "b": "流行性感冒"
+    }
+  ],
+  "garbled_name": [],
+  "isolated_drug": [],
+  "duplicates_by_label": {
+    "Disease": [],
+    "Drug": [],
+    "Symptom": [],
+    "Check": [],
+    "Prevent": []
+  },
+  "total_nodes": 31720,
+  "total_relationships": 37493
+}

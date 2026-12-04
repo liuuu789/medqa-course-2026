@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 import urllib.request
 from pathlib import Path
@@ -82,7 +83,9 @@ def main() -> int:
             "score" in e and "doc_id" in e for e in normal.get("evidence", [])))
         if normal.get("status") == "ok":
             check("答案含引用编号", normal.get("citations", 0) > 0, str(normal.get("citations")))
-            check("生成模式为 llm 或 extractive", normal.get("mode") in ("llm", "extractive"), normal.get("mode"))
+            check("生成模式为 llm/extractive/table_extractive",
+                  normal.get("mode") in ("llm", "extractive", "table_extractive"),
+                  normal.get("mode"))
         else:
             check("无 Key 时标注 api_error 并保留证据",
                   bool(normal.get("evidence")) and bool(normal.get("error")), str(normal.get("error"))[:60])
@@ -164,6 +167,26 @@ def main() -> int:
         except Exception:
             broken_files.append(rel)
     check("核心模块全部可编译（S1）", not broken_files, ",".join(broken_files))
+    # S2：compose 可解析且五服务齐全（不依赖 PyYAML）
+    compose_text = (BASE / "docker-compose.yml").read_text(encoding="utf-8") if (BASE / "docker-compose.yml").exists() else ""
+    services = set(re.findall(r"^  ([A-Za-z0-9_-]+):\s*$", compose_text, re.M)) if "services:" in compose_text else set()
+    compose_ok = {"api", "mongo", "qdrant", "ollama", "backup"} <= services
+    check("compose 配置可解析且五服务齐全（S2）", compose_ok, ",".join(sorted(services)))
+    # S3：核心模块与关键文件齐全
+    core_files = ("Dockerfile", "GUI.py", "web/index.html", "rag/pipeline.py", "rag/ingest.py",
+                  "rag/generate.py", "rag/embed.py", "rag/store.py", "backup/scheduler.py",
+                  "backup/sensitive.py", "kb/sync.py")
+    missing_core = [rel for rel in core_files if not (BASE / rel).exists()]
+    check("核心模块与关键文件齐全（S3）", not missing_core, ",".join(missing_core))
+    # S4：代码无硬编码密钥，配置走环境变量
+    hardcoded = []
+    for rel in ("GUI.py", "config.py", "rag/generate.py", "rag/embed.py", "docker-compose.yml"):
+        text = (BASE / rel).read_text(encoding="utf-8", errors="ignore") if (BASE / rel).exists() else ""
+        if re.search(r"sk-[A-Za-z0-9_-]{16,}", text):
+            hardcoded.append(rel)
+    config_text = (BASE / "config.py").read_text(encoding="utf-8") if (BASE / "config.py").exists() else ""
+    check("无硬编码密钥且配置走环境变量（S4）",
+          not hardcoded and "LLM_API_KEY" in config_text, ",".join(hardcoded))
     for rel in ("web/index.html", "web/manifest.json", "web/sw.js", "mobile/index.html",
                 "Dockerfile", "up.ps1", "up.sh"):
         check(f"关键文件存在 {rel}", (BASE / rel).exists())

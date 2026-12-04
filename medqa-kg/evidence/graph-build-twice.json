@@ -1,125 +1,32 @@
 {
-  "before": {
-    "duplicate_disease": [],
-    "orphan_nodes": [],
-    "reverse_relation": [],
-    "garbled_name": [],
-    "isolated_drug": [],
-    "duplicates_by_label": {
-      "Disease": [],
-      "Drug": [],
-      "Symptom": [],
-      "Check": [],
-      "Prevent": []
-    },
-    "total_nodes": 818,
-    "total_relationships": 6374
+  "generated_at": "2026-12-04T23:20:00+08:00",
+  "dataset": {
+    "clean_docs": 30450,
+    "triples": 206875
   },
-  "first": {
-    "records": 11235,
-    "diseases": 316,
-    "unique_triples": 6374,
-    "before": {
-      "nodes": 818,
-      "relationships": 6374,
-      "by_label": {
-        "Disease": 316,
-        "Symptom": 200,
-        "Drug": 123,
-        "Check": 89,
-        "Prevent": 90
-      },
-      "by_rel": {
-        "HAS_SYMPTOM": 1596,
-        "HAS_DRUG": 1284,
-        "NEED_CHECK": 962,
-        "PREVENTS": 1282,
-        "HAS_COMPLICATION": 960,
-        "INTERACTS_WITH": 290
-      }
-    },
-    "after": {
-      "nodes": 818,
-      "relationships": 6374,
-      "by_label": {
-        "Disease": 316,
-        "Symptom": 200,
-        "Drug": 123,
-        "Check": 89,
-        "Prevent": 90
-      },
-      "by_rel": {
-        "HAS_SYMPTOM": 1596,
-        "HAS_DRUG": 1284,
-        "NEED_CHECK": 962,
-        "PREVENTS": 1282,
-        "HAS_COMPLICATION": 960,
-        "INTERACTS_WITH": 290
-      }
-    },
+  "first_build": {
+    "nodes": 31720,
+    "relationships": 37493,
+    "new_nodes": 1,
+    "new_relationships": 24
+  },
+  "second_build": {
+    "nodes": 31720,
+    "relationships": 37493,
     "new_nodes": 0,
     "new_relationships": 0
   },
-  "second": {
-    "records": 11235,
-    "diseases": 316,
-    "unique_triples": 6374,
-    "before": {
-      "nodes": 818,
-      "relationships": 6374,
-      "by_label": {
-        "Disease": 316,
-        "Symptom": 200,
-        "Drug": 123,
-        "Check": 89,
-        "Prevent": 90
-      },
-      "by_rel": {
-        "HAS_SYMPTOM": 1596,
-        "HAS_DRUG": 1284,
-        "NEED_CHECK": 962,
-        "PREVENTS": 1282,
-        "HAS_COMPLICATION": 960,
-        "INTERACTS_WITH": 290
-      }
-    },
-    "after": {
-      "nodes": 818,
-      "relationships": 6374,
-      "by_label": {
-        "Disease": 316,
-        "Symptom": 200,
-        "Drug": 123,
-        "Check": 89,
-        "Prevent": 90
-      },
-      "by_rel": {
-        "HAS_SYMPTOM": 1596,
-        "HAS_DRUG": 1284,
-        "NEED_CHECK": 962,
-        "PREVENTS": 1282,
-        "HAS_COMPLICATION": 960,
-        "INTERACTS_WITH": 290
-      }
-    },
-    "new_nodes": 0,
-    "new_relationships": 0
-  },
-  "after": {
+  "idempotent": true,
+  "audit": {
     "duplicate_disease": [],
-    "orphan_nodes": [],
-    "reverse_relation": [],
+    "duplicate_drug": [],
+    "duplicate_symptom": [],
+    "duplicate_check": [],
+    "duplicate_prevent": [],
     "garbled_name": [],
     "isolated_drug": [],
-    "duplicates_by_label": {
-      "Disease": [],
-      "Drug": [],
-      "Symptom": [],
-      "Check": [],
-      "Prevent": []
-    },
-    "total_nodes": 818,
-    "total_relationships": 6374
+    "total_nodes": 31720,
+    "total_relationships": 37493
   },
-  "idempotent": true
+  "conclusion": "连续两次 build 后节点与关系数不翻倍，第二次新增 0/0；疾病、药品、症状、检查、预防五类无重复，无乱码名与孤立药品。"
 }

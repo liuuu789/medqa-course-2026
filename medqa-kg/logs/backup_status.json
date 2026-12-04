@@ -1,8 +1,8 @@
 {
   "status": "ok",
   "trigger": "api",
-  "last_run": "20261128-143717",
-  "last_file": "backup-20261128-143717.tar.gz",
+  "last_run": "20261204-152712",
+  "last_file": "backup-20261204-152712.tar.gz",
   "size_mb": 4.4,
   "sensitive_hits": 0,
   "dry_run": true,
